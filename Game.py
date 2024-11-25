@@ -13,38 +13,38 @@ pygame.display.set_caption("First Game")
 
 #Spieler Carracteriter
 #background
-bg = pygame.image.load('../PygameProject/bilder/bg20.png')
-cover = pygame.image.load('../PygameProject/bilder/vg.png')
+bg = pygame.image.load('bilder/bg20.png')
+cover = pygame.image.load('bilder/vg.png')
 cover_test = True
 #sprite
-standing = pygame.image.load('../PygameProject/bilder/standing.png')
+standing = pygame.image.load('bilder/standing.png')
 #beweglinks = [pygame.image.load('bilder/L1.png'),pygame.image.load('bilder/L2.png'),pygame.image.load('bilder/L3.png'),pygame.image.load('bilder/L4.png'),pygame.image.load('bilder/L5.png'),pygame.image.load('bilder/L6.png'),pygame.image.load('bilder/L7.png'),pygame.image.load('bilder/L8.png')]
 #bewegrecht =[pygame.image.load('bilder/R1.png'),pygame.image.load('bilder/R2.png'),pygame.image.load('bilder/R3.png'),pygame.image.load('bilder/R4.png'),pygame.image.load('bilder/R5.png'),pygame.image.load('bilder/R6.png'),pygame.image.load('bilder/R7.png'),pygame.image.load('bilder/R8.png')]
 #bewegup = [pygame.image.load('bilder/UP1.png'),pygame.image.load('bilder/UP2.png'),pygame.image.load('bilder/UP1.png'),pygame.image.load('bilder/UP3.png'),pygame.image.load('bilder/UP1.png'),pygame.image.load('bilder/UP2.png'),pygame.image.load('bilder/UP1.png'),pygame.image.load('bilder/UP3.png')]
 #bewegdown =[pygame.image.load('bilder/DW1.png'),pygame.image.load('bilder/DW2.png'),pygame.image.load('bilder/DW1.png'),pygame.image.load('bilder/DW3.png'),pygame.image.load('bilder/DW1.png'),pygame.image.load('bilder/DW2.png'),pygame.image.load('bilder/DW1.png'),pygame.image.load('bilder/DW3.png')]
 movecount =0 #count the move to maintain the index in range
 
-mup = [pygame.image.load('../PygameProject/bilder/new/up1.png'), pygame.image.load(
-    '../PygameProject/bilder/new/up2.png'), pygame.image.load('../PygameProject/bilder/new/up3.png'), pygame.image.load(
-    '../PygameProject/bilder/new/up4.png'), pygame.image.load('../PygameProject/bilder/new/up5.png'), pygame.image.load(
-    '../PygameProject/bilder/new/up6.png'), pygame.image.load('../PygameProject/bilder/new/up7.png'), pygame.image.load(
-    '../PygameProject/bilder/new/up8.png')]
-mdown = [pygame.image.load('../PygameProject/bilder/new/dw1.png'), pygame.image.load(
-    '../PygameProject/bilder/new/dw2.png'), pygame.image.load('../PygameProject/bilder/new/dw3.png'), pygame.image.load(
-    '../PygameProject/bilder/new/dw4.png'), pygame.image.load('../PygameProject/bilder/new/dw5.png'), pygame.image.load(
-    '../PygameProject/bilder/new/dw6.png'), pygame.image.load('../PygameProject/bilder/new/dw7.png'), pygame.image.load(
-    '../PygameProject/bilder/new/dw8.png')]
+mup = [pygame.image.load('bilder/new/up1.png'), pygame.image.load(
+    'bilder/new/up2.png'), pygame.image.load('bilder/new/up3.png'), pygame.image.load(
+    'bilder/new/up4.png'), pygame.image.load('bilder/new/up5.png'), pygame.image.load(
+    'bilder/new/up6.png'), pygame.image.load('bilder/new/up7.png'), pygame.image.load(
+    'bilder/new/up8.png')]
+mdown = [pygame.image.load('bilder/new/dw1.png'), pygame.image.load(
+    'bilder/new/dw2.png'), pygame.image.load('bilder/new/dw3.png'), pygame.image.load(
+    'bilder/new/dw4.png'), pygame.image.load('bilder/new/dw5.png'), pygame.image.load(
+    'bilder/new/dw6.png'), pygame.image.load('bilder/new/dw7.png'), pygame.image.load(
+    'bilder/new/dw8.png')]
 
-mleft = [pygame.image.load('../PygameProject/bilder/new/lf1.png'), pygame.image.load(
-    '../PygameProject/bilder/new/lf2.png'), pygame.image.load('../PygameProject/bilder/new/lf3.png'), pygame.image.load(
-    '../PygameProject/bilder/new/lf4.png'), pygame.image.load('../PygameProject/bilder/new/lf5.png'), pygame.image.load(
-    '../PygameProject/bilder/new/lf6.png'), pygame.image.load('../PygameProject/bilder/new/lf7.png'), pygame.image.load(
-    '../PygameProject/bilder/new/lf8.png'), ]
-mright = [pygame.image.load('../PygameProject/bilder/new/rg1.png'), pygame.image.load(
-    '../PygameProject/bilder/new/rg2.png'), pygame.image.load('../PygameProject/bilder/new/rg3.png'), pygame.image.load(
-    '../PygameProject/bilder/new/rg4.png'), pygame.image.load('../PygameProject/bilder/new/rg5.png'), pygame.image.load(
-    '../PygameProject/bilder/new/rg6.png'), pygame.image.load('../PygameProject/bilder/new/rg7.png'), pygame.image.load(
-    '../PygameProject/bilder/new/rg8.png')]
+mleft = [pygame.image.load('bilder/new/lf1.png'), pygame.image.load(
+    'bilder/new/lf2.png'), pygame.image.load('bilder/new/lf3.png'), pygame.image.load(
+    'bilder/new/lf4.png'), pygame.image.load('bilder/new/lf5.png'), pygame.image.load(
+    'bilder/new/lf6.png'), pygame.image.load('bilder/new/lf7.png'), pygame.image.load(
+    'bilder/new/lf8.png'), ]
+mright = [pygame.image.load('bilder/new/rg1.png'), pygame.image.load(
+    'bilder/new/rg2.png'), pygame.image.load('bilder/new/rg3.png'), pygame.image.load(
+    'bilder/new/rg4.png'), pygame.image.load('bilder/new/rg5.png'), pygame.image.load(
+    'bilder/new/rg6.png'), pygame.image.load('bilder/new/rg7.png'), pygame.image.load(
+    'bilder/new/rg8.png')]
 left = False
 right = False
 up = False
@@ -53,7 +53,7 @@ down = True
 speed = 1
 
 #fled obejekt
-bric = pygame.image.load('../PygameProject/bilder/bric1.png')
+bric = pygame.image.load('bilder/bric1.png')
 
 #starting location
 x=200
