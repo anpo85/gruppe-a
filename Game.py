@@ -6,8 +6,8 @@ import sys
 pygame.init()
 
 #screen
-hohe = 380
-breite = 852
+hohe = 400
+breite = 1000
 screen = pygame.display.set_mode((breite, hohe))
 pygame.display.set_caption("First Game")
 
@@ -89,10 +89,11 @@ def drawscreen():
 
 #field Objekt
 a1, b1 =0,0
-with open("../PygameProject/spielfel_construct", 'r') as f:
+with open("spielfeld.txt", 'r') as f:
     feld = f.readlines()
-def mur(a,b):
+def mur():
     global feld
+    a,b =0,0
     colpos=[]
     for line in feld:
         for stelle in line:
@@ -107,12 +108,7 @@ def mur(a,b):
         a=0
         b += bric.get_height()
     return colpos
-
-colision = mur(a1, b1)
-print(colision)
-for (a2,b2) in colision:
-    screen.blit(bric,(a2,b2))
-    pygame.display.update()
+print(mur())
 
 #move
 
@@ -130,31 +126,31 @@ while True:
 
     # move
     keys = pygame.key.get_pressed()
-    if (x,y) not in colision:
-        if keys[pygame.K_LEFT]:
-            x = max(0, x - speed)
-            left = True
-            right = False
-            up = False
-            down = False
-        if keys[pygame.K_RIGHT]:
-            x = min(breite - 32, x + speed)
-            right = True
-            left = False
-            up = False
-            down = False
-        if keys[pygame.K_UP]:
-            y = max(0, y - speed)
-            up = True
-            down = False
-            left = False
-            right = False
-        if keys[pygame.K_DOWN]:
-            y = min(hohe - 32, y + speed)
-            down = True
-            left = False
-            right = False
-            up = False
+
+    if keys[pygame.K_LEFT]:
+        x = max(0, x - speed)
+        left = True
+        right = False
+        up = False
+        down = False
+    if keys[pygame.K_RIGHT]:
+        x = min(breite - 0, x + speed)
+        right = True
+        left = False
+        up = False
+        down = False
+    if keys[pygame.K_UP]:
+        y = max(0, y - speed)
+        up = True
+        down = False
+        left = False
+        right = False
+    if keys[pygame.K_DOWN]:
+        y = min(hohe - 0, y + speed)
+        down = True
+        left = False
+        right = False
+        up = False
 
 
 
