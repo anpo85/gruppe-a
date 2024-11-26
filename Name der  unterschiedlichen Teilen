@@ -10,3 +10,10 @@ zB:
 sipelfelder = ["spielfeld1","spielfeld2","spielfeld3"]
 
 Du kannst auc ein Bedigung setzen: wenn man '1', '2' bzw '3' Druck bekommt man das Speilfed '1','2' bzw '3'
+
+-----Du kannst auch den Code in eine Function Speicher, auf dieser Weise schreiben wir nicht zu viel im main-Loop ( While)
+zB:
+def buildwall():
+    ....
+    ....
+
