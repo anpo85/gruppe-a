@@ -1,4 +1,4 @@
-field names : spielfeld1 2 und 3
+Name der felder  : spielfeld1 2 und 3
 screen size (640x640)
 sprite size (32x32)
 
@@ -16,4 +16,7 @@ zB:
 def buildwall():
     ....
     ....
+
+
+
 
