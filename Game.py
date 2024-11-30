@@ -23,7 +23,7 @@ while True:
 
     #screen.fill((64,30,50))
 
-    #Sachen auf das Spielfeld malen.
+    # Sachen auf das Spielfeld malen.
     # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
     for zeile in feld:
         # Durchlauf über das Element in 'zeile'
