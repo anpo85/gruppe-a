@@ -12,7 +12,7 @@ x=0
 y=0
 
 stein = pygame.image.load("brick/brick1.png")
-
+screen.blit(background,(640,640))
 with open("spielfeld1.txt","r") as f:       #Datei Spielfeld lesen als f und
     feld = f.readlines()                    #in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     #print(feld)
