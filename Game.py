@@ -1,7 +1,7 @@
 import pygame
 import sys
 
-from pygame.examples.video import backgrounds
+
 
 pygame.init()
 
@@ -12,20 +12,34 @@ pygame.display.set_caption("GUERILLA")
 
 stein = pygame.image.load("brick/brick1.png")
 background = pygame.image.load("bg/bg10.png")
-screen.blit(background,(640,640))
+screen.blit(background,(0,0))
 
 
 
 
-with open("spielfeld1.txt","r") as f:       #Datei Spielfeld lesen als f und
-    feld = f.readlines()                    #in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
-         #print(feld)
-
-
+felder = ["spielfeld1.txt", "spielfeld2.txt", "spielfeld3.txt"]
+print(felder[0])
 x=0
 y=0
+wahl= "spielfeld2.txt"
 def spielfeld():
-    global x,y
+    global x,y,wahl
+    if pygame.key.get_pressed()[pygame.K_LEFT]:
+        wahl = felder[0]
+        #gewaehlt= True
+        print(wahl)
+    elif pygame.key.get_pressed()[pygame.K_RIGHT]:
+        wahl = felder[1]
+    else:
+        wahl = "spielfeld3.txt"
+    #gewaehlt= False
+        print("spielfeld3.txt")
+
+
+    with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
+        feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
+        # print(feld)
+
     # Sachen auf das Spielfeld malen.
     # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
     for zeile in feld:
@@ -41,6 +55,12 @@ def spielfeld():
         x = 0
         y += stein.get_height()
 
+        pygame.display.update()
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                # Game is over
+                sys.exit()
+
 
 
 
@@ -48,18 +68,9 @@ def spielfeld():
 while True:
 
     #screen.fill((64,30,50))
-    spielfeld()
-    # felder = ["spielfeld1.txt", "spielfeld2.txt", "spielfeld3.txt"]
-    # if pygame.key.get_pressed()[pygame.K_1]:
-    #     wahl = felder[0]
-    #     print(wahl)
-    # if pygame.key.get_pressed()[pygame.K_2]:
-    #     wahl = felder[1]
-    # if pygame.key.get_pressed()[pygame.K_3]:
-    #     wahl = felder[2]
 
-    pygame.display.update()
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-        #Game is over
-             sys.exit()
+
+
+    spielfeld()
+
+
