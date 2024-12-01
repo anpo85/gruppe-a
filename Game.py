@@ -19,7 +19,8 @@ if pygame.key.get_pressed()[pygame.K_3]:
 
 x=0
 y=0
-
+def spielfeld():
+    
 stein = pygame.image.load("brick/brick1.png")
 
 with open(wahl,"r") as f:       #Datei Spielfeld lesen als f und
