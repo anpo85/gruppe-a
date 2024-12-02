@@ -1,3 +1,5 @@
+
+
 import pygame
 import sys
 
@@ -9,10 +11,8 @@ pygame.init()
 screen = pygame.display.set_mode((640,640))
 #Name des Fensters
 pygame.display.set_caption("GUERILLA")
-
 stein = pygame.image.load("brick/brick1.png")
 background = pygame.image.load("bg/bg10.png")
-screen.blit(background,(0,0))
 
 
 
@@ -22,21 +22,25 @@ print(felder[0])
 x=0
 y=0
 wahl= "spielfeld2.txt"
+
+def menu():
+    global felder
+    if pygame.key.get_pressed()[pygame.K_1]:
+        return felder[0]
+
+    if pygame.key.get_pressed()[pygame.K_2]:
+        return felder[1]
+
+    if pygame.key.get_pressed()[pygame.K_3]:
+        return felder[2]
+    return None
+
+
 def spielfeld():
-    global x,y,wahl
-    if pygame.key.get_pressed()[pygame.K_LEFT]:
-        wahl = felder[0]
-        #gewaehlt= True
-        print(wahl)
-    elif pygame.key.get_pressed()[pygame.K_RIGHT]:
-        wahl = felder[1]
-    else:
-        wahl = "spielfeld3.txt"
-    #gewaehlt= False
-        print("spielfeld3.txt")
+    global x,y
 
 
-    with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
+    with open(menu(), "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
         # print(feld)
 
@@ -55,11 +59,9 @@ def spielfeld():
         x = 0
         y += stein.get_height()
 
+        screen.blit(background, (0, 0))
         pygame.display.update()
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                # Game is over
-                sys.exit()
+
 
 
 
@@ -67,10 +69,16 @@ def spielfeld():
 #Die Spielschleife(Das Zentrale Element des Spiels)
 while True:
 
-    #screen.fill((64,30,50))
 
 
 
-    spielfeld()
+    if menu() == None:
+        #screen.fill((64, 30, 50))
+        menu()
+    else:
+        spielfeld()
 
-
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            # Game is over
+            sys.exit()
