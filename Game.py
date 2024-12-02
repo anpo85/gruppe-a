@@ -32,15 +32,17 @@ def spieler():
     screen.blit(fig_dow,(x_fig,y_fig))
     keys = pygame.key.get_pressed()
     if keys[pygame.K_UP]:
-        y_fig = max(0, y_fig - 10)
+        y_fig = max(0, y_fig - 2)
+        print('huat')
     if keys[pygame.K_DOWN]:
-        y_fig = max(0, y_fig + 10)
+        y_fig = min(608, y_fig + 2)
+        print('bas')
     if keys[pygame.K_LEFT]:
-        x_fig = max(0, x_fig - 10)
+        x_fig = max(0, x_fig - 2)
+        print('gauche')
     if keys[pygame.K_RIGHT]:
-        x_fig = min(x_fig, x_fig + 10)
-    draw_spielfeld()
-    spieler()
+        print('droite')
+        x_fig = min(608, x_fig + 2)
 
     pygame.display.update()
 
@@ -62,11 +64,14 @@ def menu():
     return None
 
 
-def draw_spielfeld():
-    global x,y, x_col,y_col, colision
-    x_col,y_col=0,0
+
+
+def colision():
+    global x_col, y_col, colision
+    x_col, y_col = 0, 0
     colision = []
-    with open(spielfelder[menu()], "r") as f:  # Datei Spielfeld lesen als f und
+
+    with open(spielfelder[0], "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
         # print(feld)'''
     # Sachen auf das Spielfeld malen.
@@ -77,14 +82,29 @@ def draw_spielfeld():
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
             # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
+                for j in range(0, fig_dow.get_width()):
+                    x_col =i
+                    colision.append((x_col, y_col))
+    y_col +=1
+    return colision
+
+
+
+def draw_spielfeld():
+    global  x,y
+    with open(spielfelder[0], "r") as f:  # Datei Spielfeld lesen als f und
+        feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
+    # Sachen auf das Spielfeld malen.
+    # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
+    for zeile in feld:
+        # Durchlauf über das Element in 'zeile'
+        for i in range(0, len(zeile) - 1):
+            pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
+            # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
+            if pos == "1":
                 bg.blit(stein, (x, y))
                 x += stein.get_width()
-                for i in range(0,x):
-                    for j in range(0,y):
-                        x_col = i
-                        y_col = j
 
-                colision.append((x_col,y_col))
             else:
                 x += stein.get_width()
         x = 0
@@ -92,20 +112,15 @@ def draw_spielfeld():
     screen.blit(bg, (0, 0))
 
     pygame.display.update()
-    return colision
-
 
 
 
 #Die Spielschleife(Das Zentrale Element des Spiels)
 while True:
 
-    if menu() == None:
-        menu()
-    else:
-        draw_spielfeld()
-        print(draw_spielfeld())
-
+    draw_spielfeld()
+    spieler()
+    pygame.display.update()
 
 
 
