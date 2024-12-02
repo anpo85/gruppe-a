@@ -1,3 +1,5 @@
+from random import choice
+
 import pygame
 import sys
 
@@ -10,15 +12,63 @@ pygame.display.set_caption("GUERILLA")
 
 x=0
 y=0
-
+#spielfled Material
 stein = pygame.image.load("brick/brick1.png")
+bg =pygame.image.load("bg/bg10.png")
+
+#figur Material
+fig_recht = [pygame.image.load("f1/rg1.png"),pygame.image.load("f1/rg2.png"),pygame.image.load("f1/rg3.png"),pygame.image.load("f1/rg4.png"),pygame.image.load("f1/rg5.png"),
+             pygame.image.load("f1/rg6.png"),pygame.image.load("f1/rg7.png"),pygame.image.load("f1/rg8.png")]
+fig_links = [pygame.image.load("f1/lf1.png"),pygame.image.load("f1/lf2.png"),pygame.image.load("f1/lf3.png"), pygame.image.load("f1/lf4.png"),
+             pygame.image.load("f1/lf5.png"), pygame.image.load("f1/lf6.png"),pygame.image.load("f1/lf7.png"), pygame.image.load("f1/lf8.png")]
+fig_oben = [pygame.image.load("f1/up1.png"),pygame.image.load("f1/up2.png"),pygame.image.load("f1/up3.png"), pygame.image.load("f1/up4.png"), pygame.image.load("f1/up5.png"), pygame.image.load("f1/up6.png"), pygame.image.load("f1/up7.png"), pygame.image.load("f1/up8.png") ]
+fig_unter = [pygame.image.load("f1/dw1.png"),pygame.image.load("f1/dw2.png"), ]
+fig_dow = pygame.image.load("f1/dw1.png")
+
+x_fig=320
+y_fig=320
+def spieler():
+    global x_fig,y_fig
+    screen.blit(fig_dow,(x_fig,y_fig))
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_UP]:
+        y_fig = max(0, y_fig - 10)
+    if keys[pygame.K_DOWN]:
+        y_fig = max(0, y_fig + 10)
+    if keys[pygame.K_LEFT]:
+        x_fig = max(0, x_fig - 10)
+    if keys[pygame.K_RIGHT]:
+        x_fig = min(x_fig, x_fig + 10)
+    draw_spielfeld()
+    spieler()
+
+    pygame.display.update()
+
 
 #Spielfeld Datei offnen
-with open("spielfeld1.txt","r") as f:       #Datei Spielfeld lesen als f und
-    feld = f.readlines()                    #in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
-    #print(feld)
+spielfelder = ["spielfeld1.txt","spielfeld2.txt","spielfeld3.txt"]
+def menu():
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_1]:
+        choix = 0
+        return choix
+    if keys[pygame.K_2]:
+        choix = 1
+        return choix
+    if keys[pygame.K_3]:
+        choix = 2
+        return choix
+    return None
+
+
 def draw_spielfeld():
-    global x,y
+    global x,y, x_col,y_col, colision
+    x_col,y_col=0,0
+    colision = []
+    with open(spielfelder[menu()], "r") as f:  # Datei Spielfeld lesen als f und
+        feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
+        # print(feld)'''
     # Sachen auf das Spielfeld malen.
     # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
     for zeile in feld:
@@ -27,18 +77,37 @@ def draw_spielfeld():
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
             # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
-                screen.blit(stein, (x, y))
+                bg.blit(stein, (x, y))
                 x += stein.get_width()
+                for i in range(0,x):
+                    for j in range(0,y):
+                        x_col = i
+                        y_col = j
+
+                colision.append((x_col,y_col))
             else:
                 x += stein.get_width()
         x = 0
         y += stein.get_height()
+    screen.blit(bg, (0, 0))
 
     pygame.display.update()
+    return colision
+
+
+
 
 #Die Spielschleife(Das Zentrale Element des Spiels)
 while True:
-    draw_spielfeld()
+
+    if menu() == None:
+        menu()
+    else:
+        draw_spielfeld()
+        print(draw_spielfeld())
+
+
+
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
