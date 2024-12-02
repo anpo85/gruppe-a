@@ -16,7 +16,7 @@ stein = pygame.image.load("brick/brick1.png")
 #Background als Bild einfügen
 background = pygame.image.load("bg/bg10.png")
 screen.blit(background, (0, 0))
-with open("spielfeld1.txt","r") as f:       #Datei Spielfeld lesen als f und
+with open("spielfeld2.txt","r") as f:       #Datei Spielfeld lesen als f und
     feld = f.readlines()                    #in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     #print(feld)
 
