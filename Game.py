@@ -13,6 +13,7 @@ screen = pygame.display.set_mode((640,640))
 pygame.display.set_caption("GUERILLA")
 stein = pygame.image.load("brick/brick1.png")
 background = pygame.image.load("bg/bg10.png")
+screen.blit(background, (0, 0))
 
 
 
@@ -59,7 +60,7 @@ def spielfeld():
         x = 0
         y += stein.get_height()
 
-        screen.blit(background, (0, 0))
+
         pygame.display.update()
 
 
