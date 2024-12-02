@@ -25,24 +25,32 @@ fig_oben = [pygame.image.load("f1/up1.png"),pygame.image.load("f1/up2.png"),pyga
 fig_unter = [pygame.image.load("f1/dw1.png"),pygame.image.load("f1/dw2.png"), ]
 fig_dow = pygame.image.load("f1/dw1.png")
 
+#Stelle der Figure
 x_fig=320
 y_fig=320
+speed =1
 def spieler():
     global x_fig,y_fig
-    screen.blit(fig_dow,(x_fig,y_fig))
+    screen.blit(fig_dow, (x_fig, y_fig))
     keys = pygame.key.get_pressed()
-    if keys[pygame.K_UP]:
-        y_fig = max(0, y_fig - 2)
-        print('huat')
-    if keys[pygame.K_DOWN]:
-        y_fig = min(608, y_fig + 2)
-        print('bas')
-    if keys[pygame.K_LEFT]:
-        x_fig = max(0, x_fig - 2)
-        print('gauche')
-    if keys[pygame.K_RIGHT]:
-        print('droite')
-        x_fig = min(608, x_fig + 2)
+    for move in range (4):
+        if keys[pygame.K_UP]:
+            screen.blit(fig_oben[move // 4], (x_fig, y_fig))
+            y_fig = max(0, y_fig - speed)
+            print('haut')
+        if keys[pygame.K_DOWN]:
+            screen.blit(fig_unter[move // 4], (x_fig, y_fig))
+            y_fig = min(608, y_fig + speed)
+            print('bas')
+        if keys[pygame.K_LEFT]:
+            screen.blit(fig_links[move // 4], (x_fig, y_fig))
+            x_fig = max(0, x_fig - speed)
+            print('gauche')
+        if keys[pygame.K_RIGHT]:
+            screen.blit(fig_recht[move // 4], (x_fig, y_fig))
+            print('droite')
+            x_fig = min(608, x_fig + speed)
+
 
     pygame.display.update()
 
@@ -120,10 +128,10 @@ while True:
 
     draw_spielfeld()
     spieler()
+
+
+    pygame.time.Clock().tick(40)
     pygame.display.update()
-
-
-
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
         #Game is over
