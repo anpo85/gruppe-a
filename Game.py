@@ -13,32 +13,33 @@ y=0
 
 stein = pygame.image.load("brick/brick1.png")
 
+#Spielfeld Datei offnen
 with open("spielfeld1.txt","r") as f:       #Datei Spielfeld lesen als f und
     feld = f.readlines()                    #in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     #print(feld)
-
-
-#Die Spielschleife(Das Zentrale Element des Spiels)
-while True:
-
-    #screen.fill((64,30,50))
-
-    #Sachen auf das Spielfeld malen.
+def draw_spielfeld():
+    global x,y
+    # Sachen auf das Spielfeld malen.
     # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
     for zeile in feld:
         # Durchlauf über das Element in 'zeile'
-        for i in range (0,len(zeile)-1):
-            pos= zeile[i]                 #'pos' repräsentiert ein Element in zeile entweder 1 oder 0
-            #wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
+        for i in range(0, len(zeile) - 1):
+            pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
+            # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
                 screen.blit(stein, (x, y))
-                x+= stein.get_width()
+                x += stein.get_width()
             else:
-                x+= stein.get_width()
-        x=0
-        y+= stein.get_height()
+                x += stein.get_width()
+        x = 0
+        y += stein.get_height()
 
     pygame.display.update()
+
+#Die Spielschleife(Das Zentrale Element des Spiels)
+while True:
+    draw_spielfeld()
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
         #Game is over
