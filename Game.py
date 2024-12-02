@@ -13,7 +13,7 @@ pygame.display.set_caption("GUERILLA")
 x=0
 y=0
 #spielfled Material
-stein = pygame.image.load("brick/brick1.png")
+stein = pygame.image.load("brick/bric20.png")
 bg =pygame.image.load("bg/bg10.png")
 
 #figur Material
