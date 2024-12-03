@@ -39,7 +39,7 @@ up = False
 down = False
 
 #collision foonctions
-coord =[]
+coord =set()
 def colision(rect1,rect2):
     if rect1.colliderect(rect2):
         direction = False
@@ -151,7 +151,7 @@ def draw_spielfeld():
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
             # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
-                coord.append((x, y))
+                coord.add((x, y))
                 screen.blit(stein, (x, y))
                 x += stein.get_width()
 
@@ -172,6 +172,7 @@ while True:
 
     draw_spielfeld()
     spieler()
+    print(coord)
 
 
 
