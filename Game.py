@@ -32,27 +32,18 @@ x_fig=320
 y_fig=320
 speed =1
 
-#direction test
-left = False
-right = False
-up = False
-down = False
+
 
 #collision foonctions
 coord =set()
-def colision(rect1,rect2):
+'''def colision(rect1,rect2,a,b):
     if rect1.colliderect(rect2):
-        direction = False
-        print(direction)
-        return direction
-    else:
-        direction = True
-        print(direction)
-        return direction
+        return pygame.draw.rect(screen, ('red'),(a-1, b-1, 34, 34))'''
+
 #colision rectangles
-def wall_rect(a,b):
+def wall_rect(a1,b1):
     'create rectangle around the wall'
-    retstein_col = pygame.draw.rect(screen, ('green'),(a-1, b-1, 34, 34))  # Colison rectangle for the wall
+    retstein_col = pygame.draw.rect(screen, ('green'),(a1-1, b1-1, 34, 34))  # Colison rectangle for the wall
     return retstein_col
 def player_rect():
     'create rectangle around the player'
@@ -66,22 +57,29 @@ for (a, b) in coord:
 def spieler():
     global x_fig,y_fig, left, right, up, down, speed, coord
 
+    # direction test
+    left = False
+    right = False
+    up = False
+    down = False
+
+
 
     keys = pygame.key.get_pressed()
     for move in range (0,16):
+
+        #------keys of move----
+
         if keys[pygame.K_UP]:
             screen.blit(fig_oben[move // 2], (x_fig, y_fig))
             y_fig = max(0, y_fig - speed)
-            player_rect()
-
-
+            up = True
             down = False
             left = False
             right = False
-            print('haut')
+            print('haut', up)
 
-        elif keys[pygame.K_DOWN]:
-            player_rect() # Coliisonrectangle for the player
+        elif  keys[pygame.K_DOWN]:
             screen.blit(fig_unter[move // 2], (x_fig, y_fig))
             y_fig = min(608, y_fig + speed)
             down = True
@@ -91,7 +89,6 @@ def spieler():
             print('bas')
 
         elif keys[pygame.K_LEFT]:
-            player_rect() # Coliisonrectangle for the player
             screen.blit(fig_links[move // 2], (x_fig, y_fig))
             x_fig = max(0, x_fig - speed)
             left = True
@@ -101,7 +98,6 @@ def spieler():
             print('gauche')
 
         elif keys[pygame.K_RIGHT]:
-            player_rect() # Coliisonrectangle for the player
             screen.blit(fig_recht[move // 2], (x_fig, y_fig))
             right = True
             up = False
@@ -110,11 +106,33 @@ def spieler():
             print('droite')
             x_fig = min(608, x_fig + speed)
         else:
-            player_rect() # Coliisonrectangle for the player
             screen.blit(fig_dow, (x_fig, y_fig))
 
+        # ---------verification of collision
+        for (a, b) in coord:
+            #wall_rect(a, b)
+            if up and wall_rect(a, b).colliderect(player_rect()):
+                'Top colision '
+                # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
+
+                y_fig = max(b + 33, y_fig)
+
+            elif down and wall_rect(a, b).colliderect(player_rect()):
+                'Bottom Collision'
+                # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
+                y_fig = min(b - 33, y_fig)
+            elif left and wall_rect(a, b).colliderect(player_rect()):
+                'Left Collision'
+                # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
+                x_fig = max(a + 33, x_fig)
+            elif right and wall_rect(a, b).colliderect(player_rect()):
+                'Left Collision'
+                # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
+                x_fig = min(a - 33, x_fig)
+
     #pygame.time.Clock().tick(16)
-    #pygame.display.update()
+    pygame.display.update()
+
 
 
 #Spielfeld Datei offnen
@@ -137,6 +155,7 @@ def menu():
 
 
 def draw_spielfeld():
+    'Draw the Game field in function of the Binary-text file'
     global  x,y,stein_rect_col, coord
     x, y = 0,0
     screen.blit(bg, (0, 0))
@@ -151,7 +170,7 @@ def draw_spielfeld():
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
             # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
-                coord.add((x, y))
+                coord.add((x, y)) #save all the positions of Blocks
                 screen.blit(stein, (x, y))
                 x += stein.get_width()
 
@@ -159,7 +178,7 @@ def draw_spielfeld():
                 x += stein.get_width()
         x = 0
         y += stein.get_height()
-    return coord
+    return coord #return the positions of Blocks
 
 
 
@@ -169,9 +188,9 @@ def draw_spielfeld():
 
 #Die Spielschleife(Das Zentrale Element des Spiels)
 while True:
-
-    draw_spielfeld()
     spieler()
+    draw_spielfeld()
+
     print(coord)
 
 
