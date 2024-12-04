@@ -10,6 +10,8 @@ pygame.init()
 screen = pygame.display.set_mode((640,640))
 #Name des Fensters
 pygame.display.set_caption("GUERILLA")
+#Transparency managment variable
+surface = pygame.Surface((640,640),pygame.SRCALPHA)
 
 x=0
 y=0
@@ -43,11 +45,12 @@ coord =set()
 #colision rectangles
 def wall_rect(a1,b1):
     'create rectangle around the wall'
-    retstein_col = pygame.draw.rect(screen, ('green'),(a1-1, b1-1, 34, 34))  # Colison rectangle for the wall
+
+    retstein_col = pygame.draw.rect(surface, (32,153,88,0),(a1-1, b1-1, 34, 34))  # Colison rectangle for the wall
     return retstein_col
 def player_rect():
     'create rectangle around the player'
-    fig_rect_col = pygame.draw.rect(screen, ('white'),(x_fig, y_fig, 32, 32))  # Coliisonrectangle for the player
+    fig_rect_col = pygame.draw.rect(surface, (0,0,0,0),(x_fig, y_fig, 32, 32))  # Coliisonrectangle for the player
     return fig_rect_col
 
 
@@ -179,17 +182,16 @@ def draw_spielfeld():
         x = 0
         y += stein.get_height()
     return coord #return the positions of Blocks
-
-
-
     #pygame.display.update()
 
 
 
 #Die Spielschleife(Das Zentrale Element des Spiels)
 while True:
+
     spieler()
     draw_spielfeld()
+    screen.blit(surface, (0, 0))
 
     print(coord)
 
