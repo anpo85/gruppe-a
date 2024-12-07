@@ -32,12 +32,13 @@ fig_dow = pygame.image.load("f1/dw1.png")
 #Stelle der Figure
 x_fig=320
 y_fig=320
-speed =1
+speed =2
+fps=64 #frame per second
 
 
 
 #collision foonctions
-coord =set()
+coord =set() #set of all the positions of Brics
 '''def colision(rect1,rect2,a,b):
     if rect1.colliderect(rect2):
         return pygame.draw.rect(screen, ('red'),(a-1, b-1, 34, 34))'''
@@ -52,7 +53,17 @@ def player_rect():
     'create rectangle around the player'
     fig_rect_col = pygame.draw.rect(surface, (0,0,0,0),(x_fig, y_fig, 32, 32))  # Coliisonrectangle for the player
     return fig_rect_col
-
+#creation of bullet
+def bullet(direct_x,direct_y):
+    'this function manage the bullet'
+    speed2 = 5
+    xb = x_fig+16
+    yb = y_fig+16
+    lifetime =10
+    for i in range(lifetime):
+        pygame.draw.circle(surface, (255, 255, 255), (xb, yb), 2)
+        xb += direct_x * i
+        yb += direct_y * i
 
 for (a, b) in coord:
     wall_rect(a,b)
@@ -69,7 +80,7 @@ def spieler():
 
 
     keys = pygame.key.get_pressed()
-    for move in range (0,16):
+    for move in range (0,8):
 
         #------keys of move----
 
@@ -81,6 +92,7 @@ def spieler():
             left = False
             right = False
             print('haut', up)
+            
 
         elif  keys[pygame.K_DOWN]:
             screen.blit(fig_unter[move // 2], (x_fig, y_fig))
@@ -197,7 +209,7 @@ while True:
 
 
 
-    pygame.time.Clock().tick(16)
+    pygame.time.Clock().tick(fps)
     pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
