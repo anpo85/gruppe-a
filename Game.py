@@ -54,7 +54,7 @@ def spielfigur():
 
     global ab,ordo
     #+screen.blit(background, (0, 0))
-    screen.blit(figur1, (ab, ordo))
+    #screen.blit(figur1, (ab, ordo))
 
     if (pygame.key.get_pressed())[pygame.K_DOWN] and ordo< 580:
 
@@ -86,7 +86,7 @@ def spielfeld():
     global x,y,ab,ordo
     vector=[]
 
-    #screen.blit(figur1, (ab, ordo))
+    screen.blit(figur1, (ab, ordo))
     with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
         # print(feld)
@@ -131,7 +131,7 @@ while True:
     #         spielfigur()
 
 
-    #pygame.display.update()
+    pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over
