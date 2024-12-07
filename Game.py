@@ -78,7 +78,7 @@ def spielfigur():
         #pygame.display.update()
 
 
-     for (a,b) in vector:
+     #for (a,b) in vector:
          
     pygame.display.update()
 
