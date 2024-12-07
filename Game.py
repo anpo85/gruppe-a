@@ -32,7 +32,7 @@ x=0
 y=0
 ab=0
 ordo = 32
-
+vector = []
 
 wahl= "spielfeld1.txt"
 
@@ -60,19 +60,26 @@ def spielfigur():
 
         screen.blit(bewegt_unten, (ab, ordo))
         ordo+=0.3
+        #pygame.display.update()
     if (pygame.key.get_pressed())[pygame.K_RIGHT] and ab<580:
 
         screen.blit(bewegt_recht, (ab, ordo))
         ab+=0.3
+        #pygame.display.update()
     if (pygame.key.get_pressed())[pygame.K_LEFT] and ab>32:
 
         screen.blit(bewegt_links, (ab, ordo))
         ab-=0.3
-        pygame.display.update()
+        #pygame.display.update()
     if (pygame.key.get_pressed())[pygame.K_UP] and ordo>32:
 
         screen.blit(bewegt_oben, (ab, ordo))
         ordo-=0.3
+        #pygame.display.update()
+
+
+     for (a,b) in vector:
+         
     pygame.display.update()
 
 
@@ -83,8 +90,7 @@ def spielfigur():
 
 
 def spielfeld():
-    global x,y,ab,ordo
-    vector=[]
+    global x,y,ab,ordo, vector
 
     screen.blit(figur1, (ab, ordo))
     with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
@@ -121,8 +127,9 @@ def spielfeld():
 while True:
 
 
-    spielfeld()
+
     spielfigur()
+    spielfeld()
     # if menu() == None:
     #     menu()
     # else:
