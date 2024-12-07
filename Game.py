@@ -59,21 +59,21 @@ def spielfigur():
     if (pygame.key.get_pressed())[pygame.K_DOWN] and ordo< 580:
 
         screen.blit(bewegt_unten, (ab, ordo))
-        ordo+=2
+        ordo+=0.3
     if (pygame.key.get_pressed())[pygame.K_RIGHT] and ab<580:
 
         screen.blit(bewegt_recht, (ab, ordo))
-        ab+=2
+        ab+=0.3
     if (pygame.key.get_pressed())[pygame.K_LEFT] and ab>32:
 
         screen.blit(bewegt_links, (ab, ordo))
-        ab-=1
+        ab-=0.3
         pygame.display.update()
     if (pygame.key.get_pressed())[pygame.K_UP] and ordo>32:
 
         screen.blit(bewegt_oben, (ab, ordo))
-        ordo-=1
-    #pygame.display.update()
+        ordo-=0.3
+    pygame.display.update()
 
 
 
@@ -83,8 +83,9 @@ def spielfigur():
 
 
 def spielfeld():
-    global x,y,ab,ordo,vector
-    B=[]
+    global x,y,ab,ordo
+    vector=[]
+
     #screen.blit(figur1, (ab, ordo))
     with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
@@ -98,20 +99,20 @@ def spielfeld():
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
             # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
+                vector.append((x,y))
                 screen.blit(stein, (x, y))
                 x += stein.get_width()
             else:
                 x += stein.get_width()
-            vector=(x,y)
-            B.append(vector)
-            print(vector)
+
+            #print(vector)
         x = 0
         y += stein.get_height()
 
 
-        pygame.display.update()
+        #pygame.display.update()
 
-    return spielfigur()
+    return vector
 
 
 
@@ -121,6 +122,7 @@ while True:
 
 
     spielfeld()
+    spielfigur()
     # if menu() == None:
     #     menu()
     # else:
@@ -129,7 +131,7 @@ while True:
     #         spielfigur()
 
 
-    pygame.display.update()
+    #pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over
