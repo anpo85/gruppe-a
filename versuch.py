@@ -11,7 +11,7 @@ screen = pygame.display.set_mode((640,640))
 pygame.display.set_caption("GUERILLA")
 stein = pygame.image.load("brick/brick1.png")
 background = pygame.image.load("bg/bg10.png")
-screen.blit(background, (0, 0))
+#screen.blit(background, (0, 0))
 
 #figur zeichnen
 figur1= pygame.image.load("f1/rg1.png")
@@ -20,7 +20,7 @@ bewegt_links = pygame.image.load("f1/lf1.png")#[pygame.image.load("f1/lf.png"),p
 bewegt_oben = pygame.image.load("f1/up1.png")#[pygame.image.load("f1/up.png"),pygame.image.load("f1/up1.png"),pygame.image.load("f1/up2.png"),pygame.image.load("f1/up3.png"),pygame.image.load("f1/up4.png"),pygame.image.load("f1/up5.png"),pygame.image.load("f1/up6.png"),pygame.image.load("f1/up7.png"),pygame.image.load("f1/up8.png")]
 bewegt_unten = pygame.image.load("f1/dw1.png")#[pygame.image.load("f1/dw.png"),pygame.image.load("f1/dw1.png"),pygame.image.load("f1/dw2.png"),pygame.image.load("f1/dw3.png"),pygame.image.load("f1/dw4.png"),pygame.image.load("f1/dw5.png"),pygame.image.load("f1/dw6.png"),pygame.image.load("f1/dw7.png"),pygame.image.load("f1/dw8.png"),]
 
-screen.blit(figur1,(0,32))
+#screen.blit(figur1,(0,32))
 j=0
 
 
@@ -35,7 +35,7 @@ ab=0
 ordo = 32
 #screen.blit(figur1,(ab, ordo))
 
-wahl= "spielfeld2.txt"
+wahl= "spielfeld1.txt"
 
 
 
@@ -57,18 +57,19 @@ def menu():
 def spielfigur():
     global ab, ordo
 
-    screen.blit(background, (0, 0))
+   # screen.blit(background, (0, 0))
     screen.blit(figur1, (ab, ordo))
-    spielfeld()
+
     if (pygame.key.get_pressed())[pygame.K_DOWN] and ordo < 610:
-        spielfeld()
 
         screen.blit(bewegt_unten, (ab, ordo))
         ordo += 1
+        pygame.display.update()
     if (pygame.key.get_pressed())[pygame.K_RIGHT] and ab < 610:
-        spielfeld()
+
         screen.blit(bewegt_recht, (ab, ordo))
         ab += 1
+        pygame.display.update()
     if (pygame.key.get_pressed())[pygame.K_LEFT] and ab > 0:
         screen.blit(bewegt_links, (ab, ordo))
         ab -= 1
@@ -76,33 +77,38 @@ def spielfigur():
     if (pygame.key.get_pressed())[pygame.K_UP] and ordo > 0:
         screen.blit(bewegt_oben, (ab, ordo))
         ordo -= 1
+        pygame.display.update()
+
+    pygame.display.update()
 
 
 def spielfeld():
-    global x,y,ab
-
-
-    with open(menu(), "r") as f:  # Datei Spielfeld lesen als f und
+    global x, y  # ,stein_rect_col, coord
+    x, y = 0, 0
+    screen.blit(background, (0, 0))
+    screen.blit(figur1, (ab, ordo))
+    with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
-        # print(feld)
-
     # Sachen auf das Spielfeld malen.
     # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
     for zeile in feld:
+
         # Durchlauf über das Element in 'zeile'
         for i in range(0, len(zeile) - 1):
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
             # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
+                # coord.add((x, y)) #save all the positions of Blocks
                 screen.blit(stein, (x, y))
                 x += stein.get_width()
+
             else:
                 x += stein.get_width()
         x = 0
         y += stein.get_height()
 
 
-        pygame.display.update()
+        #pygame.display.update()
 
 
 
@@ -111,11 +117,14 @@ def spielfeld():
 #Die Spielschleife(Das Zentrale Element des Spiels)
 while True:
 
-    if menu() == None:
-        menu()
-    else:
-        spielfeld()
+    spielfigur()
+    spielfeld()
 
+    # if menu() == None:
+    #     menu()
+    # else:
+    #     spielfeld()
+    pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over
