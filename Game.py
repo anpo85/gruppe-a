@@ -53,8 +53,7 @@ def menu():
 def spielfigur():
 
     global ab,ordo
-    ab=0
-    ordo=32
+
 
     screen.blit(figur1, (ab, ordo))
 
@@ -78,11 +77,10 @@ def spielfigur():
         screen.blit(bewegt_oben, (ab, ordo))
         ordo-=0.3
         #pygame.display.update()
-
-
+    pygame.display.update()
      #for (a,b) in vector:
          
-pygame.display.update()
+
 
 
 
@@ -92,7 +90,7 @@ pygame.display.update()
 
 
 def spielfeld():
-    global x,y#, vector
+    global x,y, vector
     x,y=0,0
     screen.blit(background, (0, 0))
     #screen.blit(figur1, (ab, ordo))
@@ -108,7 +106,7 @@ def spielfeld():
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
             # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
-                #vector.append((x,y))
+                vector.append((x,y))
                 screen.blit(stein, (x, y))
                 x += stein.get_width()
             else:
@@ -121,7 +119,7 @@ def spielfeld():
 
         #pygame.display.update()
 
-    #return vector
+    return vector
 
 
 
@@ -141,7 +139,7 @@ while True:
     #         spielfigur()
 
 
-    pygame.display.update()
+    #pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over
