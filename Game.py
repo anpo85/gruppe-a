@@ -53,7 +53,9 @@ def menu():
 def spielfigur():
 
     global ab,ordo
-    #+screen.blit(background, (0, 0))
+    ab=0
+    ordo=32
+
     screen.blit(figur1, (ab, ordo))
 
     if (pygame.key.get_pressed())[pygame.K_DOWN] and ordo< 580:
@@ -80,7 +82,7 @@ def spielfigur():
 
      #for (a,b) in vector:
          
-    pygame.display.update()
+pygame.display.update()
 
 
 
