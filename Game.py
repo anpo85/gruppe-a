@@ -13,7 +13,7 @@ screen = pygame.display.set_mode((640,640))
 pygame.display.set_caption("GUERILLA")
 stein = pygame.image.load("brick/brick1.png")
 background = pygame.image.load("bg/bg10.png")
-screen.blit(background, (0, 0))
+
 
 #figur zeichnen
 figur1= pygame.image.load("f1/rg1.png")
@@ -54,7 +54,7 @@ def spielfigur():
 
     global ab,ordo
     #+screen.blit(background, (0, 0))
-    #screen.blit(figur1, (ab, ordo))
+    screen.blit(figur1, (ab, ordo))
 
     if (pygame.key.get_pressed())[pygame.K_DOWN] and ordo< 580:
 
@@ -91,8 +91,8 @@ def spielfigur():
 
 def spielfeld():
     global x,y,ab,ordo, vector
-
-    screen.blit(figur1, (ab, ordo))
+    screen.blit(background, (0, 0))
+    # screen.blit(figur1, (ab, ordo))
     with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
         # print(feld)
