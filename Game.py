@@ -76,7 +76,7 @@ def bullet(direct_x, direct_y):
     lifetime = 15
 
     for i in range(lifetime):
-        pygame.draw.circle(bg, (255, 255, 255), (xb, yb), 2)
+        pygame.draw.circle(screen, (255, 255, 255), (xb, yb), 2)
         xb += direct_x * i*speed2
         yb += direct_y * i*speed2
         pygame.display.update()
@@ -181,7 +181,8 @@ def spieler():
                 'Top colision '
                 # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
 
-                y_fig = max(b + 33, y_fig)
+                y_fig = b + 35
+
 
             elif down and wall_rect(a, b).colliderect(player_rect()):
                 'Bottom Collision'
@@ -206,12 +207,9 @@ spielfelder = ["spielfeld1.txt", "spielfeld2.txt", "spielfeld3.txt"]
 
 def menu():
     'this function manage the menu'
-    keys = pygame.key.get_pressed()
-    screen.fill((255, 255, 255))
-    bout1 = pygame.draw.rect(screen, ('green'), (150, 150, 50, 50))
-    bout2 = pygame.draw.rect(screen, ('green'), (200, 150, 50, 50))
 
-    if keys[pygame.K_1]:
+
+    '''if keys[pygame.K_1]:
         choix = 0
         return choix
     if keys[pygame.K_2]:
@@ -220,15 +218,15 @@ def menu():
     if keys[pygame.K_3]:
         choix = 2
         return choix
-    return None
+    return None'''
 
 
-def draw_spielfeld():
+def draw_spielfeld(f):
     'Draw the Game field in function of the Binary-text file'
     global x, y, stein_rect_col, coord
     x, y = 0, 0
     screen.blit(bg, (0, 0))
-    with open(spielfelder[0], "r") as f:  # Datei Spielfeld lesen als f und
+    with open(spielfelder[f], "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     # Sachen auf das Spielfeld malen.
     # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
@@ -253,18 +251,34 @@ def draw_spielfeld():
 #Menu
 runMenu = True
 runGame = True
+champ =0
+while runMenu:
+    pos = pygame.mouse.get_pos()
+    keys = pygame.key.get_pressed()
+    screen.fill((255, 255, 255))
+    bout1 = pygame.draw.rect(screen, ('green'), (150, 150, 200, 50))
+    bout2 = pygame.draw.rect(screen, ('blue'), (0,0, 200, 50))
+    if bout1.collidepoint(pos):
+        bout1 = pygame.draw.rect(screen, ('orange'), (150, 150, 200, 50))
+        if pygame.mouse.get_pressed()[0] == 1:
+            pygame.time.delay(1000)
+            champ = 1
+            runMenu = False
+    pygame.display.update()
 
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            # Game is over
+
+            sys.exit()
 
 
 # Die Spielschleife(Das Zentrale Element des Spiels)
 while runGame:
-    while runMenu:
-        menu()
-        runMenu = False
 
 
     spieler()
-    draw_spielfeld()
+    draw_spielfeld(champ)
     screen.blit(surface, (0, 0))
 
     #print(coord)
