@@ -1,16 +1,20 @@
-from logging import fatal
+
 
 import pygame
 import sys
 
+
 pygame.init()
 
 # Fenster erstellen
-screen = pygame.display.set_mode((640, 640))
+width = 640
+height = 640
+screen = pygame.display.set_mode((width, height))
 # Name des Fensters
 pygame.display.set_caption("GUERILLA")
 # Transparency managment variable
-surface = pygame.Surface((640, 640), pygame.SRCALPHA)# managr the transparency of all the collision rectangle
+surface = pygame.Surface((width,height), pygame.SRCALPHA)# managr the transparency of all the collision rectangle
+
 
 x = 0
 y = 0
@@ -70,11 +74,12 @@ def bullet(direct_x, direct_y):
     xb = x_fig + 16
     yb = y_fig + 16
     lifetime = 15
-    pygame.draw.circle(screen, (255, 255, 255), (xb, yb), 2).
-    for i in range(lifetime):
 
+    for i in range(lifetime):
+        pygame.draw.circle(bg, (255, 255, 255), (xb, yb), 2)
         xb += direct_x * i*speed2
         yb += direct_y * i*speed2
+        pygame.display.update()
 
 
 def call_bullet():
@@ -200,7 +205,12 @@ spielfelder = ["spielfeld1.txt", "spielfeld2.txt", "spielfeld3.txt"]
 
 
 def menu():
+    'this function manage the menu'
     keys = pygame.key.get_pressed()
+    screen.fill((255, 255, 255))
+    bout1 = pygame.draw.rect(screen, ('green'), (150, 150, 50, 50))
+    bout2 = pygame.draw.rect(screen, ('green'), (200, 150, 50, 50))
+
     if keys[pygame.K_1]:
         choix = 0
         return choix
@@ -238,12 +248,20 @@ def draw_spielfeld():
         x = 0
         y += stein.get_height()
     #pygame.display.update()
-    return coord  # return the positions of Blocks
+    return coord, print(coord)  # return the positions of Blocks
+
+#Menu
+runMenu = True
+runGame = True
 
 
 
 # Die Spielschleife(Das Zentrale Element des Spiels)
-while True:
+while runGame:
+    while runMenu:
+        menu()
+        runMenu = False
+
 
     spieler()
     draw_spielfeld()
@@ -256,4 +274,5 @@ while True:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over
+            runGame = False
             sys.exit()
