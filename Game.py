@@ -47,7 +47,7 @@ surface_balle = pygame.Surface((width,height))
 # Stelle der Figure
 x_fig = 320
 y_fig = 320
-speed = 2
+speed = 1
 fps = 64  # frame per second
 
 # collision foonctions
@@ -125,7 +125,7 @@ def spieler():
     down = False
 
     keys = pygame.key.get_pressed()
-    for move in range(0, 8):
+    for move in range(0, 16):
 
         # ------keys of move----
 
@@ -186,14 +186,13 @@ def spieler():
             if up and wall_rect(a, b).colliderect(player_rect()):
                 'Top colision '
                 # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-
                 y_fig = b + 35
 
 
             elif down and wall_rect(a, b).colliderect(player_rect()):
                 'Bottom Collision'
                 # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-                y_fig = min(b - 33, y_fig)
+                y_fig = b - 33
             elif left and wall_rect(a, b).colliderect(player_rect()):
                 'Left Collision'
                 # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
@@ -203,7 +202,7 @@ def spieler():
                 # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
                 x_fig = min(a - 33, x_fig)
 
-    # pygame.time.Clock().tick(16)
+    pygame.display.flip()
     pygame.display.update()
 
 
@@ -235,7 +234,6 @@ def draw_spielfeld(f):
                 x += stein.get_width()
         x = 0
         y += stein.get_height()
-    #pygame.display.update()
     return coord, print(coord)  # return the positions of Blocks
 
 #Menu
@@ -255,6 +253,12 @@ b_info = pygame.image.load("Buttons/button_info.png")
 def menu():
     'this function manage the menu'
     global runMenu, runGame
+    pygame.mixer.init()
+    #loading of usefull musics
+
+    pygame.mixer.music.load("sound/button/beep4.wav")
+
+
     while runMenu:
         #prinnting of text
         show_text(menu_image, 'GURILLA', police='Warning')# title
@@ -274,20 +278,27 @@ def menu():
         text2 = show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')
         text3 = show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')
         if bout1.collidepoint(pos):
+
             pygame.draw.rect(screen, ('green'), (50, 500, 150, 50))
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
+
             if pygame.mouse.get_pressed()[0] == 1:
                 pygame.time.delay(1000)
                 champ = 0
                 runMenu = False
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('blue'), (50, 600, 150, 50))
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
                 pygame.time.delay(1000)
                 champ = 1
                 runMenu = False
         if bout3.collidepoint(pos):
-            menu_image.blit(b_back, (0, -100))
             pygame.draw.rect(screen, ('#FFF00F'), (50, 700, 150, 50))
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
                 pygame.time.delay(1000)
                 champ = 2
@@ -322,18 +333,22 @@ def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(75
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
 
-score_bande()
+score_bande()# Score and infos area
 
 
 
 #call of the menue
 menu()
+
+pygame.mixer.music.load("sound/music.mid")
+pygame.mixer.music.play(-1)
+draw_spielfeld(champ)
 # Die Spielschleife(Das Zentrale Element des Spiels)
 while runGame:
 
 
     spieler()
-    draw_spielfeld(champ)
+
     screen.blit(surface, (0, 0))
 
     #print(coord)
