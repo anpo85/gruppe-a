@@ -78,9 +78,9 @@ def spielfigur():
         #pygame.display.update()
 
 
-    for (a,b) in vector:
-        if down and (a,b)!=(ab,ordo):
-            ordo=a+32
+        for (a,b) in vector:
+            if down and (a,b)!=(ab,ordo):
+                ordo=a+32
 
     pygame.display.update()
      #for (a,b) in vector:
