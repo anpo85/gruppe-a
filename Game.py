@@ -353,6 +353,7 @@ while runGame:
 
     #print(coord)
 
+
     pygame.time.Clock().tick(fps)
     pygame.display.update()
     for event in pygame.event.get():
