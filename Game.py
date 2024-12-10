@@ -77,7 +77,9 @@ def spielfigur():
         ordo-=0.3
         #pygame.display.update()
 
-
+    else:
+        screen.blit(bewegt_unten, (ab, ordo))
+        
         for (a,b) in vector:
             if down and (a,b)!=(ab,ordo):
                 ordo=a+32
