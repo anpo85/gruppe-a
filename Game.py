@@ -31,6 +31,8 @@ x=0
 y=0
 ab=0
 ordo = 32
+k = 0
+p = 1
 vector = set()
 down = True
 wahl= "spielfeld1.txt"
@@ -49,7 +51,7 @@ def menu():
     return None
 
 
-def spielfigur():
+def spielfigur(arr):
 
     global ab,ordo,down
 
@@ -107,26 +109,29 @@ def spielfeld():
 
     # Sachen auf das Spielfeld malen.
     # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
+    j = 0
+    arr = [[0 for _ in range(20)] for _ in range(20)]
     for zeile in feld:
         # Durchlauf über das Element in 'zeile'
         for i in range(0, len(zeile) - 1):
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
             # wir wollen eine Wand lassen für den 1 und die Straße für den 0, dann die länge x und die Breite y der Wand wird inkrementiert bis die dimension des Bildschirm.
             if pos == "1":
+                arr[j][i] = 1
                 vector.add((x,y))
                 screen.blit(stein, (x, y))
                 x += stein.get_width()
             else:
                 x += stein.get_width()
-
+        j+=1
         #print(vector)
         x = 0
         y += stein.get_height()
 
-
         #pygame.display.update()
 
-    return vector
+    return vector , arr
+
 
 
 
@@ -136,8 +141,10 @@ while True:
 
 
 
-    spielfigur()
-    spielfeld()
+
+    _ ,arr = spielfeld()
+    spielfigur(arr)
+
     # if menu() == None:
     #     menu()
     # else:
@@ -151,4 +158,3 @@ while True:
         if event.type == pygame.QUIT:
             # Game is over
             sys.exit()
-
