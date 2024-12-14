@@ -15,10 +15,10 @@ background = pygame.image.load("bg/bg10.png")
 
 #figur zeichnen
 figur1= pygame.image.load("f1/dw1.png")
-bewegt_recht = pygame.image.load("f1/rg1.png")#[pygame.image.load("f1/rg.png"),pygame.image.load("f1/rg1.png"),pygame.image.load("f1/rg2.png"),pygame.image.load("f1/rg3.png"),pygame.image.load("f1/rg4.png"),pygame.image.load("f1/rg5.png"),pygame.image.load("f1/rg6.png"),pygame.image.load("f1/rg7.png"),pygame.image.load("f1/rg8.png")]
-bewegt_links = pygame.image.load("f1/lf1.png")#[pygame.image.load("f1/lf.png"),pygame.image.load("f1/lf1.png"), pygame.image.load("f1/lf2.png"),pygame.image.load("f1/lf3.png"),pygame.image.load("f1/lf4.png"), pygame.image.load("f1/lf5.png"),pygame.image.load("f1/lf6.png"), pygame.image.load("f1/lf7.png"), pygame.image.load("f1/lf8.png")]
-bewegt_oben = pygame.image.load("f1/up1.png")#[pygame.image.load("f1/up.png"),pygame.image.load("f1/up1.png"),pygame.image.load("f1/up2.png"),pygame.image.load("f1/up3.png"),pygame.image.load("f1/up4.png"),pygame.image.load("f1/up5.png"),pygame.image.load("f1/up6.png"),pygame.image.load("f1/up7.png"),pygame.image.load("f1/up8.png")]
-bewegt_unten = pygame.image.load("f1/dw1.png")#[pygame.image.load("f1/dw.png"),pygame.image.load("f1/dw1.png"),pygame.image.load("f1/dw2.png"),pygame.image.load("f1/dw3.png"),pygame.image.load("f1/dw4.png"),pygame.image.load("f1/dw5.png"),pygame.image.load("f1/dw6.png"),pygame.image.load("f1/dw7.png"),pygame.image.load("f1/dw8.png"),]
+bewegt_recht = [pygame.image.load("f1/rg.png"),pygame.image.load("f1/rg1.png"),pygame.image.load("f1/rg2.png"),pygame.image.load("f1/rg3.png"),pygame.image.load("f1/rg4.png"),pygame.image.load("f1/rg5.png"),pygame.image.load("f1/rg6.png"),pygame.image.load("f1/rg7.png"),pygame.image.load("f1/rg8.png")]
+bewegt_links = [pygame.image.load("f1/lf.png"),pygame.image.load("f1/lf1.png"), pygame.image.load("f1/lf2.png"),pygame.image.load("f1/lf3.png"),pygame.image.load("f1/lf4.png"), pygame.image.load("f1/lf5.png"),pygame.image.load("f1/lf6.png"), pygame.image.load("f1/lf7.png"), pygame.image.load("f1/lf8.png")]
+bewegt_oben = [pygame.image.load("f1/up.png"),pygame.image.load("f1/up1.png"),pygame.image.load("f1/up2.png"),pygame.image.load("f1/up3.png"),pygame.image.load("f1/up4.png"),pygame.image.load("f1/up5.png"),pygame.image.load("f1/up6.png"),pygame.image.load("f1/up7.png"),pygame.image.load("f1/up8.png")]
+bewegt_unten = [pygame.image.load("f1/dw.png"),pygame.image.load("f1/dw1.png"),pygame.image.load("f1/dw2.png"),pygame.image.load("f1/dw3.png"),pygame.image.load("f1/dw4.png"),pygame.image.load("f1/dw5.png"),pygame.image.load("f1/dw6.png"),pygame.image.load("f1/dw7.png"),pygame.image.load("f1/dw8.png"),]
 
 #screen.blit(figur1,(0,32))
 j=0
@@ -55,29 +55,30 @@ wahl= "spielfeld1.txt"
 
 
 def spielfigur():
-    global ab, ordo
+    global ab, ordo,down
+    down =False
 
-   # screen.blit(background, (0, 0))
     screen.blit(figur1, (ab, ordo))
+    for bewegt in range(0,8):
 
-    if (pygame.key.get_pressed())[pygame.K_DOWN] and ordo < 610:
+        if (pygame.key.get_pressed())[pygame.K_DOWN] and ordo < 610:
 
-        screen.blit(bewegt_unten, (ab, ordo))
-        ordo += 1
-        pygame.display.update()
-    if (pygame.key.get_pressed())[pygame.K_RIGHT] and ab < 610:
+            screen.blit(bewegt_unten[bewegt], (ab, ordo))
+            ordo += 1
+            down= True
+        if (pygame.key.get_pressed())[pygame.K_RIGHT] and ab < 610:
 
-        screen.blit(bewegt_recht, (ab, ordo))
-        ab += 1
-        pygame.display.update()
-    if (pygame.key.get_pressed())[pygame.K_LEFT] and ab > 0:
-        screen.blit(bewegt_links, (ab, ordo))
-        ab -= 1
-        pygame.display.update()
-    if (pygame.key.get_pressed())[pygame.K_UP] and ordo > 0:
-        screen.blit(bewegt_oben, (ab, ordo))
-        ordo -= 1
-        pygame.display.update()
+            screen.blit(bewegt_recht[bewegt], (ab, ordo))
+            ab += 1
+            down=False
+        if (pygame.key.get_pressed())[pygame.K_LEFT] and ab > 0:
+            screen.blit(bewegt_links[bewegt], (ab, ordo))
+            ab -= 1
+
+        if (pygame.key.get_pressed())[pygame.K_UP] and ordo > 0:
+            screen.blit(bewegt_oben[bewegt], (ab, ordo))
+            ordo -= 1
+
 
     pygame.display.update()
 
@@ -86,7 +87,7 @@ def spielfeld():
     global x, y  # ,stein_rect_col, coord
     x, y = 0, 0
     screen.blit(background, (0, 0))
-    screen.blit(figur1, (ab, ordo))
+
     with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     # Sachen auf das Spielfeld malen.
