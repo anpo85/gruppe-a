@@ -14,7 +14,7 @@ background = pygame.image.load("bg/bg10.png")
 #screen.blit(background, (0, 0))
 
 #figur zeichnen
-figur1= pygame.image.load("f1/rg1.png")
+figur1= pygame.image.load("f1/dw1.png")
 bewegt_recht = pygame.image.load("f1/rg1.png")#[pygame.image.load("f1/rg.png"),pygame.image.load("f1/rg1.png"),pygame.image.load("f1/rg2.png"),pygame.image.load("f1/rg3.png"),pygame.image.load("f1/rg4.png"),pygame.image.load("f1/rg5.png"),pygame.image.load("f1/rg6.png"),pygame.image.load("f1/rg7.png"),pygame.image.load("f1/rg8.png")]
 bewegt_links = pygame.image.load("f1/lf1.png")#[pygame.image.load("f1/lf.png"),pygame.image.load("f1/lf1.png"), pygame.image.load("f1/lf2.png"),pygame.image.load("f1/lf3.png"),pygame.image.load("f1/lf4.png"), pygame.image.load("f1/lf5.png"),pygame.image.load("f1/lf6.png"), pygame.image.load("f1/lf7.png"), pygame.image.load("f1/lf8.png")]
 bewegt_oben = pygame.image.load("f1/up1.png")#[pygame.image.load("f1/up.png"),pygame.image.load("f1/up1.png"),pygame.image.load("f1/up2.png"),pygame.image.load("f1/up3.png"),pygame.image.load("f1/up4.png"),pygame.image.load("f1/up5.png"),pygame.image.load("f1/up6.png"),pygame.image.load("f1/up7.png"),pygame.image.load("f1/up8.png")]
@@ -40,18 +40,18 @@ wahl= "spielfeld1.txt"
 
 
 
-def menu():
-    global felder
-    #screen.fill((64,64,64))
-    if pygame.key.get_pressed()[pygame.K_1]:
-        return felder[0]
-
-    if pygame.key.get_pressed()[pygame.K_2]:
-        return felder[1]
-
-    if pygame.key.get_pressed()[pygame.K_3]:
-        return felder[2]
-    return None
+# def menu():
+#     global felder
+#     #screen.fill((64,64,64))
+#     if pygame.key.get_pressed()[pygame.K_1]:
+#         return felder[0]
+#
+#     if pygame.key.get_pressed()[pygame.K_2]:
+#         return felder[1]
+#
+#     if pygame.key.get_pressed()[pygame.K_3]:
+#         return felder[2]
+#     return None
 
 
 def spielfigur():
@@ -124,7 +124,7 @@ while True:
     #     menu()
     # else:
     #     spielfeld()
-    pygame.display.update()
+    #pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over

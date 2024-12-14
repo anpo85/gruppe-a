@@ -34,7 +34,9 @@ ordo = 32
 k = 0
 p = 1
 vector = set()
+arr=[[]]
 down = True
+n, m = 0, 0
 wahl= "spielfeld1.txt"
 
 def menu():
@@ -51,9 +53,9 @@ def menu():
     return None
 
 
-def spielfigur(arr):
+def spielfigur():
 
-    global ab,ordo,down
+    global ab,ordo,down,arr,n,m
 
 
     screen.blit(figur1, (ab, ordo))
@@ -82,10 +84,15 @@ def spielfigur(arr):
     else:
         screen.blit(bewegt_unten, (ab, ordo))
         
-        for (a,b) in vector:
-            if down and (a,b)==(ab,ordo):
-                ordo=a+32
-
+        # for (a,b) in vector:
+        #     if down and (a,b)==(ab,ordo):
+     #         ordo=a+32
+    for n,m in range len(arr):
+        print(n)
+        if down and n != 1:
+           ordo+=1
+        elif down and n == 1:
+            ordo+=32
     pygame.display.update()
      #for (a,b) in vector:
          
@@ -99,8 +106,9 @@ def spielfigur(arr):
 
 
 def spielfeld():
-    global x,y, vector
+    global x,y, vector,arr
     x,y=0,0
+    #arr=[]
     screen.blit(background, (0, 0))
     #screen.blit(figur1, (ab, ordo))
     with open(wahl, "r") as f:  # Datei Spielfeld lesen als f und
@@ -139,11 +147,9 @@ def spielfeld():
 #Die Spielschleife(Das Zentrale Element des Spiels)
 while True:
 
+    spielfigur()
+    spielfeld()
 
-
-
-    _ ,arr = spielfeld()
-    spielfigur(arr)
 
     # if menu() == None:
     #     menu()
