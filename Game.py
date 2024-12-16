@@ -87,12 +87,12 @@ def spielfigur():
         # for (a,b) in vector:
         #     if down and (a,b)==(ab,ordo):
      #         ordo=a+32
-    for n,m in range len(arr):
-        print(n)
-        if down and n != 1:
-           ordo+=1
-        elif down and n == 1:
-            ordo+=32
+    # for n,m in range len(arr):
+    #     print(n)
+    #     if down and n != 1:
+    #        ordo+=1
+    #     elif down and n == 1:
+    #         ordo+=32
     pygame.display.update()
      #for (a,b) in vector:
          
