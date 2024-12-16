@@ -12,6 +12,7 @@ width = 1500
 height = 800
 screen = pygame.display.set_mode((width, height))
 
+
 pygame.display.is_fullscreen()
 # Name des Fensters
 pygame.display.set_caption("GUERILLA")
@@ -49,14 +50,11 @@ surface_balle = pygame.Surface((width,height))
 # Stelle der Figure
 x_fig = 320
 y_fig = 320
-speed = 1
+speed = 0.05
 fps = 64  # frame per second
 
 # collision foonctions
-coord = set()  # set of all the positions of Brics
-'''def colision(rect1,rect2,a,b):
-    if rect1.colliderect(rect2):
-        return pygame.draw.rect(screen, ('red'),(a-1, b-1, 34, 34))'''
+coord = set()  # set of all the positions of
 
 
 # colision rectangles
@@ -73,35 +71,7 @@ def player_rect():
     fig_rect_col = pygame.draw.rect(surface, (0, 0, 0, 0), (x_fig, y_fig, 32, 32))  # Coliisonrectangle for the player
     return fig_rect_col
 
-
-# creation of bullet
-'''def bullet(direct_x, direct_y):
-    'this function manage the bullet'
-    global balle
-    speed2 = 5
-    xb = x_fig+16
-    yb =y_fig +16
-    lifetime = 15
-    bg.blit(balle, (xb, yb))
-    xb += direct_x * speed2
-    yb += direct_y * speed2'''
-#------test bullet with classes
-class bullet(object):
-    def __init__(self, start_x, start_y):
-        self.start_x = start_x
-        self.start_y = start_y
-        self.showbullet(self.start_x, self.start_y)
-    def showbullet(self,pos_x,pos_y):
-        pygame.draw.rect(screen, (0, 0, 0, 0), (pos_x, pos_y, 10, 10))
-    def move(self, direct_x, direct_y):
-        for i in range (16):#*****************************************************************************************
-            m_x = direct_x * x_fig+i
-            m_y = direct_y * y_fig+i
-            self.showbullet(m_x,m_y)
-
-
-
-def call_bullet():
+'''def call_bullet():
     global up, down, left, right
     'this function call a bullet'
     ball = bullet(x_fig, y_fig)#********************************************
@@ -125,7 +95,7 @@ def call_bullet():
             # the bullet move upward
             bullet(0, 1)
 
-
+'''
 
 
 
@@ -139,61 +109,58 @@ def spieler():
     up = False
     down = False
     keys = pygame.key.get_pressed()
-    for move in range(0, 16):
+    for move in range(128):
 
         # ------keys of move----
 
         if keys[pygame.K_UP]:
-            screen.blit(fig_oben[move // 2], (x_fig, y_fig))
+            #bg.blit(bg, (0, -980))
+            screen.blit(fig_oben[move // 16], (x_fig, y_fig))
             y_fig = max(0, y_fig - speed)
             up = True
             down = False
             left = False
             right = False
-            call_bullet()
+            pygame.display.update()
 
             print('haut', up)
 
 
         elif keys[pygame.K_DOWN]:
-            screen.blit(fig_unter[move // 2], (x_fig, y_fig))
+            screen.blit(fig_unter[move // 16], (x_fig, y_fig))
             y_fig = min(height, y_fig + speed)
             down = True
             up = False
             left = False
             right = False
-            call_bullet()
+            pygame.display.update()
+
 
             print('bas')
 
         elif keys[pygame.K_LEFT]:
-            screen.blit(fig_links[move // 2], (x_fig, y_fig))
+            screen.blit(fig_links[move // 16], (x_fig, y_fig))
             x_fig = max(0, x_fig - speed)
             left = True
             right = False
             up = False
             down = False
-            call_bullet()
+            pygame.display.update()
+
 
             print('gauche')
 
         elif keys[pygame.K_RIGHT]:
-            screen.blit(fig_recht[move // 2], (x_fig, y_fig))
+            screen.blit(fig_recht[move // 16], (x_fig, y_fig))
             x_fig = min(width, x_fig + speed)
             right = True
             up = False
             down = False
             left = False
-            call_bullet()
-
-            print('droite')
-
+            pygame.display.update()
 
         else:
             screen.blit(fig_dow, (x_fig, y_fig))
-            if keys[pygame.K_SPACE]: call_bullet() #draw bullet
-
-
         # ---------verification of collision
         for (a, b) in coord:
             # wall_rect(a, b)
@@ -215,7 +182,7 @@ def spieler():
                 'Left Collision'
                 # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
                 x_fig = a - 33
-    playtime()# draw the play time
+    #playtime()# draw the play time
     pygame.display.flip()
 
 
@@ -223,17 +190,17 @@ def spieler():
 # Spielfeld Datei offnen
 spielfelder = ["spielfeld1.txt", "spielfeld2.txt", "spielfeld3.txt"]
 
-def draw_spielfeld(f):
+def spielfeld_datei(f):
+    with open(spielfelder[f], "r") as f:  # Datei Spielfeld lesen als f und
+        feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
+    return feld
+
+def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
     global x, y, stein_rect_col, coord
     x, y = 0, 0
-    screen.blit(bg, (0, -980))
-    with open(spielfelder[f], "r") as f:  # Datei Spielfeld lesen als f und
-        feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
-    # Sachen auf das Spielfeld malen.
-    # Wir betrachten ein Element der Liste Feld als 'zeile', was eine Menge von 1 und 0 ist
+    #screen.blit(bg, (0, -980))
     for zeile in feld:
-
         # Durchlauf über das Element in 'zeile'
         for i in range(0, len(zeile) - 1):
             pos = zeile[i]  # 'pos' repräsentiert ein Element in zeile entweder 1 oder 0
@@ -242,6 +209,7 @@ def draw_spielfeld(f):
                 coord.add((x, y))  # save all the positions of Blocks
                 screen.blit(stein, (x, y))
                 x += stein.get_width()
+
 
             else:
                 x += stein.get_width()
@@ -291,6 +259,7 @@ def menu():
         text1= show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 520), color='white')
         text2 = show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')
         text3 = show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')
+
         if bout1.collidepoint(pos):
 
             pygame.draw.rect(screen, ('green'), (50, 500, 150, 50))
@@ -347,7 +316,7 @@ def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(75
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
 #--------play time------
-def playtime():
+'''def playtime():
     'this function set and draw the play time'
     second = pygame.time.get_ticks() // 1000
     minute  =pygame.time.get_ticks() // 60000
@@ -357,8 +326,7 @@ def playtime():
         time = str(minute) + ':' + str(second)
     else:
         time = str(minute) + ':' + str(second)
-    show_text(screen,time,30, position=(750,60),color= ('white'), police='Warning')
-
+    show_text(screen,time,30, position=(750,60),color= ('white'), police='Warning')'''
 
 
 #-----------calling on functions-----------------------
@@ -367,23 +335,24 @@ score_bande()# Score and infos area
 
 #call of the menue
 menu()
-
-pygame.mixer.music.load("sound/music.mid")
+#------Background music--------------------------
+pygame.mixer.music.load("sounds/battle-march-action-loop-6935.mp3")
+pygame.mixer.music.set_volume(500)
 pygame.mixer.music.play(-1)
+#--------------------------------------------------------
+
 
 # Die Spielschleife(Das Zentrale Element des Spiels)
+
 while runGame:
 
-    draw_spielfeld(champ)
+
+    screen.blit(bg, (0, -980))
+    draw_spielfeld(spielfeld_datei(champ))
     spieler()
 
-    screen.blit(surface, (0, 0))
 
-
-    #print(coord)
-
-
-
+    #pygame.time.Clock().tick(32)
     pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
