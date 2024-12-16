@@ -3,9 +3,6 @@
 import pygame
 import sys
 
-from fontTools.designspaceLib import posix
-
-from Game import champ
 
 pygame.init()
 
@@ -97,7 +94,7 @@ def player_rect():
 # Stelle der Figure
 x_fig = 320
 y_fig = 320
-speed = 0.5
+speed = 1
 fps = 64  # frame per second
 
 def spieler():
@@ -111,9 +108,11 @@ def spieler():
     keys = pygame.key.get_pressed()
 
     # ------keys of move----
-    for move in range(16):
-        if keys[pygame.K_UP]:
-            screen.blit(fig_oben[move//2], (x_fig, y_fig))
+
+    if keys[pygame.K_UP]:
+        for move in range(4):
+            bgs.blit(bgs,(0,0))
+            screen.blit(fig_oben[move*2], (x_fig, y_fig))
             y_fig = max(0, y_fig - speed)
             up= True
             down = False
@@ -121,32 +120,41 @@ def spieler():
             right = False
             pygame.display.update()
 
-        elif keys[pygame.K_DOWN]:
-            screen.blit(fig_unter[0], (x_fig, y_fig))
+    elif keys[pygame.K_DOWN]:
+        for move in range(4):
+            bgs.blit(bgs, (0, 0))
+            screen.blit(fig_unter[move*2], (x_fig, y_fig))
             y_fig = min(height, y_fig + speed)
             down = True
             up = False
             left = False
             right = False
+            pygame.display.update()
 
-        elif keys[pygame.K_LEFT]:
-            screen.blit(fig_links[0], (x_fig, y_fig))
+    elif keys[pygame.K_LEFT]:
+        for move in range(4):
+            bgs.blit(bgs, (0, 0))
+            screen.blit(fig_links[move*2], (x_fig, y_fig))
             x_fig = max(0, x_fig - speed)
             left = True
             right = False
             up = False
             down = False
+            pygame.display.update()
 
-        elif keys[pygame.K_RIGHT]:
-            screen.blit(fig_recht[0], (x_fig, y_fig))
+    elif keys[pygame.K_RIGHT]:
+        for move in range(4):
+            screen.blit(fig_recht[move*2], (x_fig, y_fig))
             x_fig = min(width, x_fig + speed)
             right = True
             up = False
             down = False
             left = False
+            pygame.display.update()
 
-        else:
-            screen.blit(fig_dow, (x_fig, y_fig))
+    else:
+        screen.blit(fig_dow, (x_fig, y_fig))
+        pygame.display.update()
     # ---------verification of collision
     for (a, b) in coord:
         # wall_rect(a, b)
@@ -169,13 +177,13 @@ def spieler():
             # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
             x_fig = a - 33
     #playtime()# draw the play time
-    pygame.display.flip()
+    #pygame.display.flip()
 
 
 #------------------spielfeld------------------------
 # Spielfeld Datei offnen
 spielfelder = ["spielfeld1.txt", "spielfeld2.txt", "spielfeld3.txt"]
-
+champ2=0
 def spielfeld_datei(f=0):
     with open(spielfelder[f], "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
@@ -185,7 +193,6 @@ def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
     global x, y, stein_rect_col, coord
     x, y = 0, 0
-    screen.blit(bg, (0, -980))
     for zeile in feld:
         # Durchlauf über das Element in 'zeile'
         for i in range(0, len(zeile) - 1):
@@ -202,18 +209,89 @@ def draw_spielfeld(feld):
         y += stein.get_height()
     return coord, print(coord)  # return the positions of Blocks
 
+def menu():
+    'this function manage the menu'
+    global runMenu, runGame, champ2
+    pygame.mixer.init()
+    #loading of usefull musics
+
+    pygame.mixer.music.load("sound/button/beep4.wav")
+
+
+    while runMenu:
+        #prinnting of text
+        show_text(menu_image, 'GURILLA', police='Warning')# title
+
+
+        pos = pygame.mouse.get_pos()# return the mouse position
+        keys = pygame.key.get_pressed()
+        screen.blit(menu_image, (0, -100))
+
+        #Buttons for the Choice of the field
+        bout1 = pygame.draw.rect(screen, ('dark green'), (50, 500, 150, 50))
+        bout2 = pygame.draw.rect(screen, ('dark blue'), (50, 600, 150, 50))
+        bout3 = pygame.draw.rect(screen, ('#DED10D'), (50, 700, 150, 50))
+
+        #Texte on Button
+        text1= show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 520), color='white')
+        text2 = show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')
+        text3 = show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')
+
+        if bout1.collidepoint(pos):
+
+            pygame.draw.rect(screen, ('green'), (50, 500, 150, 50))
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
+
+            if pygame.mouse.get_pressed()[0] == 1:
+                pygame.time.delay(1000)
+                champ2 = 0
+                runMenu = False
+        if bout2.collidepoint(pos):
+            pygame.draw.rect(screen, ('blue'), (50, 600, 150, 50))
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
+            if pygame.mouse.get_pressed()[0] == 1:
+                pygame.time.delay(1000)
+                champ2 = 1
+                runMenu = False
+        if bout3.collidepoint(pos):
+            pygame.draw.rect(screen, ('#FFF00F'), (50, 700, 150, 50))
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
+            if pygame.mouse.get_pressed()[0] == 1:
+                pygame.time.delay(1000)
+                champ2 = 2
+                runMenu = False
+        pygame.display.update()
+
+        #close the game
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                # Game is over
+                sys.exit()
+#-----------------------------------------
+def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(750, 250), police ='Arial'):
+    'this function simplfy the drawing of tex on screen'
+    global menu_image
+    game_name =text
+    police_local = pygame.font.SysFont(police, size)
+    text_surface = police_local.render(game_name, True, color)
+
+    text_rect = text_surface.get_rect()
+    objekt.blit(text_surface, text_surface.get_rect(center = position))
+
+
+spielfeld_datei(champ2)
+bgs = pygame.image.load("bg/bgs"+str(champ2)+".png")
+
+draw_spielfeld(spielfeld_datei())
 runGame = True
-bgs = pygame.image.load("bg/bgs"+str(champ))
-
-#draw_spielfeld(spielfeld_datei())
 while runGame:
-    #screen.blit(bgs, (0, -980))
-
-    #screen.blit(bg, (0, -980))
+    screen.blit(bgs, (0, 0))
     spieler()
 
-
-    #pygame.time.Clock().tick(fps)
+    pygame.time.Clock().tick(fps)
     pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:

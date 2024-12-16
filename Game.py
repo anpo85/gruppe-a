@@ -50,7 +50,7 @@ surface_balle = pygame.Surface((width,height))
 # Stelle der Figure
 x_fig = 320
 y_fig = 320
-speed = 0.05
+speed = 2
 fps = 64  # frame per second
 
 # collision foonctions
@@ -109,25 +109,24 @@ def spieler():
     up = False
     down = False
     keys = pygame.key.get_pressed()
-    for move in range(128):
 
-        # ------keys of move----
+    # ------keys of move----
 
-        if keys[pygame.K_UP]:
-            #bg.blit(bg, (0, -980))
-            screen.blit(fig_oben[move // 16], (x_fig, y_fig))
+    if keys[pygame.K_UP]:
+        for move in range(4):
+            bgs.blit(bgs,(0,0))
+            screen.blit(fig_oben[move*2], (x_fig, y_fig))
             y_fig = max(0, y_fig - speed)
-            up = True
+            up= True
             down = False
             left = False
             right = False
             pygame.display.update()
 
-            print('haut', up)
-
-
-        elif keys[pygame.K_DOWN]:
-            screen.blit(fig_unter[move // 16], (x_fig, y_fig))
+    elif keys[pygame.K_DOWN]:
+        for move in range(4):
+            bgs.blit(bgs, (0, 0))
+            screen.blit(fig_unter[move*2], (x_fig, y_fig))
             y_fig = min(height, y_fig + speed)
             down = True
             up = False
@@ -135,11 +134,10 @@ def spieler():
             right = False
             pygame.display.update()
 
-
-            print('bas')
-
-        elif keys[pygame.K_LEFT]:
-            screen.blit(fig_links[move // 16], (x_fig, y_fig))
+    elif keys[pygame.K_LEFT]:
+        for move in range(4):
+            bgs.blit(bgs, (0, 0))
+            screen.blit(fig_links[move*2], (x_fig, y_fig))
             x_fig = max(0, x_fig - speed)
             left = True
             right = False
@@ -147,11 +145,10 @@ def spieler():
             down = False
             pygame.display.update()
 
-
-            print('gauche')
-
-        elif keys[pygame.K_RIGHT]:
-            screen.blit(fig_recht[move // 16], (x_fig, y_fig))
+    elif keys[pygame.K_RIGHT]:
+        for move in range(4):
+            bgs.blit(bgs, (0, 0))
+            screen.blit(fig_recht[move*2], (x_fig, y_fig))
             x_fig = min(width, x_fig + speed)
             right = True
             up = False
@@ -159,38 +156,39 @@ def spieler():
             left = False
             pygame.display.update()
 
-        else:
-            screen.blit(fig_dow, (x_fig, y_fig))
-        # ---------verification of collision
-        for (a, b) in coord:
-            # wall_rect(a, b)
-            if up and wall_rect(a, b).colliderect(player_rect()):
-                'Top colision '
-                # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-                y_fig = b + 35
+    else:
+        screen.blit(fig_dow, (x_fig, y_fig))
+        pygame.display.update()
+    # ---------verification of collision
+    for (a, b) in coord:
+        # wall_rect(a, b)
+        if up and wall_rect(a, b).colliderect(player_rect()):
+            'Top colision '
+            # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
+            y_fig = b + 35
 
 
-            elif down and wall_rect(a, b).colliderect(player_rect()):
-                'Bottom Collision'
-                # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-                y_fig = b - 33
-            elif left and wall_rect(a, b).colliderect(player_rect()):
-                'Left Collision'
-                # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-                x_fig = a + 33
-            elif right and wall_rect(a, b).colliderect(player_rect()):
-                'Left Collision'
-                # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-                x_fig = a - 33
+        elif down and wall_rect(a, b).colliderect(player_rect()):
+            'Bottom Collision'
+            # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
+            y_fig = b - 33
+        elif left and wall_rect(a, b).colliderect(player_rect()):
+            'Left Collision'
+            # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
+            x_fig = a + 33
+        elif right and wall_rect(a, b).colliderect(player_rect()):
+            'Left Collision'
+            # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
+            x_fig = a - 33
     #playtime()# draw the play time
-    pygame.display.flip()
+    #pygame.display.flip()
 
 
 #------------------spielfeld------------------------
 # Spielfeld Datei offnen
 spielfelder = ["spielfeld1.txt", "spielfeld2.txt", "spielfeld3.txt"]
-
-def spielfeld_datei(f):
+champ2=0
+def spielfeld_datei(f=0):
     with open(spielfelder[f], "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     return feld
@@ -199,7 +197,6 @@ def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
     global x, y, stein_rect_col, coord
     x, y = 0, 0
-    #screen.blit(bg, (0, -980))
     for zeile in feld:
         # Durchlauf über das Element in 'zeile'
         for i in range(0, len(zeile) - 1):
@@ -210,13 +207,11 @@ def draw_spielfeld(feld):
                 screen.blit(stein, (x, y))
                 x += stein.get_width()
 
-
             else:
                 x += stein.get_width()
         x = 0
         y += stein.get_height()
     return coord, print(coord)  # return the positions of Blocks
-
 #--------Menu-----------------
 runMenu = True
 runGame = True
@@ -343,16 +338,16 @@ pygame.mixer.music.play(-1)
 
 
 # Die Spielschleife(Das Zentrale Element des Spiels)
+spielfeld_datei(champ2)
+bgs = pygame.image.load("bg/bgs"+str(champ2)+".png")
+
+draw_spielfeld(spielfeld_datei()) # draw des Spielfeld
 
 while runGame:
+    screen.blit(bgs, (0, 0))
+    spieler()
 
-
-    screen.blit(bg, (0, -980))
-    #draw_spielfeld(spielfeld_datei(champ))
-    #spieler()
-
-
-    #pygame.time.Clock().tick(32)
+    pygame.time.Clock().tick(fps)
     pygame.display.update()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
