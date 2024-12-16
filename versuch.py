@@ -15,6 +15,7 @@ stein = pygame.image.load("brick/brick1.png")
 background = pygame.image.load("bg/bg10.png")
 surface = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
 
+#pygame.display.toggle_fullscreen()
 
 mixer.music.load("sounds/battle-march-action-loop-6935.mp3")
 mixer.music.play(-1)
@@ -167,7 +168,11 @@ while True:
     # else:
     #     spielfeld()
     #pygame.display.update()
+    if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+        pygame.quit()
+        sys.exit()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over
+            pygame.quit()
             sys.exit()
