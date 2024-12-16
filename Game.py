@@ -234,7 +234,7 @@ b_info = pygame.image.load("Buttons/button_info.png")
 # definition of the menu
 def menu():
     'this function manage the menu'
-    global runMenu, runGame
+    global runMenu, runGame, champ
     pygame.mixer.init()
     #loading of usefull musics
 
@@ -349,7 +349,7 @@ while runGame:
 
     screen.blit(bg, (0, -980))
     draw_spielfeld(spielfeld_datei(champ))
-    spieler()
+    #spieler()
 
 
     #pygame.time.Clock().tick(32)

@@ -5,6 +5,8 @@ import sys
 
 from fontTools.designspaceLib import posix
 
+from Game import champ
+
 pygame.init()
 
 # Fenster erstellen
@@ -201,11 +203,11 @@ def draw_spielfeld(feld):
     return coord, print(coord)  # return the positions of Blocks
 
 runGame = True
+bgs = pygame.image.load("bg/bgs"+str(champ))
 
-
-
+#draw_spielfeld(spielfeld_datei())
 while runGame:
-    draw_spielfeld(spielfeld_datei())
+    screen.blit(bgs, (0, -980))
 
     #screen.blit(bg, (0, -980))
     spieler()
