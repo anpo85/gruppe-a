@@ -17,7 +17,7 @@ surface = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
 
 
 mixer.music.load("sounds/battle-march-action-loop-6935.mp3")
-mixer.music.play()
+mixer.music.play(-1)
 #screen.blit(background, (0, 0))
 
 #figur zeichnen
