@@ -1,5 +1,6 @@
 import pygame
 import sys
+import pickle
 
 pygame.init()
 
@@ -20,9 +21,24 @@ with open("spielfeld1.txt","r") as f:       #Datei Spielfeld lesen als f und
     feld = f.readlines()                    #in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     #print(feld)
 
+#score
+score = 0
+score += 1
+font = pygame.font.Font(None, 36)
+score_text = font.render(f"Score: {score}", True, (255, 255, 255))
+screen.blit(score_text, (10, 10))
+
+
+
+
 
 #Die Spielschleife(Das Zentrale Element des Spiels)
 while True:
+    score_text = font.render(f"Score: {score}", True, (255, 255, 255))
+    screen.blit(score_text, (10, 10))
+    pygame.display.flip()
+
+
 
     #screen.fill((64,30,50))
 
