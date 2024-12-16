@@ -1,7 +1,7 @@
 import pygame
 import sys
 
-
+from pygame import mixer
 
 pygame.init()
 
@@ -14,6 +14,10 @@ pygame.display.set_caption("GUERILLA")
 stein = pygame.image.load("brick/brick1.png")
 background = pygame.image.load("bg/bg10.png")
 surface = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+
+
+mixer.music.load("sounds/battle-march-action-loop-6935.mp3")
+mixer.music.play()
 #screen.blit(background, (0, 0))
 
 #figur zeichnen
@@ -84,22 +88,22 @@ def spielfigur():
             screen.blit(bewegt_unten[bewegt], (ab, ordo))
             unten = True
 
-            ordo = min(HEIGHT,ordo+0.1)
+            ordo = min(HEIGHT,ordo+0.4)
 
         if (pygame.key.get_pressed())[pygame.K_RIGHT] and ab < 580:
 
             screen.blit(bewegt_recht[bewegt], (ab, ordo))
             recht = True
-            ab += 0.2
+            ab += 0.4
 
         if (pygame.key.get_pressed())[pygame.K_LEFT] and ab >  28:
             screen.blit(bewegt_links[bewegt], (ab, ordo))
             links = True
-            ab -= 0.1
+            ab -= 0.4
 
         if (pygame.key.get_pressed())[pygame.K_UP] and ordo > 15:
             screen.blit(bewegt_oben[bewegt], (ab, ordo))
-            ordo -= 0.1
+            ordo -= 0.4
             oben = True
 
 # Die Kollisionen sind betrachtet abhängig von der verschiedenen Koordinate der Steine in der Variable vektor
