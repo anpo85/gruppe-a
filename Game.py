@@ -348,7 +348,7 @@ while runGame:
 
 
     screen.blit(bg, (0, -980))
-    draw_spielfeld(spielfeld_datei(champ))
+    #draw_spielfeld(spielfeld_datei(champ))
     #spieler()
 
 

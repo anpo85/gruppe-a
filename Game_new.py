@@ -207,7 +207,7 @@ bgs = pygame.image.load("bg/bgs"+str(champ))
 
 #draw_spielfeld(spielfeld_datei())
 while runGame:
-    screen.blit(bgs, (0, -980))
+    #screen.blit(bgs, (0, -980))
 
     #screen.blit(bg, (0, -980))
     spieler()
