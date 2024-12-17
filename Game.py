@@ -1,9 +1,6 @@
-
-
 import pygame
 import sys
 
-from fontTools.designspaceLib import posix
 
 pygame.init()
 
@@ -62,7 +59,7 @@ def wall_rect(a1, b1):
     'create rectangle around the wall'
 
     retstein_col = pygame.draw.rect(surface, (0,0,0, 0),
-                                    (a1 - 1, b1 - 1, 34, 34))  # Colison rectangle for the wall
+                                    (a1 - 1, b1 - 1, 32, 32))  # Colison rectangle for the wall
     return retstein_col
 
 
@@ -70,34 +67,39 @@ def player_rect():
     'create rectangle around the player'
     fig_rect_col = pygame.draw.rect(surface, (0, 0, 0, 0), (x_fig, y_fig, 32, 32))  # Coliisonrectangle for the player
     return fig_rect_col
+#----------------Bullet Management-------------------------------
 
-'''def call_bullet():
-    global up, down, left, right
+boullet = pygame.image.load("balle/ball_blue.png")# bullet image
+def bal_move(direct_x,direct_y, xm,ym):
+    balls = []
+
+
+
+
+def call_bullet(a,b):
     'this function call a bullet'
-    ball = bullet(x_fig, y_fig)#********************************************
+
+    global up, down, left, right
+
     keys = pygame.key.get_pressed()
     if keys[pygame.K_SPACE]:
         if up == True and down == False and left == False and right == False:
-          # the bullet move downward
-            #bullet(0, -1)
-            ball.move(0,-1)#******************************************
+            # the bullet move upward
+            bal_move(0,-1,a,b)
 
         elif up == False and down == True and left == False and right == False:
-            # the bullet move upward
-            bullet(0, 1)
+            # the bullet move downward
+            bal_move(0,1,a,b)
+            pygame.display.update()
         elif up == False and down == False and left == True and right == False:
             # the bullet move downward
-            bullet(-1, 0)
+            bal_move(- 1,0,a,b)
         elif up == False and down == False and left == False and right == True:
             # the bullet move downward
-            bullet(1, 0)
+            bal_move(1,0,a,b)
         else:
             # the bullet move upward
-            bullet(0, 1)
-
-'''
-
-
+             bal_move(0,-1,a,b)
 
 
 def spieler():
@@ -112,20 +114,22 @@ def spieler():
 
     # ------keys of move----
 
+
     if keys[pygame.K_UP]:
         for move in range(4):
-            bgs.blit(bgs,(0,0))
+            screen.blit(bgs,(0,0))
             screen.blit(fig_oben[move*2], (x_fig, y_fig))
             y_fig = max(0, y_fig - speed)
             up= True
             down = False
             left = False
             right = False
+
             pygame.display.update()
 
     elif keys[pygame.K_DOWN]:
         for move in range(4):
-            bgs.blit(bgs, (0, 0))
+            screen.blit(bgs, (0, 0))
             screen.blit(fig_unter[move*2], (x_fig, y_fig))
             y_fig = min(height, y_fig + speed)
             down = True
@@ -136,7 +140,7 @@ def spieler():
 
     elif keys[pygame.K_LEFT]:
         for move in range(4):
-            bgs.blit(bgs, (0, 0))
+            screen.blit(bgs, (0, 0))
             screen.blit(fig_links[move*2], (x_fig, y_fig))
             x_fig = max(0, x_fig - speed)
             left = True
@@ -147,7 +151,7 @@ def spieler():
 
     elif keys[pygame.K_RIGHT]:
         for move in range(4):
-            bgs.blit(bgs, (0, 0))
+            screen.blit(bgs, (0, 0))
             screen.blit(fig_recht[move*2], (x_fig, y_fig))
             x_fig = min(width, x_fig + speed)
             right = True
@@ -180,8 +184,7 @@ def spieler():
             'Left Collision'
             # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
             x_fig = a - 33
-    #playtime()# draw the play time
-    #pygame.display.flip()
+    return x_fig, y_fig
 
 
 #------------------spielfeld------------------------
@@ -197,6 +200,7 @@ def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
     global x, y, stein_rect_col, coord
     x, y = 0, 0
+    screen .blit(bg,(0,0))
     for zeile in feld:
         # Durchlauf über das Element in 'zeile'
         for i in range(0, len(zeile) - 1):
@@ -338,14 +342,18 @@ pygame.mixer.music.play(-1)
 
 
 # Die Spielschleife(Das Zentrale Element des Spiels)
-spielfeld_datei(champ2)
-bgs = pygame.image.load("bg/bgs"+str(champ2)+".png")
+spielfeld_datei(champ)
+bgs = pygame.image.load("bg/bgs"+str(champ)+".png")
 
-draw_spielfeld(spielfeld_datei()) # draw des Spielfeld
-
+ # draw des Spielfeld
+draw_spielfeld(spielfeld_datei(champ))
 while runGame:
+
     screen.blit(bgs, (0, 0))
     spieler()
+    bal_move(1, 0, x_fig+16,y_fig+16)
+
+
 
     pygame.time.Clock().tick(fps)
     pygame.display.update()
