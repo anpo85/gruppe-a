@@ -86,13 +86,6 @@ def bal_move(direct_x, direct_y, xm, ym):
     balls.append({"x": xm, "y": ym, "dx": direct_x * speed, "dy": direct_y * speed})
 
 
-def bal_move(direct_x, direct_y, xm, ym):
-    """
-    Ajoute une balle avec une direction donnée dans la liste des balles.
-    """
-    global balls
-    speed = 10  # Vitesse des balles
-    balls.append({"x": xm, "y": ym, "dx": direct_x * speed, "dy": direct_y * speed})
 
 # Fonction pour appeler une balle
 def call_bullet(a, b):
@@ -112,8 +105,7 @@ def call_bullet(a, b):
             bal_move(-1, 0, a, b)  # La balle va vers la gauche
         elif right:
             bal_move(1, 0, a, b)  # La balle va vers la droite
-        else:
-            bal_move(0, -1, a, b)  # Par défaut, la balle va vers le haut
+
 
 # Met à jour les balles
 def update_balls():
@@ -136,33 +128,37 @@ def draw_balls():
     Dessine toutes les balles sur l'écran.
     """
     for ball in balls:
-        screen.blit(boullet, (ball["x"], ball["y"]))
+        pygame.draw.circle(screen,(0,0,0),(ball["x"], ball["y"]),5)
 
-
+left = False
+right = False
+up = False
+down = False
 def spieler():
     global x_fig, y_fig, left, right, up, down, speed, coord, bg
 
     # direction test
-    left = False
-    right = False
-    up = False
-    down = False
+
     keys = pygame.key.get_pressed()
 
     # ------keys of move----
 
 
     if keys[pygame.K_UP]:
+
         for move in range(4):
             screen.blit(bgs,(0,0))
             screen.blit(fig_oben[move*2], (x_fig, y_fig))
             y_fig = max(0, y_fig - speed)
-            up= True
+            up = True
             down = False
             left = False
             right = False
+            update_balls()
+            draw_balls()
+        #call_bullet(x_fig + 16, y_fig + 16)
 
-            pygame.display.update()
+            #pygame.display.update()
 
     elif keys[pygame.K_DOWN]:
         for move in range(4):
@@ -173,7 +169,9 @@ def spieler():
             up = False
             left = False
             right = False
-            pygame.display.update()
+            update_balls()
+            draw_balls()
+            #pygame.display.update()
 
     elif keys[pygame.K_LEFT]:
         for move in range(4):
@@ -184,7 +182,9 @@ def spieler():
             right = False
             up = False
             down = False
-            pygame.display.update()
+            update_balls()
+            draw_balls()
+            #pygame.display.update()
 
     elif keys[pygame.K_RIGHT]:
         for move in range(4):
@@ -195,11 +195,18 @@ def spieler():
             up = False
             down = False
             left = False
-            pygame.display.update()
+            update_balls()
+            draw_balls()
+            #pygame.display.update()
 
     else:
         screen.blit(fig_dow, (x_fig, y_fig))
-        pygame.display.update()
+        update_balls()
+        draw_balls()
+        #pygame.display.update()
+
+
+
     # ---------verification of collision
     for (a, b) in coord:
         # wall_rect(a, b)
@@ -388,9 +395,9 @@ while runGame:
 
     screen.blit(bgs, (0, 0))
     spieler()
-    call_bullet(x_fig,y_fig)
-    update_balls()
-    draw_balls()
+    call_bullet(x_fig+16,y_fig+16)#call bullet in der middle des spieler
+    #update_balls()
+    #draw_balls()
 
 
 
