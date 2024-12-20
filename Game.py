@@ -25,6 +25,7 @@ stein = pygame.image.load("brick/bric20.png")
 bg = pygame.image.load("bg/bg.png")
 
 # -------------Player Materials----------
+#Player one
 # Move Images
 fig_recht = [pygame.image.load("f1/rg1.png"), pygame.image.load("f1/rg2.png"), pygame.image.load("f1/rg3.png"),
              pygame.image.load("f1/rg4.png"), pygame.image.load("f1/rg5.png"),
@@ -45,8 +46,8 @@ balle = pygame.image.load("balle/ball_blue.png")
 surface_balle = pygame.Surface((width,height))
 
 # Stelle der Figure
-x_fig = 320
-y_fig = 320
+x_fig = 1400
+y_fig = 500
 speed = 2
 fps = 64  # frame per second
 
@@ -70,62 +71,110 @@ def player_rect():
 #----------------Bullet Management-------------------------------
 
 boullet = pygame.image.load("balle/ball_blue.png")# bullet image
-def bal_move(direct_x,direct_y, xm,ym):
-    balls = []
+balls = []  # Array for saving the balls
+
+
+# Function for the Ball move
+def bal_move(direct_x, direct_y, xm, ym):
+    """
+    Add a ball with a direction
+
+    direct_x, direct_y : ball's Direction  (-1, 0 or 1).
+    xm, ym : Ball initiale Position .
+    """
+    global balls
+    speed = 5  # ball velocity
+    balls.append({"x": xm, "y": ym, "dx": direct_x * speed, "dy": direct_y * speed})
 
 
 
-
-def call_bullet(a,b):
-    'this function call a bullet'
-
+# Call ball function
+def call_bullet(a, b):
+    """
+    creation of a ball at the position (a, b),
+    in relation with the position of the player (up, down, left, right).
+    """
     global up, down, left, right
 
     keys = pygame.key.get_pressed()
-    if keys[pygame.K_SPACE]:
-        if up == True and down == False and left == False and right == False:
-            # the bullet move upward
-            bal_move(0,-1,a,b)
 
-        elif up == False and down == True and left == False and right == False:
-            # the bullet move downward
-            bal_move(0,1,a,b)
-            pygame.display.update()
-        elif up == False and down == False and left == True and right == False:
-            # the bullet move downward
-            bal_move(- 1,0,a,b)
-        elif up == False and down == False and left == False and right == True:
-            # the bullet move downward
-            bal_move(1,0,a,b)
-        else:
-            # the bullet move upward
-             bal_move(0,-1,a,b)
+    if keys[pygame.K_SPACE]:  # Si la touche espace est pressée
+        if up:
+            bal_move(0, -1, a, b)  # La balle va vers le haut
+        elif down:
+            bal_move(0, 1, a, b)  # La balle va vers le bas
+        elif left:
+            bal_move(-1, 0, a, b)  # La balle va vers la gauche
+        elif right:
+            bal_move(1, 0, a, b)  # La balle va vers la droite
 
 
+# ------------updating the ball position
+def update_balls():
+    """
+    Update all the positon of the ball
+    """
+    global balls, coord
+    for ball in balls[:]:  # Copie pour éviter des conflits lors de la suppression
+        ball["x"] += ball["dx"]
+        ball["y"] += ball["dy"]
+
+        # check if the ball is out of screen
+        if ball["x"] < 0 or ball["x"] > width or ball["y"] < 0 or ball["y"] > height:
+            balls.remove(ball)
+            continue
+
+        #check the collision
+        for (a, b) in coord:
+            mur_rect = wall_rect(a, b)  # Rectangle du mur
+            balle_rect = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)  # Rectangle de la balle
+            if mur_rect.colliderect(balle_rect):
+                balls.remove(ball)  # Supprime la balle si elle touche un mur
+                break
+
+
+# Fonction pour dessiner les balles
+def draw_balls():
+    """
+    Dessine toutes les balles sur l'écran.
+    """
+    for ball in balls:
+        pygame.draw.circle(screen, (0, 0, 0), (ball['x'],ball['y']), 5)
+
+
+
+
+#------Direction test-----------------
+left = False
+right = False
+up = False
+down = False
 def spieler():
+    '''this funtion draw the a player with the image gave in argument'''
     global x_fig, y_fig, left, right, up, down, speed, coord, bg
 
     # direction test
-    left = False
-    right = False
-    up = False
-    down = False
+
     keys = pygame.key.get_pressed()
 
     # ------keys of move----
 
 
     if keys[pygame.K_UP]:
+
         for move in range(4):
             screen.blit(bgs,(0,0))
             screen.blit(fig_oben[move*2], (x_fig, y_fig))
             y_fig = max(0, y_fig - speed)
-            up= True
+            up = True
             down = False
             left = False
             right = False
+            update_balls()
+            draw_balls()
 
-            pygame.display.update()
+
+            #pygame.display.update()
 
     elif keys[pygame.K_DOWN]:
         for move in range(4):
@@ -136,7 +185,9 @@ def spieler():
             up = False
             left = False
             right = False
-            pygame.display.update()
+            update_balls()
+            draw_balls()
+            #pygame.display.update()
 
     elif keys[pygame.K_LEFT]:
         for move in range(4):
@@ -147,7 +198,9 @@ def spieler():
             right = False
             up = False
             down = False
-            pygame.display.update()
+            update_balls()
+            draw_balls()
+
 
     elif keys[pygame.K_RIGHT]:
         for move in range(4):
@@ -158,11 +211,21 @@ def spieler():
             up = False
             down = False
             left = False
-            pygame.display.update()
+            update_balls()
+            draw_balls()
+            #pygame.display.update()
 
     else:
         screen.blit(fig_dow, (x_fig, y_fig))
-        pygame.display.update()
+        update_balls()
+        draw_balls()
+        #pygame.display.update()
+
+    return x_fig, y_fig, left, right, up, down
+
+#-------collision management----------------
+def wall_collision():
+    global x_fig, y_fig, left, right, up, down
     # ---------verification of collision
     for (a, b) in coord:
         # wall_rect(a, b)
@@ -170,7 +233,6 @@ def spieler():
             'Top colision '
             # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
             y_fig = b + 35
-
 
         elif down and wall_rect(a, b).colliderect(player_rect()):
             'Bottom Collision'
@@ -184,7 +246,6 @@ def spieler():
             'Left Collision'
             # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
             x_fig = a - 33
-    return x_fig, y_fig
 
 
 #------------------spielfeld------------------------
@@ -221,7 +282,7 @@ runMenu = True
 runGame = True
 champ =0
 #draw a menu
-#usefull button
+#----------------Menu Buttons------------------------
 menu_image = pygame.image.load("menu/menu.jpg")
 b_back = pygame.image.load("Buttons/button_back.png")
 b_help = pygame.image.load("Buttons/button_help.png")
@@ -314,6 +375,16 @@ def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(75
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
+#-------------closing function
+def closeGame():
+    'this funtion close the game'
+    pygame.time.Clock().tick(fps)
+    pygame.display.update()
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            # Game is over
+            runGame = False
+            sys.exit()
 #--------play time------
 '''def playtime():
     'this function set and draw the play time'
@@ -330,7 +401,6 @@ def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(75
 
 #-----------calling on functions-----------------------
 
-score_bande()# Score and infos area
 
 #call of the menue
 menu()
@@ -347,18 +417,16 @@ bgs = pygame.image.load("bg/bgs"+str(champ)+".png")
 
  # draw des Spielfeld
 draw_spielfeld(spielfeld_datei(champ))
+#--------------------main loop-------------------------
 while runGame:
 
     screen.blit(bgs, (0, 0))
     spieler()
-    bal_move(1, 0, x_fig+16,y_fig+16)
+    call_bullet(x_fig + 16, y_fig + 16)  # call bullet in der middle des spieler
+    wall_collision()
+    score_bande()  # Score and infos area
 
 
+    #close the Game
+    closeGame()
 
-    pygame.time.Clock().tick(fps)
-    pygame.display.update()
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            # Game is over
-            runGame = False
-            sys.exit()
