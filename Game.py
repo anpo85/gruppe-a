@@ -146,7 +146,7 @@ runGame= False
 menu_background= pygame.image.load("menu/menu.jpg")
 font_path="police/Hakime Script.ttf"
 font_path2 = "police/Happy Summer.ttf"
-font1 = pygame.font.Font(font_path2, 100)
+font1 = pygame.font.Font(font_path2, 160)
 
 Wahl=""
 
@@ -168,7 +168,7 @@ def menu():
         text = font.render(texte[k], True, (0,0,0))
         text_rect3 = text.get_rect(center=rectangle[k].center)
         screen.blit(text, text_rect3)
-        screen.blit(titel, (600, 0))
+        screen.blit(titel, (600, 10))
 
         choose.append(rect)
 
@@ -222,11 +222,7 @@ while runGame:
     spielfigur()
     spielfeld(Wahl)
 
-    # if menu() == None:
-    #     menu()
-    # else:
-    #     spielfeld()
-    #pygame.display.update()
+
     if pygame.key.get_pressed()[pygame.K_ESCAPE]:
         pygame.quit()
         sys.exit()
