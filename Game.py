@@ -22,9 +22,9 @@ surface = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
 songs=["sounds/battle-march-action-loop-6935.mp3","sounds/dramatic-reveal-21469.mp3","sounds/select-sound-thing-100628.mp3","sounds/epic-hybrid-logo-157092.mp3","sounds/cute-level-up-3-189853.mp3"]
 
 #Funktion, um verschiedenen Songs zu spielen
-def play_song(index,dauer):
+def play_song(index):
     mixer.music.load(songs[index])
-    mixer.music.play(dauer)
+    mixer.music.play(-1)
 
 
 #figur zeichnen
@@ -176,22 +176,22 @@ def menu():
     if choose[0].collidepoint(pos):
         Wahl=felder[0]
         if keys[0]==1:
-             play_song(4, 1)
+             play_song(4)
              pygame.time.delay(500)
              runMenu = False
              runGame =True
     if choose[1].collidepoint(pos):
         Wahl = felder[1]
         if keys[0] == 1:
-            play_song(3, 1)
-            pygame.time.delay(600)
+            play_song(3)
+            pygame.time.delay(500)
             runMenu = False
             runGame = True
     if choose[2].collidepoint(pos):
         Wahl = felder[2]
         if keys[0] == 1:
-            play_song(3, 1)
-            pygame.time.delay(600)
+            play_song(3)
+            pygame.time.delay(500)
             runMenu = False
             runGame = True
 
@@ -200,7 +200,7 @@ def menu():
 
 #die Menüschleife
 
-play_song(1, -1)   #Music für das Menü
+play_song(1)   #Music für das Menü
 while runMenu:
 
       menu()
@@ -216,7 +216,7 @@ while runMenu:
 
 #Die Spielschleife(Das Zentrale Element des Spiels)
 
-play_song(0, -1)     #Music für das Spiel
+play_song(0)     #Music für das Spiel
 while runGame:
 
     spielfigur()
