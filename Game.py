@@ -27,28 +27,50 @@ bg = pygame.image.load("bg/bg.png")
 # -------------Player Materials----------
 #Player one
 # Move Images
-fig_recht = [pygame.image.load("f1/rg1.png"), pygame.image.load("f1/rg2.png"), pygame.image.load("f1/rg3.png"),
+fig_recht1 = [pygame.image.load("f1/rg1.png"), pygame.image.load("f1/rg2.png"), pygame.image.load("f1/rg3.png"),
              pygame.image.load("f1/rg4.png"), pygame.image.load("f1/rg5.png"),
              pygame.image.load("f1/rg6.png"), pygame.image.load("f1/rg7.png"), pygame.image.load("f1/rg8.png")]
-fig_links = [pygame.image.load("f1/lf1.png"), pygame.image.load("f1/lf2.png"), pygame.image.load("f1/lf3.png"),
+fig_links1 = [pygame.image.load("f1/lf1.png"), pygame.image.load("f1/lf2.png"), pygame.image.load("f1/lf3.png"),
              pygame.image.load("f1/lf4.png"),
              pygame.image.load("f1/lf5.png"), pygame.image.load("f1/lf6.png"), pygame.image.load("f1/lf7.png"),
              pygame.image.load("f1/lf8.png")]
-fig_oben = [pygame.image.load("f1/up1.png"), pygame.image.load("f1/up2.png"), pygame.image.load("f1/up3.png"),
+fig_oben1 = [pygame.image.load("f1/up1.png"), pygame.image.load("f1/up2.png"), pygame.image.load("f1/up3.png"),
             pygame.image.load("f1/up4.png"), pygame.image.load("f1/up5.png"), pygame.image.load("f1/up6.png"),
             pygame.image.load("f1/up7.png"), pygame.image.load("f1/up8.png")]
-fig_unter = [pygame.image.load("f1/dw1.png"), pygame.image.load("f1/dw2.png"), pygame.image.load("f1/dw3.png"),
+fig_unter1 = [pygame.image.load("f1/dw1.png"), pygame.image.load("f1/dw2.png"), pygame.image.load("f1/dw3.png"),
              pygame.image.load("f1/dw4.png"), pygame.image.load("f1/dw5.png"), pygame.image.load("f1/dw6.png"),
              pygame.image.load("f1/dw7.png"), pygame.image.load("f1/dw8.png"), ]
-fig_dow = pygame.image.load("f1/dw1.png")
+fig_dow1 = pygame.image.load("f1/dw1.png")
 
-balle = pygame.image.load("balle/ball_blue.png")
-surface_balle = pygame.Surface((width,height))
+#Player one
+# Move Images
+fig_recht2 = [pygame.image.load("f2/rg1.png"), pygame.image.load("f2/rg2.png"), pygame.image.load("f2/rg3.png"),
+             pygame.image.load("f2/rg4.png"), pygame.image.load("f2/rg5.png"),
+             pygame.image.load("f2/rg6.png"), pygame.image.load("f2/rg7.png"), pygame.image.load("f2/rg8.png")]
+fig_links2 = [pygame.image.load("f2/lf1.png"), pygame.image.load("f2/lf2.png"), pygame.image.load("f2/lf3.png"),
+             pygame.image.load("f2/lf4.png"),
+             pygame.image.load("f2/lf5.png"), pygame.image.load("f2/lf6.png"), pygame.image.load("f2/lf7.png"),
+             pygame.image.load("f2/lf8.png")]
+fig_oben2 = [pygame.image.load("f2/up1.png"), pygame.image.load("f2/up2.png"), pygame.image.load("f2/up3.png"),
+            pygame.image.load("f2/up4.png"), pygame.image.load("f2/up5.png"), pygame.image.load("f2/up6.png"),
+            pygame.image.load("f2/up7.png"), pygame.image.load("f2/up8.png")]
+fig_unter2 = [pygame.image.load("f2/dw1.png"), pygame.image.load("f2/dw2.png"), pygame.image.load("f2/dw3.png"),
+             pygame.image.load("f2/dw4.png"), pygame.image.load("f2/dw5.png"), pygame.image.load("f2/dw6.png"),
+             pygame.image.load("f2/dw7.png"), pygame.image.load("f2/dw8.png"), ]
+fig_dow2 = pygame.image.load("f2/dw1.png")
 
-# Stelle der Figure
+
+
+# Stelle der Figuren
+#player_one
 x_fig = 1400
 y_fig = 500
 speed = 2
+#player two
+x_fig2 = 50
+y_fig2 = 50
+spee2d = 2
+
 fps = 64  # frame per second
 
 # collision foonctions
@@ -64,9 +86,9 @@ def wall_rect(a1, b1):
     return retstein_col
 
 
-def player_rect():
+def player_rect(posx,posy):
     'create rectangle around the player'
-    fig_rect_col = pygame.draw.rect(surface, (0, 0, 0, 0), (x_fig, y_fig, 32, 32))  # Coliisonrectangle for the player
+    fig_rect_col = pygame.draw.rect(surface, (0, 0, 0, 0), (posx,posy, 32, 32))  # Coliisonrectangle for the player
     return fig_rect_col
 #----------------Bullet Management-------------------------------
 
@@ -89,7 +111,7 @@ def bal_move(direct_x, direct_y, xm, ym):
 
 
 # Call ball function
-def call_bullet(a, b):
+def call_bullet(a, b,c,d):
     """
     creation of a ball at the position (a, b),
     in relation with the position of the player (up, down, left, right).
@@ -98,7 +120,7 @@ def call_bullet(a, b):
 
     keys = pygame.key.get_pressed()
 
-    if keys[pygame.K_SPACE]:  # Si la touche espace est pressée
+    if keys[pygame.K_KP0]:  # Si la touche espace est pressée
         if up:
             bal_move(0, -1, a, b)  # La balle va vers le haut
         elif down:
@@ -107,6 +129,15 @@ def call_bullet(a, b):
             bal_move(-1, 0, a, b)  # La balle va vers la gauche
         elif right:
             bal_move(1, 0, a, b)  # La balle va vers la droite
+    if keys[pygame.K_SPACE]:  # Si la touche espace est pressée
+        if up2:
+            bal_move(0, -1, c, d)  # La balle va vers le haut
+        elif down2:
+            bal_move(0, 1, c, d)  # La balle va vers le bas
+        elif left2:
+            bal_move(-1, 0, c, d)  # La balle va vers la gauche
+        elif right2:
+            bal_move(1, 0, c, d)  # La balle va vers la droite
 
 
 # ------------updating the ball position
@@ -149,9 +180,17 @@ left = False
 right = False
 up = False
 down = False
-def spieler():
+
+left2 = False
+right2 = False
+up2 = False
+down2 = False
+
+dico_keys = {'player1' :[pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT, pygame.KMOD_SHIFT], 'player2': [pygame.K_w, pygame.K_s, pygame.K_a, pygame.K_d,pygame.K_SPACE]}# player directions dictionary
+
+def spieler(number):
     '''this funtion draw the a player with the image gave in argument'''
-    global x_fig, y_fig, left, right, up, down, speed, coord, bg
+    global x_fig, y_fig, left, right, up, down, speed, coord, bg,x_fig2, y_fig2,left2, right2, up2, down2
 
     # direction test
 
@@ -159,93 +198,128 @@ def spieler():
 
     # ------keys of move----
 
-
-    if keys[pygame.K_UP]:
+    if keys[dico_keys['player' + number][0]]:
 
         for move in range(4):
-            screen.blit(bgs,(0,0))
-            screen.blit(fig_oben[move*2], (x_fig, y_fig))
-            y_fig = max(0, y_fig - speed)
-            up = True
+            #screen.blit(bgs, (0, 0))
+            if number == '1':
+                screen.blit(fig_oben1[move * 2], (x_fig, y_fig))
+                y_fig = max(0, y_fig - speed)
+                up = True
+            if number == '2':
+                screen.blit(fig_oben2[move * 2], (x_fig2, y_fig2))
+                y_fig2 = max(0, y_fig2 - speed)
+                up2 = True
+
             down = False
             left = False
             right = False
+
+            down2 = False
+            left2 = False
+            right2 = False
             update_balls()
             draw_balls()
 
 
-            #pygame.display.update()
-
-    elif keys[pygame.K_DOWN]:
+    elif keys[dico_keys['player' + number][1]]:
         for move in range(4):
             screen.blit(bgs, (0, 0))
-            screen.blit(fig_unter[move*2], (x_fig, y_fig))
-            y_fig = min(height, y_fig + speed)
-            down = True
+            if number == '1':
+                screen.blit(fig_unter1[move * 2], (x_fig, y_fig))
+                y_fig = min(height, y_fig + speed)
+                down = True
+            if number == '2':
+                screen.blit(fig_unter2[move * 2], (x_fig2, y_fig2))
+                y_fig2 = min(height, y_fig2 + speed)
+                down2 = True
+
+
             up = False
             left = False
             right = False
+
+            up2 = False
+            left2 = False
+            right2 = False
             update_balls()
             draw_balls()
-            #pygame.display.update()
 
-    elif keys[pygame.K_LEFT]:
+    elif keys[dico_keys['player' + number][2]]:
         for move in range(4):
             screen.blit(bgs, (0, 0))
-            screen.blit(fig_links[move*2], (x_fig, y_fig))
-            x_fig = max(0, x_fig - speed)
-            left = True
+            if number == '1':
+                screen.blit(fig_links1[move * 2], (x_fig, y_fig))
+                x_fig = max(0, x_fig - speed)
+                left = True
+            elif number == '2':
+                screen.blit(fig_links2[move * 2], (x_fig2, y_fig2))
+                x_fig2 = max(0, x_fig2 - speed)
+                left2 = True
+
             right = False
             up = False
             down = False
+            right2 = False
+            up2 = False
+            down2 = False
             update_balls()
             draw_balls()
 
-
-    elif keys[pygame.K_RIGHT]:
+    elif keys[dico_keys['player' + number][3]]:
         for move in range(4):
             screen.blit(bgs, (0, 0))
-            screen.blit(fig_recht[move*2], (x_fig, y_fig))
-            x_fig = min(width, x_fig + speed)
-            right = True
+            if number == '1':
+                screen.blit(fig_recht1[move * 2], (x_fig, y_fig))
+                x_fig = min(width, x_fig + speed)
+                right = True
+            elif number == '2':
+                screen.blit(fig_recht2[move * 2], (x_fig2, y_fig2))
+                x_fig2 = min(width, x_fig2 + speed)
+                right2 = True
+
             up = False
             down = False
             left = False
+
+            up2 = False
+            down2 = False
+            left2 = False
             update_balls()
             draw_balls()
-            #pygame.display.update()
-
     else:
-        screen.blit(fig_dow, (x_fig, y_fig))
+        if number == '1':
+            screen.blit(fig_dow1, (x_fig, y_fig))
+        if number == '2':
+            screen.blit(fig_dow2, (x_fig2, y_fig2))
         update_balls()
         draw_balls()
-        #pygame.display.update()
 
-    return x_fig, y_fig, left, right, up, down
+
+    return x_fig, y_fig, left, right, up, down, x_fig2, y_fig2, left2, right2, up2, down2
 
 #-------collision management----------------
 def wall_collision():
-    global x_fig, y_fig, left, right, up, down
+    global x_fig, y_fig, left, right, up, down, x_fig2, y_fig2
     # ---------verification of collision
     for (a, b) in coord:
         # wall_rect(a, b)
-        if up and wall_rect(a, b).colliderect(player_rect()):
-            'Top colision '
-            # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-            y_fig = b + 35
+        if up and wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
+                'Top colision '
+                y_fig = b + 35
 
-        elif down and wall_rect(a, b).colliderect(player_rect()):
-            'Bottom Collision'
-            # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-            y_fig = b - 33
-        elif left and wall_rect(a, b).colliderect(player_rect()):
-            'Left Collision'
-            # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-            x_fig = a + 33
-        elif right and wall_rect(a, b).colliderect(player_rect()):
-            'Left Collision'
-            # colision(wall_rect(a, b), player_rect(), x_fig, y_fig)
-            x_fig = a - 33
+        elif down and  wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
+                'Bottom Collision'
+                y_fig = b - 33
+
+        elif left and wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
+                'Left Collision'
+                x_fig = a + 33
+
+        elif right and  wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
+                'Left Collision'
+                x_fig = a - 33
+
 
 
 #------------------spielfeld------------------------
@@ -415,14 +489,17 @@ pygame.mixer.music.play(-1)
 spielfeld_datei(champ)
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")
 
+def spiel():
+    spieler('2')  # plyer 1
+    spieler('1')  # plyer 2
  # draw des Spielfeld
 draw_spielfeld(spielfeld_datei(champ))
 #--------------------main loop-------------------------
 while runGame:
 
     screen.blit(bgs, (0, 0))
-    spieler()
-    call_bullet(x_fig + 16, y_fig + 16)  # call bullet in der middle des spieler
+    spiel()
+    call_bullet(x_fig + 16, y_fig + 16, x_fig2 + 16, y_fig2 + 16)  # call bullet in der middle des spieler
     wall_collision()
     score_bande()  # Score and infos area
 

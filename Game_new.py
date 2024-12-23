@@ -65,11 +65,11 @@ fig_dow2 = pygame.image.load("f2/dw1.png")
 #player_one
 x_fig = 1400
 y_fig = 500
-speed = 2
+speed = 1
 #player two
 x_fig2 = 50
 y_fig2 = 50
-spee2d = 2
+speed2 = 2
 
 fps = 64  # frame per second
 
@@ -201,7 +201,7 @@ def spieler(number):
     if keys[dico_keys['player' + number][0]]:
 
         for move in range(4):
-            #screen.blit(bgs, (0, 0))
+
             if number == '1':
                 screen.blit(fig_oben1[move * 2], (x_fig, y_fig))
                 y_fig = max(0, y_fig - speed)
@@ -224,7 +224,7 @@ def spieler(number):
 
     elif keys[dico_keys['player' + number][1]]:
         for move in range(4):
-            screen.blit(bgs, (0, 0))
+            #screen.blit(bgs, (0, 0))
             if number == '1':
                 screen.blit(fig_unter1[move * 2], (x_fig, y_fig))
                 y_fig = min(height, y_fig + speed)
@@ -247,7 +247,7 @@ def spieler(number):
 
     elif keys[dico_keys['player' + number][2]]:
         for move in range(4):
-            screen.blit(bgs, (0, 0))
+            #screen.blit(bgs, (0, 0))
             if number == '1':
                 screen.blit(fig_links1[move * 2], (x_fig, y_fig))
                 x_fig = max(0, x_fig - speed)
@@ -268,7 +268,7 @@ def spieler(number):
 
     elif keys[dico_keys['player' + number][3]]:
         for move in range(4):
-            screen.blit(bgs, (0, 0))
+            #screen.blit(bgs, (0, 0))
             if number == '1':
                 screen.blit(fig_recht1[move * 2], (x_fig, y_fig))
                 x_fig = min(width, x_fig + speed)
@@ -296,34 +296,33 @@ def spieler(number):
         draw_balls()
 
 
-    return x_fig, y_fig, left, right, up, down, x_fig2, y_fig2, left2, right2, up2, down2
-
 #-------collision management----------------
 def wall_collision():
     global x_fig, y_fig, left, right, up, down, x_fig2, y_fig2
     # ---------verification of collision
     for (a, b) in coord:
         # wall_rect(a, b)
-        if up:
+        if up or up2:
             if wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
                 'Top colision '
-                y_fig = b + 35
+                y_fig = b
+
             if wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
                 y_fig2 = b + 35
 
-        elif down:
+        elif down or down2:
             if wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
                 'Bottom Collision'
                 y_fig = b - 33
             if wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
                 y_fig2 = b - 33
-        elif left :
+        elif left or left2 :
             if wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
                 'Left Collision'
                 x_fig = a + 33
             if wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
                 x_fig2 = a + 33
-        elif right:
+        elif right or right2 :
             if wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
                 'Left Collision'
                 x_fig = a - 33
