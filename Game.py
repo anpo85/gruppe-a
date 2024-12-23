@@ -66,27 +66,27 @@ def spielfigur():
 
     screen.blit(figur1, (ab, ordo))
 
-    if (pygame.key.get_pressed())[pygame.K_DOWN] and ordo< 575:
+    if (pygame.key.get_pressed())[pygame.K_DOWN]:
         screen.blit(bewegt_unten, (ab, ordo))
-        ordo += 0.5
+        ordo = min(HEIGHT, ordo + 2)
         unten = True
 
-    if (pygame.key.get_pressed())[pygame.K_RIGHT] and ab<580:
+    if (pygame.key.get_pressed())[pygame.K_RIGHT]:
 
         screen.blit(bewegt_recht, (ab, ordo))
-        ab+=0.5
+        ab = min(WIDTH, ab + 2)
         recht =True
 
-    if (pygame.key.get_pressed())[pygame.K_LEFT] and ab>32:
+    if (pygame.key.get_pressed())[pygame.K_LEFT]:
 
         screen.blit(bewegt_links, (ab, ordo))
-        ab-=0.5
+        ab = max(0, ab - 2)
         links=True
 
-    if (pygame.key.get_pressed())[pygame.K_UP] and ordo>32:
+    if (pygame.key.get_pressed())[pygame.K_UP]:
 
         screen.blit(bewegt_oben, (ab, ordo))
-        ordo-=0.3
+        ordo = max(0, ordo - 2)
         oben=True
 
 # Die Kollisionen sind betrachtet abhängig von der verschiedenen Koordinate der Steine in der Variable vektor
