@@ -2,7 +2,7 @@ import pygame
 
 import sys
 
-
+from Game import background
 
 breite = 800
 hohe = 600
@@ -27,7 +27,7 @@ spielfeld3 = pygame.transform.scale(spielfeld3, (breite, hohe))
 def spielfeld_wählen():
     """Affiche les options de terrains et retourne le choix du joueur."""
     font  = pygame.font.Font(None, 36)
-    texte = font.render("choisissezun terrain(1, 2, 3)", True,(255,255,255))
+    texte = font.render("choisissez un terrain(1, 2, 3)", True,(255,255,255))
     rect_texte = texte.get_rect(center = (breite // 2, 50))
 
     while True:
@@ -61,10 +61,21 @@ def spielfeld_wählen():
 
 
 #Boucle principale
+
 def main():
     spielfeld_wählen = spielfeld_wählen()
 
+    if spielfeld_wählen == 1:
+        background = spielfeld1
+    elif spielfeld_wählen == 2:
+        background = spielfeld2
+    else:
+        background = spielfeld3
 
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
 
 
 
