@@ -194,11 +194,11 @@ def spieler(number):
 
     # direction test
 
-    keys = pygame.key.get_pressed()
+    keys1 = pygame.key.get_pressed()
 
     # ------keys of move----
 
-    if keys[dico_keys['player' + number][0]]:
+    if keys1[dico_keys['player' + number][0]]:
 
         for move in range(4):
             #screen.blit(bgs, (0, 0))
@@ -222,7 +222,7 @@ def spieler(number):
             draw_balls()
 
 
-    elif keys[dico_keys['player' + number][1]]:
+    elif keys1[dico_keys['player' + number][1]]:
         for move in range(4):
             screen.blit(bgs, (0, 0))
             if number == '1':
@@ -245,7 +245,7 @@ def spieler(number):
             update_balls()
             draw_balls()
 
-    elif keys[dico_keys['player' + number][2]]:
+    elif keys1[dico_keys['player' + number][2]]:
         for move in range(4):
             screen.blit(bgs, (0, 0))
             if number == '1':
@@ -266,7 +266,7 @@ def spieler(number):
             update_balls()
             draw_balls()
 
-    elif keys[dico_keys['player' + number][3]]:
+    elif keys1[dico_keys['player' + number][3]]:
         for move in range(4):
             screen.blit(bgs, (0, 0))
             if number == '1':

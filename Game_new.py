@@ -111,7 +111,7 @@ def bal_move(direct_x, direct_y, xm, ym):
 
 
 # Call ball function
-def call_bullet(a, b,c,d):
+def call_bullet(a, b,c,d,joueur):
     """
     creation of a ball at the position (a, b),
     in relation with the position of the player (up, down, left, right).
@@ -119,25 +119,26 @@ def call_bullet(a, b,c,d):
     global up, down, left, right
 
     keys = pygame.key.get_pressed()
-
-    if keys[pygame.K_KP0]:  # Si la touche espace est pressée
-        if up:
-            bal_move(0, -1, a, b)  # La balle va vers le haut
-        elif down:
-            bal_move(0, 1, a, b)  # La balle va vers le bas
-        elif left:
-            bal_move(-1, 0, a, b)  # La balle va vers la gauche
-        elif right:
-            bal_move(1, 0, a, b)  # La balle va vers la droite
-    if keys[pygame.K_SPACE]:  # Si la touche espace est pressée
-        if up2:
-            bal_move(0, -1, c, d)  # La balle va vers le haut
-        elif down2:
-            bal_move(0, 1, c, d)  # La balle va vers le bas
-        elif left2:
-            bal_move(-1, 0, c, d)  # La balle va vers la gauche
-        elif right2:
-            bal_move(1, 0, c, d)  # La balle va vers la droite
+    if joueur == 1:
+        if keys[pygame.K_KP0]:  # Si la touche espace est pressée
+            if up:
+                bal_move(0, -1, a, b)  # La balle va vers le haut
+            elif down:
+                bal_move(0, 1, a, b)  # La balle va vers le bas
+            elif left:
+                bal_move(-1, 0, a, b)  # La balle va vers la gauche
+            elif right:
+                bal_move(1, 0, a, b)  # La balle va vers la droite
+    if joueur == 2:
+        if keys[pygame.K_SPACE]:  # Si la touche espace est pressée
+            if up2:
+                bal_move(0, -1, c, d)  # La balle va vers le haut
+            elif down2:
+                bal_move(0, 1, c, d)  # La balle va vers le bas
+            elif left2:
+                bal_move(-1, 0, c, d)  # La balle va vers la gauche
+            elif right2:
+                bal_move(1, 0, c, d)  # La balle va vers la droite
 
 
 # ------------updating the ball position
@@ -302,32 +303,26 @@ def wall_collision():
     # ---------verification of collision
     for (a, b) in coord:
         # wall_rect(a, b)
-        if up or up2:
-            if wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
-                'Top colision '
-                y_fig = b
-
-            if wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
-                y_fig2 = b + 35
-
-        elif down or down2:
-            if wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
-                'Bottom Collision'
-                y_fig = b - 33
-            if wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
+        if up and wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
+            'Top colision '
+            y_fig = b
+        if up2 and wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
+            y_fig2 = b + 35
+        if down and wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
+            'Bottom Collision'
+            y_fig = b - 33
+        if down2 and  wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
                 y_fig2 = b - 33
-        elif left or left2 :
-            if wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
-                'Left Collision'
-                x_fig = a + 33
-            if wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
-                x_fig2 = a + 33
-        elif right or right2 :
-            if wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
-                'Left Collision'
-                x_fig = a - 33
-            if wall_rect(a, b).colliderect(player_rect(x_fig, y_fig)):
-                x_fig2 = a - 33
+        if left and wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
+            'Left Collision'
+            x_fig = a + 33
+        if left2 and wall_rect(a, b).colliderect(player_rect(x_fig2, y_fig2)):
+            x_fig2 = a + 33
+        elif right and wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
+            'Left Collision'
+            x_fig = a - 33
+        if right2 and wall_rect(a, b).colliderect(player_rect(x_fig, y_fig)):
+            x_fig2 = a - 33
 
 
 #------------------spielfeld------------------------
@@ -507,7 +502,8 @@ while runGame:
 
     screen.blit(bgs, (0, 0))
     spiel()
-    call_bullet(x_fig + 16, y_fig + 16, x_fig2 + 16, y_fig2 + 16)  # call bullet in der middle des spieler
+    call_bullet(x_fig + 16, y_fig + 16, x_fig2 + 16, y_fig2 + 16, 1)
+    call_bullet(x_fig + 16, y_fig + 16, x_fig2 + 16, y_fig2 + 16,2)  # call bullet in der middle des spieler
     wall_collision()
     score_bande()  # Score and infos area
 
