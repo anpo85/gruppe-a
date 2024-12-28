@@ -3,14 +3,13 @@ import sys
 
 
 
-
 pygame.init()
 
 #screen details
 width = 1500
 height = 800
 screen = pygame.display.set_mode((width, height))# Game screen
-surface = pygame.Surface((width, height), pygame.SRCALPHA)
+
 
 #image player
 p_top = pygame.image.load('f1/dw1.png')
@@ -35,7 +34,7 @@ class Player:
         screen.blit(self.image, (self.posx,self.posy))
         pygame.display.update()
 
-    def move(self,p_num,wall):
+    def move(self,p_nums):
         'manage the move of the player'
         global up, down, left, right,up2, down2, left2, right2
 
@@ -79,8 +78,7 @@ class Player:
                 self.directx = 0
                 up2 = True
                 down2 = False
-                if up and self.rect_coll(surface, self.posx, self.posy).colliderect(wall):
-                    self.posy +=0
+
 
             if keys[pygame.K_DOWN]:
                 self.posy = min(height-32, self.posy + 10)
@@ -88,8 +86,7 @@ class Player:
                 self.directx = 0
                 down2 = True
                 up2 = False
-                if down and self.rect_coll(surface, self.posx, self.posy).colliderect(wall):
-                    self.posy +=0
+
 
             if keys[pygame.K_LEFT]:
                 self.posx = max(32, self.posx - 10)
@@ -97,8 +94,6 @@ class Player:
                 self.directx = -1
                 left2 = True
                 right2 = False
-                if left and self.rect_coll(surface, self.posx, self.posy).colliderect(wall):
-                    self.posx +=0
 
             if keys[pygame.K_RIGHT]:
                 self.posx = min(width-32, self.posx + 10)
@@ -106,13 +101,18 @@ class Player:
                 self.directx = 1
                 right2 = True
                 left2 = False
-                if right and self.rect_coll(surface, self.posx, self.posy).colliderect(wall):
-                    self.posx +=0
 
-    def rect_coll(self, surface,x,y):
-       return pygame.draw.rect(surface,(0,0,255,0),(x,y,32,32))
+surface = pygame.Surface((width, height), pygame.SRCALPHA)
+def rect_coll(x,y):
+    rect_player = pygame.draw.rect(surface,(0,0,255,0),(x,y,32,32))
+    return rect_player
 
-
+def wall_coll_rect():
+    'draw wall collision rectangles'
+    global coord
+    for (a,b) in coord:
+        rect_wall = pygame.draw.rect(screen,(0,0,255),(a,b,32,32))
+    return rect_wall
 
 
 balls = []# ball contener
@@ -131,7 +131,7 @@ class Bullet:
         balls.append({'x':self.x_b,'y':self.y_b, 'dx':speed* dx, 'dy':speed* dy})
 
     def call_ball(self,a,b):
-        'the ball move toward (x,y)'
+        'the ball move toward (a,b)'
         self.bal_move(directx,directy)
 
     def update_ball(self):
@@ -160,9 +160,6 @@ def shoot():
             'shoot of player 2'
             b2.draw_ball()
             b2.update_ball()
-
-
-
 
 
 #------------------spielfeld------------------------
@@ -202,11 +199,6 @@ runMenu = True
 runGame = True
 champ =0
 
-def wall_coll_rect():
-    'draw wall collision rectangles'
-    global coord
-    for (a,b) in coord:
-        pygame.draw.rect(screen,(0,0,255),(a,b,32,32))
 
 
 #
@@ -297,21 +289,15 @@ draw_spielfeld(spielfeld_datei(champ))# play ground
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground
 while runGame:
 
-    wall_coll_rect()
-
-    p1.rect_coll(screen,p1.posx,p1.posy)
     p1.draw(screen)
-    p1.move(1,wall_coll_rect())
-    b1.call_ball(p1.posx, p1.posy)
+    p1.move(1)
 
-    p2.rect_coll(screen, p2.posx, p2.posy)
+
     p2.draw(screen)
-    p2.move(2,wall_coll_rect())
-    b2.call_ball(p2.posx, p2.posy)
+    p2.move(2)
 
 
-
-    shoot()
+    #shoot()
     screen.blit(bgs, (0, 0))
     #pygame.display.update()
     pygame.time.Clock().tick(60)
