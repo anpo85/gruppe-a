@@ -201,7 +201,7 @@ def spieler(number):
     if keys1[dico_keys['player' + number][0]]:
 
         for move in range(4):
-            #screen.blit(bgs, (0, 0))
+            screen.blit(bgs, (0, 0))
             if number == '1':
                 screen.blit(fig_oben1[move * 2], (x_fig, y_fig))
                 y_fig = max(0, y_fig - speed)

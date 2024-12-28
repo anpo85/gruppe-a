@@ -1,8 +1,7 @@
 import pygame
 import sys
 
-from pygame.examples.cursors import image
-from select import select
+
 
 
 pygame.init()
@@ -10,51 +9,66 @@ pygame.init()
 #screen details
 width = 1500
 height = 800
-screen = pygame.display.set_mode((width, height))
+screen = pygame.display.set_mode((width, height))# Game screen
+surface = pygame.Surface((width, height), pygame.SRCALPHA)
 
 #image player
 p_top = pygame.image.load('f1/dw1.png')
 p_down  = pygame.image.load('f2/dw1.png')
 
-up= False
-down = False
-left = False
-right = False
+up,up2= False,False
+down, down2 = False, False
+left, left2 = False, False
+right, right2 = False, False
 
-class Player(object):
+class Player:
 
+    #constructor
     def __init__(self,image,posx,posy):
         self.image = image
         self.posx = posx
         self.posy = posy
 
 
+
     def draw(self, screen):
         screen.blit(self.image, (self.posx,self.posy))
         pygame.display.update()
 
-    def move(self,p_num):
+    def move(self,p_num,wall):
+        'manage the move of the player'
+        global up, down, left, right,up2, down2, left2, right2
+
         keys = pygame.key.get_pressed()
         if p_num == 1:
             if keys[pygame.K_w]:
                 self.posy = max(32, self.posy - 10)
                 self.directy = -1
                 self.directx = 0
+                up = True
+                down = False
+
 
             if keys[pygame.K_s]:
                 self.posy = min(height-32, self.posy + 10)
                 self.directy = 1
                 self.directx = 0
+                down = True
+                up = False
 
             if keys[pygame.K_a]:
                 self.posx = max(32, self.posx - 10)
                 self.directy = 0
                 self.directx = -1
+                left = True
+                right = False
 
             if keys[pygame.K_d]:
                 self.posx = min(width-32, self.posx + 10)
                 self.directy = 0
                 self.directx = 1
+                right = True
+                left = False
 
 
 
@@ -63,27 +77,48 @@ class Player(object):
                 self.posy = max(32, self.posy - 10)
                 self.directy = -1
                 self.directx = 0
+                up2 = True
+                down2 = False
+                if up and self.rect_coll(surface, self.posx, self.posy).colliderect(wall):
+                    self.posy +=0
 
             if keys[pygame.K_DOWN]:
                 self.posy = min(height-32, self.posy + 10)
                 self.directy = 1
                 self.directx = 0
+                down2 = True
+                up2 = False
+                if down and self.rect_coll(surface, self.posx, self.posy).colliderect(wall):
+                    self.posy +=0
 
             if keys[pygame.K_LEFT]:
                 self.posx = max(32, self.posx - 10)
                 self.directy = 0
                 self.directx = -1
+                left2 = True
+                right2 = False
+                if left and self.rect_coll(surface, self.posx, self.posy).colliderect(wall):
+                    self.posx +=0
 
             if keys[pygame.K_RIGHT]:
                 self.posx = min(width-32, self.posx + 10)
                 self.directy = 0
                 self.directx = 1
+                right2 = True
+                left2 = False
+                if right and self.rect_coll(surface, self.posx, self.posy).colliderect(wall):
+                    self.posx +=0
+
+    def rect_coll(self, surface,x,y):
+       return pygame.draw.rect(surface,(0,0,255,0),(x,y,32,32))
+
+
 
 
 balls = []# ball contener
 directy = 0
 directx = 0
-class Bullet(object):
+class Bullet:
 
     def __init__(self,balls,posx,posy):
         self.balls = balls
@@ -116,23 +151,19 @@ class Bullet(object):
             pygame.draw.circle(screen, (0, 0, 0), (ball['x'],ball['y']), 5)  # ball drawing
 
 def shoot():
-    keys = pygame.key.get_pressed()
-    if keys[pygame.K_SPACE]:
-        'shoot of player 1'
-        b1.draw_ball()
-        b1.update_ball()
-    if keys[pygame.K_KP0]:
-        'shoot of player 2'
-        b2.draw_ball()
-        b2.update_ball()
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_SPACE]:
+            'shoot of player 1'
+            b1.draw_ball()
+            b1.update_ball()
+        if keys[pygame.K_KP0]:
+            'shoot of player 2'
+            b2.draw_ball()
+            b2.update_ball()
 
 
 
-p1 = Player(p_top,100,300)#player 1
-p2 = Player(p_down,500,500)# player 2
 
-b1 = Bullet([],p1.posx,p1.posy)
-b2 = Bullet([],p2.posx,p2.posy)
 
 #------------------spielfeld------------------------
 # Spielfeld Datei offnen
@@ -145,6 +176,7 @@ def spielfeld_datei(f=0):
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     return feld
 
+coord = set()
 def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
     global x, y, stein_rect_col, coord
@@ -169,17 +201,16 @@ def draw_spielfeld(feld):
 runMenu = True
 runGame = True
 champ =0
-#draw a menu
-#----------------Menu Buttons------------------------
+
+def wall_coll_rect():
+    'draw wall collision rectangles'
+    global coord
+    for (a,b) in coord:
+        pygame.draw.rect(screen,(0,0,255),(a,b,32,32))
+
+
+#
 menu_image = pygame.image.load("menu/menu.jpg")
-b_back = pygame.image.load("Buttons/button_back.png")
-b_help = pygame.image.load("Buttons/button_help.png")
-b_play = pygame.image.load("Buttons/button_play.png")
-b_save = pygame.image.load("Buttons/button_save.png")
-b_load = pygame.image.load("Buttons/button_load.png")
-b_quit = pygame.image.load("Buttons/button_quit.png")
-b_info = pygame.image.load("Buttons/button_info.png")
-# definition of the menu
 def menu():
     'this function manage the menu'
     global runMenu, runGame, champ
@@ -241,6 +272,7 @@ def menu():
             if event.type == pygame.QUIT:
                 # Game is over
                 sys.exit()
+
 #title of the game
 def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(750, 250), police ='Arial'):
     'this function simplfy the drawing of tex on screen'
@@ -251,17 +283,36 @@ def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(75
 
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
+menu()
 
 
+#intances of classes
+p1 = Player(p_top,100,300)#player 1
+p2 = Player(p_down,500,500)# player 2
+
+b1 = Bullet([],p1.posx,p1.posy)
+b2 = Bullet([],p2.posx,p2.posy)
+
+draw_spielfeld(spielfeld_datei(champ))# play ground
+bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground
 while runGame:
-    screen.fill((50, 50, 0))
+
+    wall_coll_rect()
+
+    p1.rect_coll(screen,p1.posx,p1.posy)
     p1.draw(screen)
-    p2.draw(screen)
-    p1.move(1)
-    p2.move(2)
+    p1.move(1,wall_coll_rect())
     b1.call_ball(p1.posx, p1.posy)
+
+    p2.rect_coll(screen, p2.posx, p2.posy)
+    p2.draw(screen)
+    p2.move(2,wall_coll_rect())
     b2.call_ball(p2.posx, p2.posy)
 
+
+
+    shoot()
+    screen.blit(bgs, (0, 0))
     #pygame.display.update()
     pygame.time.Clock().tick(60)
     for event in pygame.event.get():
