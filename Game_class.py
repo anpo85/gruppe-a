@@ -34,7 +34,7 @@ class Player:
         screen.blit(self.image, (self.posx,self.posy))
         pygame.display.update()
 
-    def move(self,p_nums):
+    def move(self,p_num):
         'manage the move of the player'
         global up, down, left, right,up2, down2, left2, right2
 
@@ -289,6 +289,7 @@ draw_spielfeld(spielfeld_datei(champ))# play ground
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground
 while runGame:
 
+    rect_coll(p1.posx, p1.posy)
     p1.draw(screen)
     p1.move(1)
 

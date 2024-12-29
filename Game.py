@@ -81,7 +81,7 @@ coord = set()  # set of all the positions of
 def wall_rect(a1, b1):
     'create rectangle around the wall'
 
-    retstein_col = pygame.draw.rect(surface, (0,0,0, 0),
+    retstein_col = pygame.draw.rect(surface, (0,0,0, 50),
                                     (a1 - 1, b1 - 1, 32, 32))  # Colison rectangle for the wall
     return retstein_col
 
@@ -493,7 +493,7 @@ def spiel():
     spieler('2')  # plyer 1
     spieler('1')  # plyer 2
  # draw des Spielfeld
-draw_spielfeld(spielfeld_datei(champ))
+#draw_spielfeld(spielfeld_datei(champ))
 #--------------------main loop-------------------------
 while runGame:
 
