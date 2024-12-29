@@ -102,17 +102,19 @@ class Player:
                 right2 = True
                 left2 = False
 
+    def wall_coll_rect(self,a, b):
+        'draw wall collision rectangles'
+        global coord
+        for (a, b) in coord:
+            if rect_coll(a, b).colliderect(rect_coll(self.posx, self.posy)):
+                rect_coll(a, b, coul=(255, 0, 0, 0))
+
 surface = pygame.Surface((width, height), pygame.SRCALPHA)
-def rect_coll(x,y):
-    rect_player = pygame.draw.rect(surface,(0,0,255,0),(x,y,32,32))
+def rect_coll(x,y, coul =(0,0,255,0)):
+    rect_player = pygame.draw.rect(screen,coul,(x,y,32,32))
     return rect_player
 
-def wall_coll_rect():
-    'draw wall collision rectangles'
-    global coord
-    for (a,b) in coord:
-        rect_wall = pygame.draw.rect(screen,(0,0,255),(a,b,32,32))
-    return rect_wall
+
 
 
 balls = []# ball contener
@@ -289,16 +291,15 @@ draw_spielfeld(spielfeld_datei(champ))# play ground
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground
 while runGame:
 
-    rect_coll(p1.posx, p1.posy)
+    p1.wall_coll_rect(p1.posx,p1.posy)
+
     p1.draw(screen)
     p1.move(1)
-
 
     p2.draw(screen)
     p2.move(2)
 
 
-    #shoot()
     screen.blit(bgs, (0, 0))
     #pygame.display.update()
     pygame.time.Clock().tick(60)

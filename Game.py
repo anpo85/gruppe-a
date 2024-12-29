@@ -303,7 +303,7 @@ def wall_collision():
     global x_fig, y_fig, left, right, up, down, x_fig2, y_fig2
     # ---------verification of collision
     for (a, b) in coord:
-        # wall_rect(a, b)
+        #wall_rect(a, b)
         if up and wall_rect(a, b).colliderect(player_rect(x_fig,y_fig)):
                 'Top colision '
                 y_fig = b + 35
