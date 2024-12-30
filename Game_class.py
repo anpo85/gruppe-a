@@ -299,7 +299,6 @@ while runGame:
     p2.draw(screen)
     p2.move(2)
 
-
     screen.blit(bgs, (0, 0))
     #pygame.display.update()
     pygame.time.Clock().tick(60)
