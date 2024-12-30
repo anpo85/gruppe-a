@@ -155,7 +155,7 @@ class Player2(Player):
             down2 = False
 
     def rect_coll(self,x, y, coul=(0, 0, 255, 0)):
-        rect_player = pygame.draw.rect(surface,coul, (x, y, 32, 32))
+        rect_player = pygame.draw.rect(surface,coul, (x, y, 30, 30))
         return rect_player
 
     def wall_coll_rect(self):
