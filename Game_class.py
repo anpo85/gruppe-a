@@ -28,91 +28,164 @@ class Player:
         self.posx = posx
         self.posy = posy
 
-
-
     def draw(self, screen):
         screen.blit(self.image, (self.posx,self.posy))
         pygame.display.update()
 
-    def move(self,p_num):
+
+
+class Player1(Player):
+    def move(self):
         'manage the move of the player'
-        global up, down, left, right,up2, down2, left2, right2
+        global up, down, left, right
 
         keys = pygame.key.get_pressed()
-        if p_num == 1:
-            if keys[pygame.K_w]:
-                self.posy = max(32, self.posy - 10)
-                self.directy = -1
-                self.directx = 0
-                up = True
-                down = False
+
+        if keys[pygame.K_w]:
+            self.posy = max(32, self.posy - 10)
+            up = True
+            down = False
+            left = False
+            right = False
 
 
-            if keys[pygame.K_s]:
-                self.posy = min(height-32, self.posy + 10)
-                self.directy = 1
-                self.directx = 0
-                down = True
-                up = False
+        if keys[pygame.K_s]:
+            self.posy = min(height-32, self.posy + 10)
+            down = True
+            up = False
+            right = False
+            left = False
 
-            if keys[pygame.K_a]:
-                self.posx = max(32, self.posx - 10)
-                self.directy = 0
-                self.directx = -1
-                left = True
-                right = False
+        if keys[pygame.K_a]:
+            self.posx = max(32, self.posx - 10)
+            left = True
+            right = False
+            up = False
+            down = False
 
-            if keys[pygame.K_d]:
-                self.posx = min(width-32, self.posx + 10)
-                self.directy = 0
-                self.directx = 1
-                right = True
-                left = False
+        if keys[pygame.K_d]:
+            self.posx = min(width-32, self.posx + 10)
+            right = True
+            left = False
+            up = False
+            down = False
 
+    def rect_coll(self,x, y, coul=(0, 0, 255, 0)):
+        rect_player = pygame.draw.rect(screen, coul, (x, y, 32, 32))
+        return rect_player
 
-
-        if p_num == 2:
-            if keys[pygame.K_UP]:
-                self.posy = max(32, self.posy - 10)
-                self.directy = -1
-                self.directx = 0
-                up2 = True
-                down2 = False
-
-
-            if keys[pygame.K_DOWN]:
-                self.posy = min(height-32, self.posy + 10)
-                self.directy = 1
-                self.directx = 0
-                down2 = True
-                up2 = False
-
-
-            if keys[pygame.K_LEFT]:
-                self.posx = max(32, self.posx - 10)
-                self.directy = 0
-                self.directx = -1
-                left2 = True
-                right2 = False
-
-            if keys[pygame.K_RIGHT]:
-                self.posx = min(width-32, self.posx + 10)
-                self.directy = 0
-                self.directx = 1
-                right2 = True
-                left2 = False
-
-    def wall_coll_rect(self,a, b):
+    def wall_coll_rect(self):
         'draw wall collision rectangles'
-        global coord
+        global coord, up, down, left, right
         for (a, b) in coord:
-            if rect_coll(a, b).colliderect(rect_coll(self.posx, self.posy)):
-                rect_coll(a, b, coul=(255, 0, 0, 0))
+            if self.rect_coll(a, b).colliderect(self.rect_coll(self.posx, self.posy)):
+
+                if up: # key up pressed
+                    self.posy = self.posy + 10# collision with the head
+                    #other keys pressed at the same time
+                    if down:  # key down pressed
+                        self.posy = 0
+                    if left:  # key left pressed
+                        self.posx = self.posx + 10
+                    if right:  # key right pressed
+                        self.posx = self.posx - 10
+
+                if down:# key down pressed
+                    self.posy =  self.posy - 10
+                    if up:  # key up pressed
+                        self.posy = self.posy + 10
+                    if left:  # key left pressed
+                        self.posx = self.posx + 10
+                    if right:  # key right pressed
+                        self.posx = self.posx - 10
+
+                if left:# key left pressed
+                    self.posx = self.posx + 10
+                    if up:  # key up pressed
+                        self.posy = self.posy + 10  # collision with the head
+                    elif down:  # key down pressed
+                        self.posy = self.posy - 10
+                    elif right:  # key right pressed
+                        self.posx = self.posx - 10
+
+                if right: # key right pressed
+                    self.posx = self.posx - 10
+                    if up:  # key up pressed
+                        self.posy = self.posy + 10  # collision with the head
+                    elif down:  # key down pressed
+                        self.posy = self.posy - 10
+                    elif left:  # key left pressed
+                        self.posx = self.posx + 10
+
+
+class Player2(Player):
+    def move(self):
+        'manage the move of the player'
+        global up2, down2, left2, right2
+
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_UP]:
+            self.posy = max(32, self.posy - 10)
+            up2 = True
+            down2 = False
+            left2 = False
+            right2 = False
+
+
+        if keys[pygame.K_DOWN]:
+            self.posy = min(height-32, self.posy + 10)
+            down2 = True
+            up2 = False
+            right2 = False
+            left2 = True
+
+
+        if keys[pygame.K_LEFT]:
+            self.posx = max(32, self.posx - 10)
+            left2 = True
+            right2 = False
+            up2 = False
+            down2 = False
+
+        if keys[pygame.K_RIGHT]:
+            self.posx = min(width-32, self.posx + 10)
+            right2 = True
+            left2 = False
+            up2 = False
+            down2 = False
+
+    def rect_coll(self,x, y, coul=(0, 0, 255, 0)):
+        rect_player = pygame.draw.rect(screen, coul, (x, y, 32, 32))
+        return rect_player
+
+    def wall_coll_rect(self):
+        'draw wall collision rectangles'
+        global coord, up2, down2, left2, right2
+        for (a, b) in coord:
+            if self.rect_coll(a, b).colliderect(self.rect_coll(self.posx, self.posy)):
+                self.rect_coll(a, b, coul=(255, 0, 0, 0))
+
+                if up2: # key up pressed
+                    self.posy = self.posy + 10# collision with the head
+                    #other keys pressed at the same time
+
+
+                if down2:# key down pressed
+                    self.posy =  self.posy - 10
+
+
+                if left2:# key left pressed
+                    self.posx = self.posx + 10
+
+
+                if right2: # key right pressed
+                    self.posx = self.posx - 10
+
 
 surface = pygame.Surface((width, height), pygame.SRCALPHA)
-def rect_coll(x,y, coul =(0,0,255,0)):
-    rect_player = pygame.draw.rect(screen,coul,(x,y,32,32))
-    return rect_player
+
+
+
 
 
 
@@ -281,23 +354,28 @@ menu()
 
 
 #intances of classes
-p1 = Player(p_top,100,300)#player 1
-p2 = Player(p_down,500,500)# player 2
+p1 = Player1(p_top,80,300)#player 1
+p2 = Player2(p_down,500,500)# player 2
 
 b1 = Bullet([],p1.posx,p1.posy)
 b2 = Bullet([],p2.posx,p2.posy)
 
 draw_spielfeld(spielfeld_datei(champ))# play ground
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground
+
 while runGame:
 
-    p1.wall_coll_rect(p1.posx,p1.posy)
+    #collision
+    p1.wall_coll_rect()
+    p2.wall_coll_rect()
 
-    p1.draw(screen)
-    p1.move(1)
+
 
     p2.draw(screen)
-    p2.move(2)
+    p2.move()
+
+    p1.draw(screen)
+    p1.move()
 
     screen.blit(bgs, (0, 0))
     #pygame.display.update()
