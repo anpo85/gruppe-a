@@ -49,21 +49,21 @@ class Player1(Player):
             right = False
 
 
-        if keys[pygame.K_s]:
+        elif keys[pygame.K_s]:
             self.posy = min(height-32, self.posy + 10)
             down = True
             up = False
             right = False
             left = False
 
-        if keys[pygame.K_a]:
+        elif keys[pygame.K_a]:
             self.posx = max(32, self.posx - 10)
             left = True
             right = False
             up = False
             down = False
 
-        if keys[pygame.K_d]:
+        elif keys[pygame.K_d]:
             self.posx = min(width-32, self.posx + 10)
             right = True
             left = False
@@ -71,7 +71,7 @@ class Player1(Player):
             down = False
 
     def rect_coll(self,x, y, coul=(0, 0, 255, 0)):
-        rect_player = pygame.draw.rect(screen, coul, (x, y, 32, 32))
+        rect_player = pygame.draw.rect(surface, coul, (x, y, 32, 32))
         return rect_player
 
     def wall_coll_rect(self):
@@ -132,22 +132,22 @@ class Player2(Player):
             right2 = False
 
 
-        if keys[pygame.K_DOWN]:
+        elif keys[pygame.K_DOWN]:
             self.posy = min(height-32, self.posy + 10)
             down2 = True
             up2 = False
             right2 = False
-            left2 = True
+            left2 = False
 
 
-        if keys[pygame.K_LEFT]:
+        elif keys[pygame.K_LEFT]:
             self.posx = max(32, self.posx - 10)
             left2 = True
             right2 = False
             up2 = False
             down2 = False
 
-        if keys[pygame.K_RIGHT]:
+        elif keys[pygame.K_RIGHT]:
             self.posx = min(width-32, self.posx + 10)
             right2 = True
             left2 = False
@@ -155,7 +155,7 @@ class Player2(Player):
             down2 = False
 
     def rect_coll(self,x, y, coul=(0, 0, 255, 0)):
-        rect_player = pygame.draw.rect(screen, coul, (x, y, 32, 32))
+        rect_player = pygame.draw.rect(surface,coul, (x, y, 32, 32))
         return rect_player
 
     def wall_coll_rect(self):
@@ -172,6 +172,7 @@ class Player2(Player):
 
                 if down2:# key down pressed
                     self.posy =  self.posy - 10
+                    print(up2, down2, left2, right2)
 
 
                 if left2:# key left pressed
@@ -182,7 +183,7 @@ class Player2(Player):
                     self.posx = self.posx - 10
 
 
-surface = pygame.Surface((width, height), pygame.SRCALPHA)
+surface = pygame.Surface((width, height), pygame.SRCALPHA) # manage the transparency of rectangle of collision
 
 
 
