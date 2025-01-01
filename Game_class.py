@@ -198,7 +198,10 @@ class Ball:
     def bal_move(self,dx, dy, x, y):
         'xm, ym, move coordinate, dx, dy: move direction'
         speed = 10
-        balls.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
+        if self.player ==1:
+            balls.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
+        if self.player ==2:
+            balls2.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
 
     def call_ball(self,a, b, x, y):
         'the ball move toward (a,b)'
@@ -213,32 +216,32 @@ class Ball:
         p2_rect = p2.rect_coll(p2.posx, p2.posy)
         p1_rect = p1.rect_coll(p1.posx, p1.posy)
 
+        if self.player ==1:
+            for ball in balls[:] :  # Copie pour éviter des conflits lors de la suppression
+                ball["x"] += ball["dx"]
+                ball["y"] += ball["dy"]
 
-        for ball in balls[:] :  # Copie pour éviter des conflits lors de la suppression
-            ball["x"] += ball["dx"]
-            ball["y"] += ball["dy"]
+                # check the collision
+                balle_rect1 = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)  # Rectangle de la balle
+                for (a, b) in coord:
+                    mur_rect = p1.rect_coll(a, b)  # Rectangle du mur
 
-            # check the collision
-            balle_rect1 = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)  # Rectangle de la balle
-            for (a, b) in coord:
-                mur_rect = p1.rect_coll(a, b)  # Rectangle du mur
+                    if mur_rect.colliderect(balle_rect1) or balle_rect1.colliderect(p2_rect):
+                        balls.remove(ball)  # Delete the ball 1 if it colide with a wall
+                        break
 
-                if mur_rect.colliderect(balle_rect1) or balle_rect1.colliderect(p2_rect):
-                    balls.remove(ball)  # Delete the ball 1 if it colide with a wall
-                    break
+        if self.player ==2:
+            for ball2 in balls2[:]:  # Copie pour éviter des conflits lors de la suppression
+                ball2["x"] += ball2["dx"]
+                ball2["y"] += ball2["dy"]
 
-
-        for ball2 in balls2[:]:  # Copie pour éviter des conflits lors de la suppression
-            ball2["x"] += ball2["dx"]
-            ball2["y"] += ball2["dy"]
-
-            #check the collision with the wall
-            balle_rect2 = pygame.Rect(ball2["x"] - 5, ball2["y"] - 5, 10, 10)  # Rectangle de la balle
-            for (a, b) in coord:
-                mur_rect = p1.rect_coll(a, b)  # Rectangle du mur
-                if mur_rect.colliderect(balle_rect2) or balle_rect2.colliderect(p1_rect):
-                    balls.remove(ball2)  # Delete the ball 2 if it colide with a wall
-                    break
+                #check the collision with the wall
+                balle_rect2 = pygame.Rect(ball2["x"] - 5, ball2["y"] - 5, 10, 10)  # Rectangle de la balle
+                for (a, b) in coord:
+                    mur_rect = p1.rect_coll(a, b)  # Rectangle du mur
+                    if mur_rect.colliderect(balle_rect2) or balle_rect2.colliderect(p1_rect):
+                        balls2.remove(ball2)  # Delete the ball 2 if it colide with a wall
+                        break
 
 
 
@@ -265,7 +268,7 @@ class Ball:
                     self.call_ball(-1, 0, x + 16,y + 16)
                 if right:
                     self.call_ball(1, 0, x + 16, y + 16)
-        if self.player ==2:
+        elif self.player ==2:
             if keys[pygame.K_KP0]:
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
