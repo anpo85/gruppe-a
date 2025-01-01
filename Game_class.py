@@ -1,3 +1,5 @@
+
+
 import pygame
 import sys
 
@@ -182,60 +184,63 @@ class Player2(Player):
                 if right2: # key right pressed
                     self.posx = self.posx - 10
 
+    def shoot(self,x,y):#
+
+        global balls
+
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_SPACE]:
+            if up:
+                bal_move(0,1,x,y)
+
+
 
 surface = pygame.Surface((width, height), pygame.SRCALPHA) # manage the transparency of rectangle of collision
-
-
-
-
-
 
 
 balls = []# ball contener
 directy = 0
 directx = 0
-class Bullet:
 
-    def __init__(self,balls,posx,posy):
-        self.balls = balls
-        self.x_b = posx
-        self.y_b = posy
 
-    def bal_move(self,dx,dy):
-        'xm, ym, move coordinate, dx, dy: move direction'
-        speed = 5
-        balls.append({'x':self.x_b,'y':self.y_b, 'dx':speed* dx, 'dy':speed* dy})
+def bal_move(dx, dy,x,y):
+    'xm, ym, move coordinate, dx, dy: move direction'
+    speed = 10
+    balls.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
 
-    def call_ball(self,a,b):
-        'the ball move toward (a,b)'
-        self.bal_move(directx,directy)
 
-    def update_ball(self):
-        """
-            Update all the positon of the ball
-            """
-        for ball in self.balls[:]:  # Copie pour éviter des conflits lors de la suppression
-            ball["x"] += ball["dx"]
-            ball["y"] += ball["dy"]
-            # check if the ball is out of screen
-            if ball["x"] < 0 or ball["x"] > width or ball["y"] < 0 or ball["y"] > height:
-                self.balls.remove(ball)
-                continue
+def call_ball(a, b,x,y):
+    'the ball move toward (a,b)'
+    bal_move(a,b,x,y)
 
-    def draw_ball(self):
-        for ball in balls:
-            pygame.draw.circle(screen, (0, 0, 0), (ball['x'],ball['y']), 5)  # ball drawing
 
-def shoot():
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_SPACE]:
-            'shoot of player 1'
-            b1.draw_ball()
-            b1.update_ball()
-        if keys[pygame.K_KP0]:
-            'shoot of player 2'
-            b2.draw_ball()
-            b2.update_ball()
+def update_balls():
+    """
+    Update all the positon of the ball
+    """
+    global balls, coord
+    for ball in balls[:]:  # Copie pour éviter des conflits lors de la suppression
+        ball["x"] += ball["dx"]
+        ball["y"] += ball["dy"]
+
+        # check if the ball is out of screen
+        if ball["x"] < 0 or ball["x"] > width or ball["y"] < 0 or ball["y"] > height:
+            balls.remove(ball)
+            continue
+            # check the collision
+        for (a, b) in coord:
+            mur_rect = p1.rect_coll(a,b)  # Rectangle du mur
+            player_col = p2.rect_coll(p2.posx, p2.posy)
+            balle_rect = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)  # Rectangle de la balle
+            if mur_rect.colliderect(balle_rect)  or player_col.colliderect(balle_rect):
+                balls.remove(ball)  # Supprime la balle si elle touche un mur
+                break
+
+
+def draw_ball():
+    for ball in balls:
+        pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y']), 5)  # ball drawing
 
 
 #------------------spielfeld------------------------
@@ -358,13 +363,19 @@ menu()
 p1 = Player1(p_top,80,300)#player 1
 p2 = Player2(p_down,500,500)# player 2
 
-b1 = Bullet([],p1.posx,p1.posy)
-b2 = Bullet([],p2.posx,p2.posy)
 
-draw_spielfeld(spielfeld_datei(champ))# play ground
-bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground
+
+
+bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
 
 while runGame:
+    draw_spielfeld(spielfeld_datei(champ))  # play ground
+
+    #ball
+    call_ball(1,0,p1.posx+16,p1.posy+16)
+    draw_ball()
+    update_balls()
+
 
     #collision
     p1.wall_coll_rect()
@@ -378,7 +389,7 @@ while runGame:
     p1.draw(screen)
     p1.move()
 
-    screen.blit(bgs, (0, 0))
+    #screen.blit(bgs, (0, 0))------alternative solution-------------------------
     #pygame.display.update()
     pygame.time.Clock().tick(60)
     for event in pygame.event.get():
