@@ -70,8 +70,7 @@ class Player1(Player):
             left = False
             up = False
             down = False
-
-        self.shoot()
+        #self.shoot()
 
     def rect_coll(self,x, y, coul=(0, 0, 255, 0)):
         rect_player = pygame.draw.rect(surface, coul, (x, y, 32, 32))
@@ -120,21 +119,7 @@ class Player1(Player):
                     elif left:  # key left pressed
                         self.posx = self.posx + 10
 
-    def shoot(self):#
 
-        global balls
-
-        keys = pygame.key.get_pressed()
-
-        if keys[pygame.K_SPACE]:
-            if up:
-                call_ball(0,-1,self.posx+16,self.posy+16)
-            if down:
-                call_ball(0, 1, self.posx + 16, self.posy + 16)
-            if left:
-                call_ball(-1, 0, self.posx + 16, self.posy + 16)
-            if right:
-                call_ball(1, 0, self.posx + 16, self.posy + 16)
 
 class Player2(Player):
     def move(self):
@@ -171,7 +156,7 @@ class Player2(Player):
             left2 = False
             up2 = False
             down2 = False
-
+        #self.shoot2()
     def rect_coll(self,x, y, coul=(0, 0, 255, 0)):
         rect_player = pygame.draw.rect(surface,coul, (x, y, 30, 30))
         return rect_player
@@ -200,70 +185,91 @@ class Player2(Player):
                 if right2: # key right pressed
                     self.posx = self.posx - 10
 
-    def shoot(self):#
+
+
+
+
+
+
+class Ball:
+
+    def bal_move(self,dx, dy, x, y):
+        'xm, ym, move coordinate, dx, dy: move direction'
+        speed = 10
+        balls.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
+
+    def call_ball(self,a, b, x, y):
+        'the ball move toward (a,b)'
+        self.bal_move(a, b, x, y)
+
+    def update_balls(self):
+        """
+        Update all the positon of the ball
+        """
+        global balls, coord
+        for ball in balls[:]:  # Copie pour éviter des conflits lors de la suppression
+            ball["x"] += ball["dx"]
+            ball["y"] += ball["dy"]
+
+            # check if the ball is out of screen
+            if ball["x"] < 0 or ball["x"] > width or ball["y"] < 0 or ball["y"] > height:
+                balls.remove(ball)
+                continue
+                # check the collision
+            for (a, b) in coord:
+                mur_rect = p1.rect_coll(a, b)  # Rectangle du mur
+                player_col = p2.rect_coll(p2.posx, p2.posy)
+                balle_rect = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)  # Rectangle de la balle
+                if mur_rect.colliderect(balle_rect) or player_col.colliderect(balle_rect):
+                    balls.remove(ball)  # Supprime la balle si elle touche un mur
+                    break
+
+    def draw_ball(self):
+        for ball in balls:
+            pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y']), 5)  # ball drawing
+
+    def shoot(self,x,y,player):#
 
         global balls
 
         keys = pygame.key.get_pressed()
-
-        if keys[pygame.K_m]:
-            if up2:
-                call_ball(0,-1,self.posx+16,self.posy+16)
-            if down2:
-                call_ball(0, 1, self.posx + 16, self.posy + 16)
-            if left2:
-                call_ball(-1, 0, self.posx + 16, self.posy + 16)
-            if right2:
-                call_ball(1, 0, self.posx + 16, self.posy + 16)
-
-
+        if player ==1:
+            if keys[pygame.K_SPACE]:
+                if up:
+                    self.call_ball(0,-1,x+16,y+16)
+                if down:
+                    self.call_ball(0, 1,x + 16,y + 16)
+                if left:
+                    self.call_ball(-1, 0, x + 16,y + 16)
+                if right:
+                    self.call_ball(1, 0, x + 16, y + 16)
+        if player ==2:
+            if keys[pygame.K_KP0]:
+                if up2:
+                    self.call_ball(0, -1, x + 16, y + 16)
+                    print('ball up')
+                if down2:
+                    self.call_ball(0, 1, x + 16, y + 16)
+                    print('ball down')
+                if left2:
+                    self.call_ball(-1, 0, x + 16, y + 16)
+                    print('ball left')
+                if right2:
+                    self.call_ball(1, 0, x + 16, y + 16)
+                    print('ball right')
 
 
 surface = pygame.Surface((width, height), pygame.SRCALPHA) # manage the transparency of rectangle of collision
 
 
 balls = []# ball contener
-directy = 0
-directx = 0
+balls2 = []# ball contener
 
 
-def bal_move(dx, dy,x,y):
-    'xm, ym, move coordinate, dx, dy: move direction'
-    speed = 10
-    balls.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
 
 
-def call_ball(a, b,x,y):
-    'the ball move toward (a,b)'
-    bal_move(a,b,x,y)
 
 
-def update_balls():
-    """
-    Update all the positon of the ball
-    """
-    global balls, coord
-    for ball in balls[:]:  # Copie pour éviter des conflits lors de la suppression
-        ball["x"] += ball["dx"]
-        ball["y"] += ball["dy"]
-
-        # check if the ball is out of screen
-        if ball["x"] < 0 or ball["x"] > width or ball["y"] < 0 or ball["y"] > height:
-            balls.remove(ball)
-            continue
-            # check the collision
-        for (a, b) in coord:
-            mur_rect = p1.rect_coll(a,b)  # Rectangle du mur
-            player_col = p2.rect_coll(p2.posx, p2.posy)
-            balle_rect = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)  # Rectangle de la balle
-            if mur_rect.colliderect(balle_rect)  or player_col.colliderect(balle_rect):
-                balls.remove(ball)  # Supprime la balle si elle touche un mur
-                break
-
-
-def draw_ball():
-    for ball in balls:
-        pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y']), 5)  # ball drawing
 
 
 #------------------spielfeld------------------------
@@ -385,7 +391,8 @@ menu()
 #intances of classes
 p1 = Player1(p_top,80,300)#player 1
 p2 = Player2(p_down,500,500)# player 2
-
+b1 = Ball()
+b2 = Ball()
 
 
 
@@ -394,27 +401,34 @@ bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playgr
 while runGame:
     draw_spielfeld(spielfeld_datei(champ))  # play ground
 
-    #ball
-    #p1.shoot()
-    p2.shoot()
-    draw_ball()
-    update_balls()
-
-
     #collision
     p1.wall_coll_rect()
     p2.wall_coll_rect()
 
-
-
-    p2.draw(screen)
-    p2.move()
-
-    p1.draw(screen)
+    #p1.draw(screen)
     p1.move()
+    p1.draw(screen)
+    p2.move()
+    p2.draw(screen)
 
-    #screen.blit(bgs, (0, 0))------alternative solution-------------------------
-    #pygame.display.update()
+
+
+    #ball management functions
+
+
+    b1.shoot(p1.posx,p1.posy,1)
+    b1.draw_ball()
+    b1.update_balls()
+    #player 2
+    b2.shoot(p2.posx, p2.posy, 2)
+    b2.draw_ball()
+    b2.update_balls()
+
+
+
+
+    #screen.blit(bgs, (0, 0))#------alternative solution-------------------------
+    pygame.display.update()
     pygame.time.Clock().tick(60)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
