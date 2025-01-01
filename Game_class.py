@@ -192,6 +192,8 @@ class Player2(Player):
 
 
 class Ball:
+    def __init__(self, player):
+        self.player = player
 
     def bal_move(self,dx, dy, x, y):
         'xm, ym, move coordinate, dx, dy: move direction'
@@ -206,34 +208,54 @@ class Ball:
         """
         Update all the positon of the ball
         """
-        global balls, coord
-        for ball in balls[:]:  # Copie pour éviter des conflits lors de la suppression
+        global balls, balls2, coord
+
+        p2_rect = p2.rect_coll(p2.posx, p2.posy)
+        p1_rect = p1.rect_coll(p1.posx, p1.posy)
+
+
+        for ball in balls[:] :  # Copie pour éviter des conflits lors de la suppression
             ball["x"] += ball["dx"]
             ball["y"] += ball["dy"]
 
-            # check if the ball is out of screen
-            if ball["x"] < 0 or ball["x"] > width or ball["y"] < 0 or ball["y"] > height:
-                balls.remove(ball)
-                continue
-                # check the collision
+            # check the collision
+            balle_rect1 = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)  # Rectangle de la balle
             for (a, b) in coord:
                 mur_rect = p1.rect_coll(a, b)  # Rectangle du mur
-                player_col = p2.rect_coll(p2.posx, p2.posy)
-                balle_rect = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)  # Rectangle de la balle
-                if mur_rect.colliderect(balle_rect) or player_col.colliderect(balle_rect):
-                    balls.remove(ball)  # Supprime la balle si elle touche un mur
+
+                if mur_rect.colliderect(balle_rect1) or balle_rect1.colliderect(p2_rect):
+                    balls.remove(ball)  # Delete the ball 1 if it colide with a wall
                     break
 
-    def draw_ball(self):
-        for ball in balls:
-            pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y']), 5)  # ball drawing
 
-    def shoot(self,x,y,player):#
+        for ball2 in balls2[:]:  # Copie pour éviter des conflits lors de la suppression
+            ball2["x"] += ball2["dx"]
+            ball2["y"] += ball2["dy"]
+
+            #check the collision with the wall
+            balle_rect2 = pygame.Rect(ball2["x"] - 5, ball2["y"] - 5, 10, 10)  # Rectangle de la balle
+            for (a, b) in coord:
+                mur_rect = p1.rect_coll(a, b)  # Rectangle du mur
+                if mur_rect.colliderect(balle_rect2) or balle_rect2.colliderect(p1_rect):
+                    balls.remove(ball2)  # Delete the ball 2 if it colide with a wall
+                    break
+
+
+
+    def draw_ball(self):
+        if self.player ==1:
+            for ball in balls:
+                pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y']), 5)  # ball drawing
+        if self.player ==2:
+            for ball2 in balls2:
+                pygame.draw.circle(screen, (0, 0, 0), (ball2['x'], ball2['y']), 5)  # ball drawing
+
+    def shoot(self,x,y):#
 
         global balls
 
         keys = pygame.key.get_pressed()
-        if player ==1:
+        if self.player ==1:
             if keys[pygame.K_SPACE]:
                 if up:
                     self.call_ball(0,-1,x+16,y+16)
@@ -243,7 +265,7 @@ class Ball:
                     self.call_ball(-1, 0, x + 16,y + 16)
                 if right:
                     self.call_ball(1, 0, x + 16, y + 16)
-        if player ==2:
+        if self.player ==2:
             if keys[pygame.K_KP0]:
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
@@ -391,8 +413,8 @@ menu()
 #intances of classes
 p1 = Player1(p_top,80,300)#player 1
 p2 = Player2(p_down,500,500)# player 2
-b1 = Ball()
-b2 = Ball()
+b1 = Ball(1)
+b2 = Ball(2)
 
 
 
@@ -400,7 +422,7 @@ bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playgr
 
 while runGame:
     draw_spielfeld(spielfeld_datei(champ))  # play ground
-
+    #screen.blit(bgs, (0, 0))  # ------alternative solution-------------------------
     #collision
     p1.wall_coll_rect()
     p2.wall_coll_rect()
@@ -416,18 +438,18 @@ while runGame:
     #ball management functions
 
 
-    b1.shoot(p1.posx,p1.posy,1)
+    b1.shoot(p1.posx,p1.posy)
     b1.draw_ball()
     b1.update_balls()
     #player 2
-    b2.shoot(p2.posx, p2.posy, 2)
+    b2.shoot(p2.posx, p2.posy)
     b2.draw_ball()
     b2.update_balls()
 
 
 
 
-    #screen.blit(bgs, (0, 0))#------alternative solution-------------------------
+
     pygame.display.update()
     pygame.time.Clock().tick(60)
     for event in pygame.event.get():
