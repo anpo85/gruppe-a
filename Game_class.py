@@ -50,7 +50,6 @@ class Player1(Player):
             left = False
             right = False
 
-
         elif keys[pygame.K_s]:
             self.posy = min(height-32, self.posy + 10)
             down = True
@@ -71,6 +70,8 @@ class Player1(Player):
             left = False
             up = False
             down = False
+
+        self.shoot()
 
     def rect_coll(self,x, y, coul=(0, 0, 255, 0)):
         rect_player = pygame.draw.rect(surface, coul, (x, y, 32, 32))
@@ -119,6 +120,21 @@ class Player1(Player):
                     elif left:  # key left pressed
                         self.posx = self.posx + 10
 
+    def shoot(self):#
+
+        global balls
+
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_SPACE]:
+            if up:
+                call_ball(0,-1,self.posx+16,self.posy+16)
+            if down:
+                call_ball(0, 1, self.posx + 16, self.posy + 16)
+            if left:
+                call_ball(-1, 0, self.posx + 16, self.posy + 16)
+            if right:
+                call_ball(1, 0, self.posx + 16, self.posy + 16)
 
 class Player2(Player):
     def move(self):
@@ -184,15 +200,22 @@ class Player2(Player):
                 if right2: # key right pressed
                     self.posx = self.posx - 10
 
-    def shoot(self,x,y):#
+    def shoot(self):#
 
         global balls
 
         keys = pygame.key.get_pressed()
 
-        if keys[pygame.K_SPACE]:
-            if up:
-                bal_move(0,1,x,y)
+        if keys[pygame.K_m]:
+            if up2:
+                call_ball(0,-1,self.posx+16,self.posy+16)
+            if down2:
+                call_ball(0, 1, self.posx + 16, self.posy + 16)
+            if left2:
+                call_ball(-1, 0, self.posx + 16, self.posy + 16)
+            if right2:
+                call_ball(1, 0, self.posx + 16, self.posy + 16)
+
 
 
 
@@ -372,7 +395,8 @@ while runGame:
     draw_spielfeld(spielfeld_datei(champ))  # play ground
 
     #ball
-    call_ball(1,0,p1.posx+16,p1.posy+16)
+    #p1.shoot()
+    p2.shoot()
     draw_ball()
     update_balls()
 
