@@ -212,7 +212,7 @@ class Ball:
                 if right:
                     self.call_ball(1, 0, x + 16, y + 16)
         elif self.player == 2:
-            if keys[pygame.K_KP0]:
+            if keys[pygame.K_RCTRL]:
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -267,11 +267,14 @@ def draw_spielfeld(feld):
 def play():
     #global touch1, touch2
 
-
+    show_text(screen, str(p1.life), 80, )
+    #show_text(screen, str(p2.life), 80, )
     if touch1:
         p1.life -= 10
+        show_text(screen, str(p1.life), 80,)
     if touch2:
         p2.life -= 10
+        show_text(screen,str(p2.life),80,)
 
 
     #elif touch2:
