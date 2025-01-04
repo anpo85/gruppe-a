@@ -186,6 +186,7 @@ class Ball:
                         balls2.remove(ball2)
                         break
 
+
     def draw_ball(self):
         """Draw the balls on the screen"""
         if self.player == 1:
@@ -264,10 +265,12 @@ def draw_spielfeld(feld):
 
 
 def play():
-    global touch1, touch2
+    #global touch1, touch2
 
-    if touch2:
+
+    if touch1:
         p1.life -= 10
+    if touch2:
         p2.life -= 10
 
 
