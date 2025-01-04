@@ -20,21 +20,24 @@ down, down2 = False, False
 left, left2 = False, False
 right, right2 = False, False
 
+
+
 class Player:
     # Constructor
-    def __init__(self, image, posx, posy):
+    def __init__(self, image, posx, posy,life =100):
         self.image = image
         self.posx = posx
         self.posy = posy
+        self.life = life
 
     # Draw the player on the screen
     def draw(self, screen):
         screen.blit(self.image, (self.posx, self.posy))
         pygame.display.update()
 
-
 # Player 1 class extending the Player class
 class Player1(Player):
+
     def move(self):
         """Manages the movement of Player 1"""
         global up, down, left, right
@@ -75,9 +78,9 @@ class Player1(Player):
                 if right:
                     self.posx -= 10
 
-
 # Player 2 class extending the Player class
 class Player2(Player):
+
     def move(self):
         """Manages the movement of Player 2"""
         global up2, down2, left2, right2
@@ -100,7 +103,7 @@ class Player2(Player):
 
     def rect_coll(self, x, y, coul=(0, 0, 255, 0)):
         """Create a rectangle for collision detection"""
-        rect_player = pygame.draw.rect(surface, coul, (x, y, 30, 30))
+        rect_player = pygame.draw.rect(surface, coul, (x, y, 29, 29))
         return rect_player
 
     def wall_coll_rect(self):
@@ -119,6 +122,9 @@ class Player2(Player):
                 if right2:
                     self.posx -= 10
 
+#variable plyer touch
+touch1 = False
+touch2 = False
 
 # Ball class
 class Ball:
@@ -139,14 +145,17 @@ class Ball:
 
     def update_balls(self):
         """Update the position of all balls"""
-        global balls, balls2, coord
+        global balls, balls2, coord, touch1, touch2
 
         p2_rect = p2.rect_coll(p2.posx, p2.posy)
         p1_rect = p1.rect_coll(p1.posx, p1.posy)
 
+        touch1 = False
+        touch2 = False
         # Ball collision handling for Player 1
         if self.player == 1:
             for ball in balls[:]:
+                #print(touch2)
                 ball["x"] += ball["dx"]
                 ball["y"] += ball["dy"]
 
@@ -154,19 +163,26 @@ class Ball:
                 for (a, b) in coord:
                     mur_rect = p1.rect_coll(a, b)
                     if mur_rect.colliderect(balle_rect1) or balle_rect1.colliderect(p2_rect):
+                        if balle_rect1.colliderect(p2_rect):
+                            touch2 = True  #    if the ball touch the 1e player
                         balls.remove(ball)
                         break
 
         # Ball collision handling for Player 2
-        if self.player == 2:
+        elif self.player == 2:
             for ball2 in balls2[:]:
+
+                #print(touch1)
                 ball2["x"] += ball2["dx"]
                 ball2["y"] += ball2["dy"]
 
                 balle_rect2 = pygame.Rect(ball2["x"] - 5, ball2["y"] - 5, 10, 10)
                 for (a, b) in coord:
+
                     mur_rect = p1.rect_coll(a, b)
                     if mur_rect.colliderect(balle_rect2) or balle_rect2.colliderect(p1_rect):
+                        if balle_rect2.colliderect(p1_rect):
+                            touch1 = True #    if the ball touch the 1e player
                         balls2.remove(ball2)
                         break
 
@@ -244,15 +260,27 @@ def draw_spielfeld(feld):
                 x += stein.get_width()
         x = 0
         y += stein.get_height()
-    return coord, print(coord)  # return the positions of Blocks
+    return coord  # return the positions of Blocks
+
+
+def play():
+    global touch1, touch2
+
+    if touch2:
+        p1.life -= 10
+        p2.life -= 10
+
+
+    #elif touch2:
+
+
+    return print(p1.life,p2.life)
+
 #--------Menu-----------------
 runMenu = True
 runGame = True
 champ =0
 
-
-
-#
 menu_image = pygame.image.load("menu/menu.jpg")
 def menu():
     'this function manage the menu'
@@ -352,8 +380,6 @@ while runGame:
     p2.move()
     p2.draw(screen)
 
-
-
     #ball management functions
 
 
@@ -365,7 +391,7 @@ while runGame:
     b2.draw_ball()
     b2.update_balls()
 
-
+    play()
 
 
 
