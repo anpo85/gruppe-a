@@ -20,3 +20,8 @@ def buildwall():
 
 
 
+creat a varaible touch to manage the collision ball-plyer
+
+if touch1:
+lefe1 -=2
+if touch2
