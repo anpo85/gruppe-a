@@ -5,6 +5,8 @@ import sys
 
 from pygame.examples.scrap_clipboard import screen
 
+from Game_class import Player1
+
 pygame.init()
 
 # Screen details
@@ -24,7 +26,7 @@ right, right2 = False, False
 
 
 
-class Player:
+class Player(pygame.sprite.Sprite):
     # Constructor
     def __init__(self, image, posx, posy,life=100, controls = None):
         self.image = image
@@ -57,7 +59,7 @@ class Player:
 
 
 # Ball class
-class Ball:
+class Ball(pygame.sprite.Sprite):
     def __init__(self, player):
         self.player = player
         self.balls = []
@@ -297,6 +299,7 @@ menu()
 
 
 #intances of classes
+all_sprites = pygame.sprite.Group()
 p1_controls = {'up': pygame.K_w, 'down': pygame.K_s, 'left': pygame.K_a,'right': pygame.K_d}
 p2_controls = {'up': pygame.K_UP, 'down': pygame.K_DOWN, 'left': pygame.K_LEFT,'right': pygame.K_RIGHT}
 player1 = Player(p_top, 80, 300, controls = p1_controls)
@@ -307,6 +310,8 @@ b2 = Ball(player2)
 
 p1, p2 = player1, player2
 
+all_sprites.add(Player1, player2)
+all_sprites.add(b1, b2)
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
 
 while runGame:
@@ -367,6 +372,9 @@ while runGame:
                 runGame = False
                 sys.exit()
 
+        all_sprites.update()
+        all_sprites.draw(screen)
+        screen.fill((0,0,0))
         screen.blit(bg, (0,0))
         pygame.display.flip()
 
