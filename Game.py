@@ -3,14 +3,14 @@
 import pygame
 import sys
 
-from pygame import K_SPACE, K_KP0
+from pygame.examples.scrap_clipboard import screen
 
 pygame.init()
 
 # Screen details
-width = 1500
-height = 800
-screen = pygame.display.set_mode((width, height))  # Game screen
+screen_width = 1500
+screen_height = 800
+screen = pygame.display.set_mode((screen_width, screen_height))  # Game screen
 
 # Images for the players
 p_top = pygame.image.load('f1/dw1.png')
@@ -26,134 +26,75 @@ right, right2 = False, False
 
 class Player:
     # Constructor
-    def __init__(self, image, posx, posy,life=100):
+    def __init__(self, image, posx, posy,life=100, controls = None):
         self.image = image
         self.posx = posx
         self.posy = posy
         self.life = life
+        self.controls = controls or {} # dictionaire des controles (up, down , etc...)
+
+    def move(self, screen_width, screen_height):
+        """deplacement des joueurs en fonction des touches presses"""
+        keys = pygame.key.get_pressed()
+
+        if keys[self.controls.get('up', None)]:
+            self.posy = max(32, self.posy - 10)  # Move up
+        elif keys[self.controls.get('down', None)]:
+            self.posy = min(screen_height - 32, self.posy + 10)  # Move down
+        elif keys[self.controls.get('left', None)]:
+            self.posx = max(32, self.posx - 10)  # Move left
+        elif keys[self.controls.get('right', None)]:
+            self.posx = min(screen_width - 32, self.posx + 10)  # Move right
+
 
     # Draw the player on the screen
     def draw(self, screen):
         screen.blit(self.image, (self.posx, self.posy))
-        pygame.display.update()
 
-# Player 1 class extending the Player class
-class Player1(Player):
+    def get_rect(self):
+        """retourne le rectangle du joueur pour la collision"""
+        return self.image.get_rect(topleft = (self.posx, self.posy))
 
-    def move(self):
-        """Manages the movement of Player 1"""
-        global up, down, left, right
-
-        keys = pygame.key.get_pressed()  # Get keys pressed by the player
-
-        # Movement logic
-        if keys[pygame.K_w]:
-            self.posy = max(32, self.posy - 10)  # Move up
-            up, down, left, right = True, False, False, False
-        elif keys[pygame.K_s]:
-            self.posy = min(height - 32, self.posy + 10)  # Move down
-            down, up, right, left = True, False, False, False
-        elif keys[pygame.K_a]:
-            self.posx = max(32, self.posx - 10)  # Move left
-            left, right, up, down = True, False, False, False
-        elif keys[pygame.K_d]:
-            self.posx = min(width - 32, self.posx + 10)  # Move right
-            right, left, up, down = True, False, False, False
-
-    def rect_coll(self, x, y, coul=(0, 0, 255, 0)):
-        """Create a rectangle for collision detection"""
-        rect_player = pygame.draw.rect(surface, coul, (x, y, 32, 32))
-        return rect_player
-
-    def wall_coll_rect(self):
-        """Manages collision detection between the player and walls"""
-        global coord, up, down, left, right
-        for (a, b) in coord:
-            if self.rect_coll(a, b).colliderect(self.rect_coll(self.posx, self.posy)):
-                # Collision resolution logic based on movement direction
-                if up:
-                    self.posy += 10
-                if down:
-                    self.posy -= 10
-                if left:
-                    self.posx += 10
-                if right:
-                    self.posx -= 10
-
-# Player 2 class extending the Player class
-class Player2(Player):
-
-    def move(self):
-        """Manages the movement of Player 2"""
-        global up2, down2, left2, right2
-
-        keys = pygame.key.get_pressed()  # Get keys pressed by the player
-
-        # Movement logic
-        if keys[pygame.K_UP]:
-            self.posy = max(32, self.posy - 10)  # Move up
-            up2, down2, left2, right2 = True, False, False, False
-        elif keys[pygame.K_DOWN]:
-            self.posy = min(height - 32, self.posy + 10)  # Move down
-            down2, up2, right2, left2 = True, False, False, False
-        elif keys[pygame.K_LEFT]:
-            self.posx = max(32, self.posx - 10)  # Move left
-            left2, right2, up2, down2 = True, False, False, False
-        elif keys[pygame.K_RIGHT]:
-            self.posx = min(width - 32, self.posx + 10)  # Move right
-            right2, left2, up2, down2 = True, False, False, False
-
-    def rect_coll(self, x, y, coul=(0, 0, 255, 0)):
-        """Create a rectangle for collision detection"""
-        rect_player = pygame.draw.rect(surface, coul, (x, y, 29, 29))
-        return rect_player
-
-    def wall_coll_rect(self):
-        """Manages collision detection between Player 2 and walls"""
-        global coord, up2, down2, left2, right2
-        for (a, b) in coord:
-            if self.rect_coll(a, b).colliderect(self.rect_coll(self.posx, self.posy)):
-                self.rect_coll(a, b, coul=(255, 0, 0, 0))
-                # Collision resolution logic based on movement direction
-                if up2:
-                    self.posy += 10
-                if down2:
-                    self.posy -= 10
-                if left2:
-                    self.posx += 10
-                if right2:
-                    self.posx -= 10
-
-#variable plyer touch
-touch1 = False
-touch2 = False
 
 # Ball class
 class Ball:
     def __init__(self, player):
         self.player = player
+        self.balls = []
 
-    def bal_move(self, dx, dy, x, y):
+
+
+    def bal_move(self, dx, dy):
         """Move the ball in the specified direction"""
         speed = 10
-        if self.player == 1:
-            balls.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
-        elif self.player == 2:
-            balls2.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
-
-    def call_ball(self, a, b, x, y):
-        """Call a ball and move it towards the target"""
-        self.bal_move(a, b, x, y)
+        self.balls.append({'x': self.player.posx +16,
+                           'y': self.player.posy +16,
+                           'dx': speed * dx,
+                           'dy': speed * dy})
 
     def update_balls(self):
-        """Update the position of all balls"""
-        global balls, balls2, coord, touch1, touch2
+        """met a jour la position de la balle et gere les collision"""
+        for ball in self.balls[:]:   #itterer sur une copie pour eviter les pbs lors de la suppresion
+            ball['x'] += ball['dx']
+            ball['y'] += ball['dy']
 
-        p2_rect = p2.rect_coll(p2.posx, p2.posy)
-        p1_rect = p1.rect_coll(p1.posx, p1.posy)
+            #si la balle sort de l'ecran on l'efface
+            if not (0 <= ball['x'] <= screen_width and 0 <= ball['y'] <= screen_height):
+                self.balls.remove(ball)
+    def draw(self, screen):
+        """deplace la balle en fonction de la direction donne"""
+        for ball in self.balls:
+           pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y'], 5))
 
-        touch1 = False
-        touch2 = False
+    def shoot(self, dx, dy):
+               self.bal_move(dx,dy)
+
+
+    def get_rect(self):
+        return  pygame.Rect(self.x -5, self.y -5, 10, 10)
+
+
+
         # Ball collision handling for Player 1
         if self.player == 1:
             for ball in balls[:]:
@@ -214,7 +155,7 @@ class Ball:
                 if right:
                     self.call_ball(1, 0, x + 16, y + 16)
         elif self.player == 2:
-            if keys[pygame:K_KP0]:
+            if keys[pygame.K_KP0]:
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -224,10 +165,7 @@ class Ball:
                 if right2:
                     self.call_ball(1, 0, x + 16, y + 16)
 
-surface = pygame.Surface((width, height), pygame.SRCALPHA)  # Manage transparency for collision rectangles
-
-balls = []  # Ball container for Player 1
-balls2 = []  # Ball container for Player 2
+surface = pygame.Surface((screen_width, screen_height), pygame.SRCALPHA)  # Manage transparency for collision rectangles
 
 # The remaining code handles loading the field, menu, and game
 
@@ -270,10 +208,6 @@ def play():
     #global touch1, touch2
 
 
-    if touch1:
-        p1.life -= 10
-    if touch2:
-        p2.life -= 10
 
 
     #elif touch2:
@@ -363,46 +297,77 @@ menu()
 
 
 #intances of classes
-p1 = Player1(p_top,80,300,100)#player 1
-p2 = Player2(p_down,500,500,100)# player 2
-b1 = Ball(1)
-b2 = Ball(2)
+p1_controls = {'up': pygame.K_w, 'down': pygame.K_s, 'left': pygame.K_a,'right': pygame.K_d}
+p2_controls = {'up': pygame.K_UP, 'down': pygame.K_DOWN, 'left': pygame.K_LEFT,'right': pygame.K_RIGHT}
+player1 = Player(p_top, 80, 300, controls = p1_controls)
+player2 = Player(p_down, 500, 500, controls = p2_controls)
 
+b1 = Ball(player1)
+b2 = Ball(player2)
 
+p1, p2 = player1, player2
 
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
 
 while runGame:
-    draw_spielfeld(spielfeld_datei(champ))  # play ground
-    #screen.blit(bgs, (0, 0))  # ------alternative solution-------------------------
-    #collision
-    p1.wall_coll_rect()
-    p2.wall_coll_rect()
-
-    #p1.draw(screen)
-    p1.move()
-    p1.draw(screen)
-    p2.move()
-    p2.draw(screen)
-
-    #ball management functions
+        draw_spielfeld(spielfeld_datei(champ))  # play ground
+        # screen.blit(bgs, (0, 0))  # ------alternative solution-------------------------
 
 
-    b1.shoot(p1.posx,p1.posy)
-    b1.draw_ball()
-    b1.update_balls()
-    #player 2
-    b2.shoot(p2.posx, p2.posy)
-    b2.draw_ball()
-    b2.update_balls()
+        # p1.draw(screen)
+        p1.move(screen_width, screen_height)
+        p1.draw(screen)
+        p2.move(screen_width, screen_height)
+        p2.draw(screen)
 
-    play()
+        # ball management functions
+        # player 1 ball
+
+        keys = pygame.key.get_pressed()
+        if not keys[pygame.K_SPACE]:
+            continue
+        if player1.direction == "up":
+            b1.shoot(0, -1)
+        elif player1.direction == "down":
+            b1.shoot(0, 1)
+        elif player1.direction == "left":
+            b1.shoot(-1, 0)
+        elif player1.direction == "right":
+            b1.shoot(1, 0)
+
+        #player 2 balle,0
+
+        if not keys[pygame.K_SPACE]:
+            continue
+        if player2.direction == "up":
+            b2.shoot(0, -1)
+        elif player2.direction == "down":
+            b2.shoot(0, 1)
+        elif player2.direction == "left":
+            b2.shoot(-1, 0)
+        elif player2.direction == "right":
+            b2.shoot(1, 0)
 
 
 
-    pygame.display.update()
-    pygame.time.Clock().tick(60)
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            runGame = False
-            sys.exit()
+
+        b1.update_balls()
+        b1.draw_ball(screen)
+        # player 2
+
+        b2.draw_ball(screen)
+        b2.update_balls()
+
+        play()
+
+        pygame.display.update()
+        pygame.time.Clock().tick(60)
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                runGame = False
+                sys.exit()
+
+        screen.blit(bg, (0,0))
+        pygame.display.flip()
+
+pygame.quit()
