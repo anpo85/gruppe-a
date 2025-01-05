@@ -147,8 +147,10 @@ class Ball:
         """Update the position of all balls"""
         global balls, balls2, coord, touch1, touch2
 
-        p2_rect = p2.rect_coll(p2.posx, p2.posy)
-        p1_rect = p1.rect_coll(p1.posx, p1.posy)
+        #p2_rect = p2.rect_coll(p2.posx, p2.posy)
+        #p1_rect = p1.rect_coll(p1.posx, p1.posy)
+        p2_rect = pygame.Rect(p2.posx, p2.posy, 32, 32)  # Rectangle pour Player 2
+        p1_rect = pygame.Rect(p1.posx, p1.posy, 32, 32)  # Rectangle pour Player 1
 
         touch1 = False
         touch2 = False
@@ -265,16 +267,16 @@ def draw_spielfeld(feld):
 
 
 def play():
-    #global touch1, touch2
+    global touch1, touch2
 
     show_text(screen, str(p1.life), 80, )
-    #show_text(screen, str(p2.life), 80, )
+    show_text(screen, str(p2.life), 80, position=(850,250) )
     if touch1:
         p1.life -= 10
         show_text(screen, str(p1.life), 80,)
     if touch2:
         p2.life -= 10
-        show_text(screen,str(p2.life),80,)
+        show_text(screen,str(p2.life),80,position=(850,250))
 
 
     #elif touch2:
