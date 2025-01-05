@@ -3,6 +3,8 @@
 import pygame
 import sys
 
+from pygame import K_SPACE, K_KP0
+
 pygame.init()
 
 # Screen details
@@ -24,7 +26,7 @@ right, right2 = False, False
 
 class Player:
     # Constructor
-    def __init__(self, image, posx, posy,life =100):
+    def __init__(self, image, posx, posy,life=100):
         self.image = image
         self.posx = posx
         self.posy = posy
@@ -361,8 +363,8 @@ menu()
 
 
 #intances of classes
-p1 = Player1(p_top,80,300)#player 1
-p2 = Player2(p_down,500,500)# player 2
+p1 = Player1(p_top,80,300,100)#player 1
+p2 = Player2(p_down,500,500,100)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
