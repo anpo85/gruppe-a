@@ -145,7 +145,7 @@ class Ball:
 
     def bal_move(self, dx, dy, x, y):
         """Move the ball in the specified direction"""
-        speed = 10
+        speed = 30
         if self.player == 1:
             balls.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
         elif self.player == 2:
