@@ -14,7 +14,7 @@ p_top = pygame.image.load('f1/dw1.png')
 p_down = pygame.image.load('f2/dw1.png')
 
 #songs
-songs=["sounds/battle-march-action-loop-6935.mp3","sounds/dramatic-reveal-21469.mp3","sounds/select-sound-thing-100628.mp3","sounds/epic-hybrid-logo-157092.mp3","sounds/cute-level-up-3-189853.mp3"]
+songs=["sounds/battle-march-action-loop-6935.mp3","sounds/sport-epic-race-loop-edit-234478.mp3","sounds/dramatic-reveal-21469.mp3","sounds/select-sound-thing-100628.mp3","sounds/epic-hybrid-logo-157092.mp3","sounds/bg-combat-77294.mp3","sounds/cute-level-up-3-189853.mp3"]
 def play_song(index):
     mixer.music.load(songs[index])
     mixer.music.play(-1)
@@ -328,7 +328,7 @@ def menu():
             #pygame.mixer.music.set_volume(0.1)
 
             if pygame.mouse.get_pressed()[0] == 1:
-                play_song(4)
+                play_song(5)
                 pygame.time.delay(500)
                 #pygame.time.delay(1000)
                 champ = 0
@@ -338,7 +338,7 @@ def menu():
             #pygame.mixer.music.play(2)
             #pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
-                play_song(4)
+                play_song(5)
                 pygame.time.delay(500)
                 #pygame.time.delay(1000)
                 champ = 1
