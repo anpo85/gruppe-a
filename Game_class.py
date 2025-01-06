@@ -263,7 +263,7 @@ def spielfeld_datei(f=0):
 coord = set()
 def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
-    global x, y, stein_rect_col, coord
+    global coord
     x, y = 0, 0
     screen .blit(bg,(0,0))
     for zeile in feld:
