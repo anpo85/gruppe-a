@@ -5,6 +5,14 @@ import sys
 
 pygame.init()
 
+
+
+#player's blood initialisieren
+font = pygame.font.SysFont('Arial', 30)  # Police text
+white = (255, 255, 255)
+rot = (255, 0, 0)
+blau = (0,0,255)
+
 # Screen details
 width = 1500
 height = 800
@@ -237,14 +245,12 @@ balls2 = []  # Ball container for Player 2
 def life():
     global p1touched, p2touched
 
-    show_text(screen, str(p1.life), 80, position=(100,700))
-    show_text(screen, str(p2.life), 80, position=(1300,700) )
+
     if p1touched:
         p1.life -= 5
-        show_text(screen, str(p1.life), 80,position=(100,700))
+
     if p2touched:
         p2.life -= 5
-        show_text(screen,str(p2.life),80,position=(1300,700))
 
     return print(p1.life,p2.life)
 
@@ -421,7 +427,7 @@ while runGame:
 
     life()
     print(p1touched, p2touched)
-
+    draw_lives()
 
     #reset the colision ball-player
     p1touched = False
