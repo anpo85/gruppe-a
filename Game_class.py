@@ -78,7 +78,7 @@ class Player1(Player):
                 if right:
                     self.posx -= 10
 
-    #def life(self):
+
 
 
 # Player 2 class extending the Player class
@@ -152,8 +152,7 @@ class Ball:
 
         p2_rect = p2.rect_coll(p2.posx, p2.posy)
         p1_rect = p1.rect_coll(p1.posx, p1.posy)
-        #p2_rect = pygame.Rect(p2.posx, p2.posy, 32, 32)  # Rectangle pour Player 2
-        #p1_rect = pygame.Rect(p1.posx, p1.posy, 32, 32)  # Rectangle pour Player 1
+
 
 
         # Ball collision handling for Player 1
@@ -235,16 +234,16 @@ balls2 = []  # Ball container for Player 2
 
 # The remaining code handles loading the field, menu, and game
 
-def play():
+def life():
     global p1touched, p2touched
 
     show_text(screen, str(p1.life), 80, position=(100,700))
     show_text(screen, str(p2.life), 80, position=(1300,700) )
     if p1touched:
-        p1.life -= 10
+        p1.life -= 5
         show_text(screen, str(p1.life), 80,position=(100,700))
     if p2touched:
-        p2.life -= 10
+        p2.life -= 5
         show_text(screen,str(p2.life),80,position=(1300,700))
 
     return print(p1.life,p2.life)
@@ -399,7 +398,7 @@ while runGame:
     b2.draw_ball()
     b2.update_balls()
 
-    play()
+    life()
     print(p1touched, p2touched)
 
 
