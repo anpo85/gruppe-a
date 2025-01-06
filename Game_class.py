@@ -254,7 +254,7 @@ spielfelder = ["spielfeld1.txt", "spielfeld2.txt", "spielfeld3.txt"]
 champ2=0
 bg = pygame.image.load('bg/bg.png')
 stein = pygame.image.load('brick/bric20.png')
-def spielfeld_datei(f=0):
+def spielfeld_datei(f):
     with open(spielfelder[f], "r") as f:  # Datei Spielfeld lesen als f und
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     return feld
@@ -365,8 +365,10 @@ def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(75
 
 
 #intances of classes
-p1 = Player1(p_top,80,300)#player 1
-p2 = Player2(p_down,500,500)# player 2
+x1_start, y1_start = 80,80
+x2_start, y2_start = 1400,550
+p1 = Player1(p_top, x1_start,y1_start)#player 1
+p2 = Player2(p_down, x2_start,y2_start)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
@@ -421,6 +423,11 @@ while 1:
     #reset the life
     p1.life = 100
     p2.life = 100
+    #player position reset
+    p1.posx, p1.posy = x1_start, y1_start
+    p2.posx, p2.posy = x2_start, y2_start
+    #play field reset
+    coord = set()
     #wait some seconds
     pygame.time.delay(500)
     #restart the game
