@@ -5,6 +5,14 @@ import sys
 
 pygame.init()
 
+
+
+#player's blood initialisieren
+font = pygame.font.SysFont('Arial', 30)  # Police text
+white = (255, 255, 255)
+rot = (255, 0, 0)
+blau = (0,0,255)
+
 # Screen details
 width = 1500
 height = 800
@@ -237,16 +245,35 @@ balls2 = []  # Ball container for Player 2
 def life():
     global p1touched, p2touched
 
-    show_text(screen, str(p1.life), 80, ('blue'),position=(100,700))
-    show_text(screen, str(p2.life), 80, position=(1300,700) )
+
     if p1touched:
         p1.life -= 5
-        show_text(screen, str(p1.life), 80,position=(100,700))
+
     if p2touched:
         p2.life -= 5
-        show_text(screen,str(p2.life),80,position=(1300,700))
 
     return print(p1.life,p2.life)
+
+#BLOOD
+def draw_lives():
+    # berechnung dee vertikale position
+    y_offset = height - 50
+
+    # zeigt das leben in textform
+    life_text_p1 = font.render(f'Player 1 Life: {p1.life}', True, white)
+    life_text_p2 = font.render(f'Player 2 Life: {p2.life}', True, white)
+    screen.blit(life_text_p1, (50, y_offset - 30))  # Text Player 1
+    screen.blit(life_text_p2, (width - 300, y_offset - 30))  # Text Player 2
+
+    # lebensbalken erstellen
+    #  Player 1
+
+    pygame.draw.rect(screen, rot, (50, y_offset, p1.life * 2, 20))
+
+    # player 2
+
+    pygame.draw.rect(screen, blau, (width - 300, y_offset, p2.life * 2, 20))
+
 
 #------------------spielfeld------------------------
 # Spielfeld Datei offnen
@@ -361,7 +388,7 @@ def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(75
 
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
-
+menu()
 
 
 #intances of classes
@@ -372,56 +399,45 @@ b2 = Ball(2)
 
 
 
-#bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
-while 1:
-    menu()
-    while p1.life>0 and p2.life>0:
-        draw_spielfeld(spielfeld_datei(champ))  # play ground
-        #screen.blit(bgs, (0, 0))  # ------alternative solution-------------------------
-        #collision
-        p1.wall_coll_rect()
-        p2.wall_coll_rect()
+bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
 
-        #p1.draw(screen)
-        p1.move()
-        p1.draw(screen)
-        p2.move()
-        p2.draw(screen)
+while runGame:
+    draw_spielfeld(spielfeld_datei(champ))  # play ground
+    #screen.blit(bgs, (0, 0))  # ------alternative solution-------------------------
+    #collision
+    p1.wall_coll_rect()
+    p2.wall_coll_rect()
 
-        #ball management functions
+    #p1.draw(screen)
+    p1.move()
+    p1.draw(screen)
+    p2.move()
+    p2.draw(screen)
 
-
-        b1.shoot(p1.posx,p1.posy)
-        b1.draw_ball()
-        b1.update_balls()
-        #player 2
-        b2.shoot(p2.posx, p2.posy)
-        b2.draw_ball()
-        b2.update_balls()
-
-        life()
-        print(p1touched, p2touched)
+    #ball management functions
 
 
-        #reset the colision ball-player
-        p1touched = False
-        p2touched = False
+    b1.shoot(p1.posx,p1.posy)
+    b1.draw_ball()
+    b1.update_balls()
+    #player 2
+    b2.shoot(p2.posx, p2.posy)
+    b2.draw_ball()
+    b2.update_balls()
+
+    life()
+    print(p1touched, p2touched)
+    draw_lives()
+
+    #reset the colision ball-player
+    p1touched = False
+    p2touched = False
 
 
 
-        pygame.display.update()
-        pygame.time.Clock().tick(60)
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                runGame = False
-                sys.exit()
-    #remove all the balls on the field
-    balls=[]
-    balls2=[]
-    #reset the life
-    p1.life = 100
-    p2.life = 100
-    #wait some seconds
-    pygame.time.delay(500)
-    #restart the game
-    runMenu =True
+    pygame.display.update()
+    pygame.time.Clock().tick(60)
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            runGame = False
+            sys.exit()
