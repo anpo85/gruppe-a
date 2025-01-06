@@ -58,9 +58,9 @@ class Player1(Player):
             self.posx = min(width - 32, self.posx + 10)  # Move right
             right, left, up, down = True, False, False, False
 
-    def rect_coll(self, x, y, coul=(0, 0, 255, 0)):
+    def rect_coll(self, x, y):
         """Create a rectangle for collision detection"""
-        rect_player = pygame.draw.rect(surface, coul, (x, y, 32, 32))
+        rect_player = pygame.Rect(x, y, 32, 32)
         return rect_player
 
     def wall_coll_rect(self):
@@ -77,6 +77,9 @@ class Player1(Player):
                     self.posx += 10
                 if right:
                     self.posx -= 10
+
+    #def life(self):
+
 
 # Player 2 class extending the Player class
 class Player2(Player):
@@ -123,8 +126,8 @@ class Player2(Player):
                     self.posx -= 10
 
 #variable plyer touch
-touch1 = False
-touch2 = False
+p1touched = False
+p2touched = False
 
 # Ball class
 class Ball:
@@ -145,28 +148,28 @@ class Ball:
 
     def update_balls(self):
         """Update the position of all balls"""
-        global balls, balls2, coord, touch1, touch2
+        global balls, balls2, coord, p1touched, p2touched
 
-        #p2_rect = p2.rect_coll(p2.posx, p2.posy)
-        #p1_rect = p1.rect_coll(p1.posx, p1.posy)
-        p2_rect = pygame.Rect(p2.posx, p2.posy, 32, 32)  # Rectangle pour Player 2
-        p1_rect = pygame.Rect(p1.posx, p1.posy, 32, 32)  # Rectangle pour Player 1
+        p2_rect = p2.rect_coll(p2.posx, p2.posy)
+        p1_rect = p1.rect_coll(p1.posx, p1.posy)
+        #p2_rect = pygame.Rect(p2.posx, p2.posy, 32, 32)  # Rectangle pour Player 2
+        #p1_rect = pygame.Rect(p1.posx, p1.posy, 32, 32)  # Rectangle pour Player 1
 
-        touch1 = False
-        touch2 = False
+
         # Ball collision handling for Player 1
         if self.player == 1:
             for ball in balls[:]:
-                #print(touch2)
                 ball["x"] += ball["dx"]
                 ball["y"] += ball["dy"]
 
                 balle_rect1 = pygame.Rect(ball["x"] - 5, ball["y"] - 5, 10, 10)
+                if balle_rect1.colliderect(p2_rect):
+                    p2touched = True  # if the ball touch the 1e player
+                    balls.remove(ball)
+
                 for (a, b) in coord:
                     mur_rect = p1.rect_coll(a, b)
-                    if mur_rect.colliderect(balle_rect1) or balle_rect1.colliderect(p2_rect):
-                        if balle_rect1.colliderect(p2_rect):
-                            touch2 = True  #    if the ball touch the 1e player
+                    if mur_rect.colliderect(balle_rect1) :
                         balls.remove(ball)
                         break
 
@@ -179,12 +182,13 @@ class Ball:
                 ball2["y"] += ball2["dy"]
 
                 balle_rect2 = pygame.Rect(ball2["x"] - 5, ball2["y"] - 5, 10, 10)
-                for (a, b) in coord:
+                if balle_rect2.colliderect(p1_rect):
+                    p1touched = True  # if the ball touch the 1e player
+                    balls2.remove(ball2)
 
+                for (a, b) in coord:
                     mur_rect = p1.rect_coll(a, b)
-                    if mur_rect.colliderect(balle_rect2) or balle_rect2.colliderect(p1_rect):
-                        if balle_rect2.colliderect(p1_rect):
-                            touch1 = True #    if the ball touch the 1e player
+                    if mur_rect.colliderect(balle_rect2) : #if the ball hit the wall
                         balls2.remove(ball2)
                         break
 
@@ -231,6 +235,19 @@ balls2 = []  # Ball container for Player 2
 
 # The remaining code handles loading the field, menu, and game
 
+def play():
+    global p1touched, p2touched
+
+    show_text(screen, str(p1.life), 80, )
+    show_text(screen, str(p2.life), 80, position=(850,250) )
+    if p1touched:
+        p1.life -= 10
+        show_text(screen, str(p1.life), 80,)
+    if p2touched:
+        p2.life -= 10
+        show_text(screen,str(p2.life),80,position=(850,250))
+
+    return print(p1.life,p2.life)
 
 #------------------spielfeld------------------------
 # Spielfeld Datei offnen
@@ -266,23 +283,6 @@ def draw_spielfeld(feld):
     return coord  # return the positions of Blocks
 
 
-def play():
-    global touch1, touch2
-
-    show_text(screen, str(p1.life), 80, )
-    show_text(screen, str(p2.life), 80, position=(850,250) )
-    if touch1:
-        p1.life -= 10
-        show_text(screen, str(p1.life), 80,)
-    if touch2:
-        p2.life -= 10
-        show_text(screen,str(p2.life),80,position=(850,250))
-
-
-    #elif touch2:
-
-
-    return print(p1.life,p2.life)
 
 #--------Menu-----------------
 runMenu = True
@@ -400,6 +400,12 @@ while runGame:
     b2.update_balls()
 
     play()
+    print(p1touched, p2touched)
+
+
+    #reset the colision ball-player
+    p1touched = False
+    p2touched = False
 
 
 
