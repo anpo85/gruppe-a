@@ -238,14 +238,14 @@ balls2 = []  # Ball container for Player 2
 def play():
     global p1touched, p2touched
 
-    show_text(screen, str(p1.life), 80, )
-    show_text(screen, str(p2.life), 80, position=(850,250) )
+    show_text(screen, str(p1.life), 80, position=(100,700))
+    show_text(screen, str(p2.life), 80, position=(1300,700) )
     if p1touched:
         p1.life -= 10
-        show_text(screen, str(p1.life), 80,)
+        show_text(screen, str(p1.life), 80,position=(100,700))
     if p2touched:
         p2.life -= 10
-        show_text(screen,str(p2.life),80,position=(850,250))
+        show_text(screen,str(p2.life),80,position=(1300,700))
 
     return print(p1.life,p2.life)
 
