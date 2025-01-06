@@ -16,7 +16,7 @@ blau = (0,0,255)
 # Screen details
 width = 1500
 height = 800
-screen = pygame.display.set_mode((width, height))  # Game screen
+screen = pygame.display.set_mode((width, height), pygame.RESIZABLE)  # Game screen
 
 # Images for the players
 p_top = pygame.image.load('f1/dw1.png')
@@ -437,7 +437,13 @@ while runGame:
 
     pygame.display.update()
     pygame.time.Clock().tick(60)
+    if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+        runGame = False
+        sys.exit()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             runGame = False
             sys.exit()
+        # Redimensionnement
+        if event.type == pygame.VIDEORESIZE:
+            width, height = event.size
