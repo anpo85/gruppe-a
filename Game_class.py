@@ -158,8 +158,7 @@ class Ball:
         p2_rect = p2.rect_coll(p2.posx, p2.posy)
         p1_rect = p1.rect_coll(p1.posx, p1.posy)
 
-        touch1 = False
-        touch2 = False
+
         # Ball collision handling for Player 1
         if self.player == 1:
             for ball in balls[:]:
@@ -220,7 +219,7 @@ class Ball:
                 if right:
                     self.call_ball(1, 0, x + 16, y + 16)
         elif self.player == 2:
-            if keys[pygame.K_KP0]:
+            if keys[pygame.K_m]:
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -273,7 +272,7 @@ def draw_spielfeld(feld):
 
 
 def play():
-    #global touch1, touch2
+    global touch1, touch2
 
 
     if touch1:
@@ -423,6 +422,8 @@ while runGame:
     b2.update_balls()
 
     play()
+    touch2= False
+    touch1= False
     draw_lives()
 
 
