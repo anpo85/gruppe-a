@@ -14,8 +14,8 @@ rot = (255, 0, 0)
 blau = (0,0,255)
 
 # Screen details
-width = 1500
-height = 800
+width = 500
+height = 500
 screen = pygame.display.set_mode((width, height))  # Game screen
 pygame.display.toggle_fullscreen()
 
