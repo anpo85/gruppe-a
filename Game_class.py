@@ -333,21 +333,25 @@ def menu():
 
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
-        screen.blit(menu_image, (0, -100))
+        screen.blit(menu_image, (0, 0))
 
         #Buttons for the Choice of the field
         bout1 = pygame.draw.rect(screen, ('dark green'), (50, 500, 150, 50))
+
         bout2 = pygame.draw.rect(screen, ('dark blue'), (50, 600, 150, 50))
         bout3 = pygame.draw.rect(screen, ('#DED10D'), (50, 700, 150, 50))
+        bout_exit = pygame.draw.rect(screen, ('dark grey'), (1400, 700, 150, 50))
 
         #Texte on Button
-        text1= show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 520), color='white')
-        text2 = show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')
-        text3 = show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')
+        show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 520), color='white') #text1
+        show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')# text2
+        show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')#text3
+        show_text(objekt =screen, text='Exit',size = 20, position=(1470, 720), color='white')#text4
 
         if bout1.collidepoint(pos):
 
             pygame.draw.rect(screen, ('green'), (50, 500, 150, 50))
+            show_text(objekt=screen, text='Spielfeld 1', size=20, position=(120, 520), color='white')  # text1
             pygame.mixer.music.play(2)
             pygame.mixer.music.set_volume(0.1)
 
@@ -357,6 +361,7 @@ def menu():
                 runMenu = False
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('blue'), (50, 600, 150, 50))
+            show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')# text2
             pygame.mixer.music.play(2)
             pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
@@ -365,19 +370,31 @@ def menu():
                 runMenu = False
         if bout3.collidepoint(pos):
             pygame.draw.rect(screen, ('#FFF00F'), (50, 700, 150, 50))
+            show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')#text3
             pygame.mixer.music.play(2)
             pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
                 pygame.time.delay(1000)
                 champ = 2
                 runMenu = False
-        pygame.display.update()
-
-        #close the game
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                # Game is over
+        if bout_exit.collidepoint(pos):
+            pygame.draw.rect(screen, ('grey'), (1400, 700, 150, 50))
+            show_text(objekt =screen, text='Exit',size = 20, position=(1470, 720), color='white')#text4
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
+            if pygame.mouse.get_pressed()[0] == 1:
+                pygame.time.delay(1000)
                 sys.exit()
+        pygame.display.update()
+        quitGame()
+
+
+def quitGame():
+    # close the game
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            # Game is over
+            sys.exit()
 
 #title of the game
 def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(750, 250), police ='Arial'):
@@ -386,9 +403,10 @@ def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(75
     game_name =text
     police_local = pygame.font.SysFont(police, size)
     text_surface = police_local.render(game_name, True, color)
-
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
+
+
 menu()
 
 
