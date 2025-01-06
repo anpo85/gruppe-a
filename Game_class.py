@@ -17,6 +17,7 @@ blau = (0,0,255)
 width = 1500
 height = 800
 screen = pygame.display.set_mode((width, height))  # Game screen
+pygame.display.toggle_fullscreen()
 
 # Images for the players
 p_top = pygame.image.load('f1/dw1.png')
@@ -149,7 +150,7 @@ class Ball:
 
     def bal_move(self, dx, dy, x, y):
         """Move the ball in the specified direction"""
-        speed = 10
+        speed = 45
         if self.player == 1:
             balls.append({'x': x, 'y': y, 'dx': speed * dx, 'dy': speed * dy})
         elif self.player == 2:
@@ -252,10 +253,10 @@ def life():
 
 
     if p1touched:
-        p1.life -= 5
+        p1.life -= 2
 
     if p2touched:
-        p2.life -= 5
+        p2.life -= 2
 
     return print(p1.life,p2.life)
 
@@ -442,7 +443,11 @@ while runGame:
 
     pygame.display.update()
     pygame.time.Clock().tick(60)
+    if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+        runGame = False
+        sys.exit()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             runGame = False
             sys.exit()
+
