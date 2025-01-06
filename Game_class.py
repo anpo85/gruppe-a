@@ -17,6 +17,7 @@ blau = (0,0,255)
 width = 1500
 height = 800
 screen = pygame.display.set_mode((width, height))  # Game screen
+pygame.display.toggle_fullscreen()
 
 # Images for the players
 p_top = pygame.image.load('f1/dw1.png')
@@ -433,8 +434,9 @@ while runGame:
     p1touched = False
     p2touched = False
 
-
-
+    if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+        runGame = False
+        sys.exit()
     pygame.display.update()
     pygame.time.Clock().tick(60)
     for event in pygame.event.get():
