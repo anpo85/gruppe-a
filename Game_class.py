@@ -298,11 +298,11 @@ def draw_lives():
 
     # lebensbalken erstellen
     #  Player 1
-    pygame.draw.rect(screen, rot, (50, y_offset, 200, 20))
+
     pygame.draw.rect(screen, rot, (50, y_offset, p1.life * 2, 20))
 
     # player 2
-    pygame.draw.rect(screen, blau, (width - 300, y_offset, 200, 20))
+
     pygame.draw.rect(screen, blau, (width - 300, y_offset, p2.life * 2, 20))
 
 
