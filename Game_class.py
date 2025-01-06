@@ -7,6 +7,12 @@ from pygame import K_SPACE, K_KP0
 
 pygame.init()
 
+#player's blood initialisieren
+font = pygame.font.SysFont('Arial', 30)  # Police text
+white = (255, 255, 255)
+rot = (255, 0, 0)
+blau = (0,0,255)
+
 # Screen details
 width = 1500
 height = 800
@@ -275,11 +281,31 @@ def play():
     if touch2:
         p2.life -= 10
 
-
+    return print(p1.life, p2.life)
     #elif touch2:
 
 
-    return print(p1.life,p2.life)
+
+#BLOOD
+def draw_lives():
+    # berechnung dee vertikale position
+    y_offset = height - 50
+
+    # zeigt das leben in textform
+    life_text_p1 = font.render(f'Player 1 Life: {p1.life}', True, white)
+    life_text_p2 = font.render(f'Player 2 Life: {p2.life}', True, white)
+    screen.blit(life_text_p1, (50, y_offset - 30))  # Text Player 1
+    screen.blit(life_text_p2, (width - 300, y_offset - 30))  # Text Player 2
+
+    # lebensbalken erstellen
+    #  Player 1
+    pygame.draw.rect(screen, rot, (50, y_offset, 200, 20))
+    pygame.draw.rect(screen, rot, (50, y_offset, p1.life * 2, 20))
+
+    # player 2
+    pygame.draw.rect(screen, blau, (width - 300, y_offset, 200, 20))
+    pygame.draw.rect(screen, blau, (width - 300, y_offset, p2.life * 2, 20))
+
 
 #--------Menu-----------------
 runMenu = True
@@ -397,7 +423,7 @@ while runGame:
     b2.update_balls()
 
     play()
-
+    draw_lives()
 
 
     pygame.display.update()
