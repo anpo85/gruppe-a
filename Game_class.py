@@ -4,7 +4,7 @@ import pygame
 import sys
 
 pygame.init()
-
+from pygame import  mixer
 
 
 #player's blood initialisieren
