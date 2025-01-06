@@ -389,6 +389,8 @@ def menu():
         pygame.display.update()
         quitGame()
 
+menu_end = pygame.image.load('endmenue/img.png')
+
 def menu_end():
     'this function manage the menu'
     global runMenu, runGame, champ
@@ -404,7 +406,6 @@ def menu_end():
         show_text(menu_image, 'WINNER', position=(750,250) )# Winner
         show_text(menu_image, winner_test(), position=(750, 350))  # Winner
         show_text(menu_image, 'Noch mal Spielen?',position=(750, 500))   # question
-
 
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
