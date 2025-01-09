@@ -317,7 +317,8 @@ runMenuend = True
 runGame = True
 champ =0
 
-menu_image = pygame.image.load("menu/menu.jpg")
+menu_image = pygame.image.load("menu/menue0.png")
+menu_end = pygame.image.load("menu/menue0.png")
 def menu():
     'this function manage the menu'
     global runMenu, runGame, champ
@@ -329,7 +330,7 @@ def menu():
 
     while runMenu:
         #prinnting of text
-        show_text(menu_image, 'GURILLA', police='Warning')# title
+        show_text(menu_image, 'GUERILLA', police='Warning',color='dark green',position=(750,100))# title
 
 
         pos = pygame.mouse.get_pos()# return the mouse position
@@ -389,23 +390,21 @@ def menu():
         pygame.display.update()
         quitGame()
 
-menu_end = pygame.image.load('endmenue/img.png')
-
 def menu_end():
     'this function manage the menu'
     global runMenu, runGame, champ
     pygame.mixer.init()
-    #loading of usefull musics
 
+    #loading of usefull musics
     pygame.mixer.music.load("sound/button/beep4.wav")
 
 
     while runMenuend:
         'manage the menu after the game ends'
         #prinnting of text
-        show_text(menu_image, 'WINNER', position=(750,250) )# Winner
-        show_text(menu_image, winner_test(), position=(750, 350))  # Winner
-        show_text(menu_image, 'Noch mal Spielen?',position=(750, 500))   # question
+        show_text(screen, 'WINNER', position=(750,500), color='green' )# Winner
+        show_text(screen, winner_test(), position=(750, 600))  # Winner
+        #show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
 
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
@@ -417,28 +416,29 @@ def menu_end():
 
 
         #Texte on Button
-        show_text(objekt =screen, text ='Replay',size = 20, position=(120, 520), color='white') #text1
-        show_text(objekt =screen, text='Leave',size = 20, position=(120, 620), color='white')# text2
+        show_text(objekt =screen, text ='Replay',size = 30, position=(470, 420), color='white') #text1
+        show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white') #text2
 
 
         if bout1.collidepoint(pos):
 
             pygame.draw.rect(screen, ('green'), (400, 400, 150, 50))
-            show_text(objekt =screen, text ='Replay',size = 20, position=(120, 520), color='white') #text1
+            show_text(objekt =screen, text ='Replay',size = 30, position=(470, 420), color='white') #text1
             pygame.mixer.music.play(2)
             pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
-                pygame.time.delay(1000)
+                #pygame.time.delay(1000)
                 runMenu = True
                 runGame = True
-
+                runMenu = False
+                return runMenu, runGame, runMenu
         if bout2.collidepoint(pos):
-            pygame.draw.rect(screen, ('dark red'), (1200, 400, 150, 50))
-            show_text(objekt =screen, text='Leave',size = 20, position=(120, 620), color='white')# text2
+            pygame.draw.rect(screen, ('red'), (1200, 400, 150, 50))
+            show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white')# text2
             pygame.mixer.music.play(2)
             pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
-                pygame.time.delay(1000)
+                pygame.time.delay(100)
                 sys.exit()
 
         pygame.display.update()
@@ -464,15 +464,14 @@ def winner_test():
         runGame = False
     return winner
 #title of the game
-def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(750, 250), police ='Arial'):
+def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police ='Arial'):
     'this function simplfy the drawing of tex on screen'
     global menu_image
-    game_name =text
+
     police_local = pygame.font.SysFont(police, size)
-    text_surface = police_local.render(game_name, True, color)
+    text_surface = police_local.render(text, True, color)
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
-
 
 
 
@@ -493,7 +492,6 @@ while True:
     while runGame:
         'loop of the game'
         draw_spielfeld(spielfeld_datei(champ))  # play ground
-
 
         #collision
         p1.wall_coll_rect()
@@ -527,4 +525,7 @@ while True:
             runGame = False
             sys.exit()
         quitGame() #m #loop
+
     menu_end()
+
+
