@@ -27,6 +27,7 @@ p_down = pygame.image.load('f2/dw1.png')
 songs=["sounds/battle-march-action-loop-6935.mp3","sounds/action-loop-e-90-bpm-brvhrtz-233462.mp3","sounds/sport-epic-race-loop-edit-234478.mp3","sounds/dramatic-reveal-21469.mp3","sounds/select-sound-thing-100628.mp3","sounds/epic-hybrid-logo-157092.mp3","sounds/bg-combat-77294.mp3","sounds/cute-level-up-3-189853.mp3","sounds/impact-152508.mp3"]
 def play_song(index):
     mixer.music.load(songs[index])
+    pygame.mixer.music.set_volume(100000)
     mixer.music.play(-1)
 # Variables for player movements
 up, up2 = False, False
@@ -335,7 +336,7 @@ def menu():
     play_song(1)
     while runMenu:
         #prinnting of text
-        show_text(menu_image, 'GUERILLA', police='Warning',color=' blue',position=(750,100))# title
+        show_text(menu_image, 'GUERILLA', police= poli[1],color=' blue',position=(750,100))# title
 
 
         pos = pygame.mouse.get_pos()# return the mouse position
@@ -388,8 +389,9 @@ def menu():
             show_text(objekt =screen, text='Exit',size = 20, position=(1470, 720), color='white')#text4
 
             if pygame.mouse.get_pressed()[0] == 1:
-                play_song(7)
-                pygame.time.delay(500)
+                play_song(5)
+                pygame.time.delay(700)
+                pygame.mixer.music.set_volume(10)
                 sys.exit()
         pygame.display.update()
         quitGame()
@@ -406,8 +408,8 @@ def menu_end():
     while runMenuend:
         'manage the menu after the game ends'
         #prinnting of text
-        show_text(menu_image, 'WINNER', position=(880,500), color='green' )# Winner
-        show_text(menu_image, winner_test(), position=(880, 600))  # Winner
+        show_text(menu_image, 'WINNER', position=(880,500), color='green', police = poli[1])# Winner
+        show_text(menu_image, winner_test(), position=(880, 680), police= poli[0])  # Winner
         #show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
 
         pos = pygame.mouse.get_pos()# return the mouse position
@@ -428,21 +430,19 @@ def menu_end():
 
             pygame.draw.rect(screen, ('green'), (400, 400, 150, 50))
             show_text(objekt =screen, text ='Replay',size = 30, position=(470, 420), color='white') #text1
-            pygame.mixer.music.play(2)
-            pygame.mixer.music.set_volume(0.1)
+
             if pygame.mouse.get_pressed()[0] == 1:
-                #pygame.time.delay(1000)
+                play_song(7)
+                pygame.time.delay(500)
                 runMenu = True
-                runGame = True
-                runMenu = False
-                return runMenu, runGame, runMenu
+                return runMenu
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1200, 400, 150, 50))
-            show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white')# text2
-            pygame.mixer.music.play(2)
-            pygame.mixer.music.set_volume(0.1)
+            show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white', police= poli[1])# text2
+
             if pygame.mouse.get_pressed()[0] == 1:
-                pygame.time.delay(100)
+                play_song(5)
+                pygame.time.delay(500)
                 sys.exit()
 
         pygame.display.update()
@@ -468,12 +468,16 @@ def winner_test():
         runGame = False
     return winner
 #title of the game
-def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police ='Arial'):
+font_path = "police/Hakime Script.ttf"
+font_path2 = "police/Happy Summer.ttf"
+poli = [font_path, font_path2, 'Arial', 'Warning']
+def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = poli[0]):
     'this function simplify the drawing of tex on screen'
     global menu_image
 
+    font1 = pygame.font.Font(police, size)
     police_local = pygame.font.SysFont(police, size)
-    text_surface = police_local.render(text, True, color)
+    text_surface = font1.render(text, True, color)
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
