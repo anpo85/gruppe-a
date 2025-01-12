@@ -318,10 +318,12 @@ def draw_spielfeld(feld):
 
 #--------Menu-----------------
 runMenu = True
+runMenuend = True
 runGame = True
 champ =0
 
-menu_image = pygame.image.load("menu/menu.jpg")
+menu_image = pygame.image.load("menu/menue0.png")
+menu_end = pygame.image.load("menu/menue0.png")
 def menu():
     'this function manage the menu'
     global runMenu, runGame, champ
@@ -333,26 +335,30 @@ def menu():
 
     while runMenu:
         #prinnting of text
-        show_text(menu_image, 'GURILLA', police='Warning')# title
+        show_text(menu_image, 'GUERILLA', police='Warning',color='dark green',position=(750,100))# title
 
 
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
-        screen.blit(menu_image, (0, -100))
+        screen.blit(menu_image, (0, 0))
 
         #Buttons for the Choice of the field
         bout1 = pygame.draw.rect(screen, ('dark green'), (50, 500, 150, 50))
+
         bout2 = pygame.draw.rect(screen, ('dark blue'), (50, 600, 150, 50))
         bout3 = pygame.draw.rect(screen, ('#DED10D'), (50, 700, 150, 50))
+        bout_exit = pygame.draw.rect(screen, ('dark grey'), (1400, 700, 150, 50))
 
         #Texte on Button
-        text1= show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 520), color='white')
-        text2 = show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')
-        text3 = show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')
+        show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 520), color='white') #text1
+        show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')# text2
+        show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')#text3
+        show_text(objekt =screen, text='Exit',size = 20, position=(1470, 720), color='white')#text4
 
         if bout1.collidepoint(pos):
 
             pygame.draw.rect(screen, ('green'), (50, 500, 150, 50))
+            show_text(objekt=screen, text='Spielfeld 1', size=20, position=(120, 520), color='white')  # text1
             pygame.mixer.music.play(2)
             pygame.mixer.music.set_volume(0.1)
 
@@ -362,6 +368,7 @@ def menu():
                 runMenu = False
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('blue'), (50, 600, 150, 50))
+            show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')# text2
             pygame.mixer.music.play(2)
             pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
@@ -370,31 +377,108 @@ def menu():
                 runMenu = False
         if bout3.collidepoint(pos):
             pygame.draw.rect(screen, ('#FFF00F'), (50, 700, 150, 50))
+            show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')#text3
             pygame.mixer.music.play(2)
             pygame.mixer.music.set_volume(0.1)
             if pygame.mouse.get_pressed()[0] == 1:
                 pygame.time.delay(1000)
                 champ = 2
                 runMenu = False
+        if bout_exit.collidepoint(pos):
+            pygame.draw.rect(screen, ('grey'), (1400, 700, 150, 50))
+            show_text(objekt =screen, text='Exit',size = 20, position=(1470, 720), color='white')#text4
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
+            if pygame.mouse.get_pressed()[0] == 1:
+                pygame.time.delay(1000)
+                sys.exit()
         pygame.display.update()
+        quitGame()
 
-        #close the game
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                # Game is over
+def menu_end():
+    'this function manage the menu'
+    global runMenu, runGame, champ
+    pygame.mixer.init()
+
+    #loading of usefull musics
+    pygame.mixer.music.load("sound/button/beep4.wav")
+
+
+    while runMenuend:
+        'manage the menu after the game ends'
+        #prinnting of text
+        show_text(screen, 'WINNER', position=(750,500), color='green' )# Winner
+        show_text(screen, winner_test(), position=(750, 600))  # Winner
+        #show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
+
+        pos = pygame.mouse.get_pos()# return the mouse position
+        keys = pygame.key.get_pressed()
+        screen.blit(menu_image, (0, 0))
+
+        #Buttons for the Choice of the field
+        bout1 = pygame.draw.rect(screen, ('dark green'), (400, 400, 150, 50))
+        bout2 = pygame.draw.rect(screen, ('dark red'), (1200, 400, 150, 50))
+
+
+        #Texte on Button
+        show_text(objekt =screen, text ='Replay',size = 30, position=(470, 420), color='white') #text1
+        show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white') #text2
+
+
+        if bout1.collidepoint(pos):
+
+            pygame.draw.rect(screen, ('green'), (400, 400, 150, 50))
+            show_text(objekt =screen, text ='Replay',size = 30, position=(470, 420), color='white') #text1
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
+            if pygame.mouse.get_pressed()[0] == 1:
+                #pygame.time.delay(1000)
+                runMenu = True
+                runGame = True
+                runMenu = False
+                return runMenu, runGame, runMenu
+        if bout2.collidepoint(pos):
+            pygame.draw.rect(screen, ('red'), (1200, 400, 150, 50))
+            show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white')# text2
+            pygame.mixer.music.play(2)
+            pygame.mixer.music.set_volume(0.1)
+            if pygame.mouse.get_pressed()[0] == 1:
+                pygame.time.delay(100)
                 sys.exit()
 
+        pygame.display.update()
+        quitGame()
+
+def quitGame():
+    # close the game
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            # Game is over
+            sys.exit()
+
+def winner_test():
+    'look for thr winner'
+    global runGame
+    runGame = True
+    winner =''
+    if p1.life <=0:
+        winner = 'Player1'
+        runGame = False
+    if p2.life <=0:
+        winner = 'Player2'
+        runGame = False
+    return winner
 #title of the game
-def show_text(objekt, text='GUERILLA',size=120, color =('#EDDF0E'), position=(750, 250), police ='Arial'):
+def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police ='Arial'):
     'this function simplfy the drawing of tex on screen'
     global menu_image
-    game_name =text
-    police_local = pygame.font.SysFont(police, size)
-    text_surface = police_local.render(game_name, True, color)
 
+    police_local = pygame.font.SysFont(police, size)
+    text_surface = police_local.render(text, True, color)
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
-menu()
+
+
 
 
 #intances of classes
@@ -407,47 +491,46 @@ b2 = Ball(2)
 
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
 
-while runGame:
-    draw_spielfeld(spielfeld_datei(champ))  # play ground
-    #screen.blit(bgs, (0, 0))  # ------alternative solution-------------------------
-    #collision
-    p1.wall_coll_rect()
-    p2.wall_coll_rect()
+while True:
+    'principal loop'
+    menu()  # principal menue
+    while runGame:
+        'loop of the game'
+        draw_spielfeld(spielfeld_datei(champ))  # play ground
 
-    #p1.draw(screen)
-    p1.move()
-    p1.draw(screen)
-    p2.move()
-    p2.draw(screen)
+        #collision
+        p1.wall_coll_rect()
+        p2.wall_coll_rect()
 
-    #ball management functions
+        p1.move()
+        p1.draw(screen)
+        p2.move()
+        p2.draw(screen)
 
+        #ball management functions
+        b1.shoot(p1.posx,p1.posy)
+        b1.draw_ball()
+        b1.update_balls()
+        #player 2
+        b2.shoot(p2.posx, p2.posy)
+        b2.draw_ball()
+        b2.update_balls()
 
-    b1.shoot(p1.posx,p1.posy)
-    b1.draw_ball()
-    b1.update_balls()
-    #player 2
-    b2.shoot(p2.posx, p2.posy)
-    b2.draw_ball()
-    b2.update_balls()
+        life()
+        #print(p1touched, p2touched)
+        draw_lives()
 
-    life()
-    print(p1touched, p2touched)
-    draw_lives()
-
-    #reset the colision ball-player
-    p1touched = False
-    p2touched = False
-
-
-
-    pygame.display.update()
-    pygame.time.Clock().tick(60)
-    if pygame.key.get_pressed()[pygame.K_ESCAPE]:
-        runGame = False
-        sys.exit()
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
+        #reset the colision ball-player
+        p1touched = False
+        p2touched = False
+        winner_test()
+        pygame.display.update()
+        pygame.time.Clock().tick(60)
+        if pygame.key.get_pressed()[pygame.K_ESCAPE]:
             runGame = False
             sys.exit()
+        quitGame() #m #loop
+
+    menu_end()
+
 
