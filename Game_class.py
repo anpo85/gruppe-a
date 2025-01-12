@@ -24,7 +24,7 @@ p_top = pygame.image.load('f1/dw1.png')
 p_down = pygame.image.load('f2/dw1.png')
 
 #songs
-songs=["sounds/battle-march-action-loop-6935.mp3","sounds/action-loop-e-90-bpm-brvhrtz-233462.mp3","sounds/sport-epic-race-loop-edit-234478.mp3","sounds/dramatic-reveal-21469.mp3","sounds/select-sound-thing-100628.mp3","sounds/epic-hybrid-logo-157092.mp3","sounds/bg-combat-77294.mp3","sounds/cute-level-up-3-189853.mp3","sounds/impact-152508.mp3", "sounds/gun-shot-1-176892.mp3"]
+songs=["sounds/battle-march-action-loop-6935.mp3","sounds/action-loop-e-90-bpm-brvhrtz-233462.mp3","sounds/sport-epic-race-loop-edit-234478.mp3","sounds/dramatic-reveal-21469.mp3","sounds/select-sound-thing-100628.mp3","sounds/epic-hybrid-logo-157092.mp3","sounds/bg-combat-77294.mp3","sounds/cute-level-up-3-189853.mp3","sounds/impact-152508.mp3", "sounds/gun-shot-1-176892.mp3", "sounds/impact-258054.mp3", "sounds/score-main-menu-40317.mp3"]
 def play_song(index):
     mixer.music.load(songs[index])
     pygame.mixer.music.set_volume(100000)
@@ -39,7 +39,7 @@ right, right2 = False, False
 
 class Player:
     # Constructor
-    def __init__(self, image, posx, posy,life =100):
+    def __init__(self, image, posx, posy,life =6):
         self.image = image
         self.posx = posx
         self.posy = posy
@@ -234,8 +234,8 @@ class Ball:
                     self.call_ball(-1, 0, x + 16, y + 16)
                 if right:
                     self.call_ball(1, 0, x + 16, y + 16)
-            else:
-                play_song(0)
+            # else:
+            #     play_song(0)
         elif self.player == 2:
             if keys[pygame.K_RCTRL]:
                 mixer.music.load(songs[9])
@@ -263,11 +263,23 @@ def life():
 
     if p1touched:
         p1.life -= 2
+        mixer.music.load(songs[10])
+        mixer.music.play(1)
+        pygame.time.delay(500)
+        if p1.life == 0:
+            mixer.music.load(songs[11])
+            mixer.music.play(1)
+            pygame.time.delay(900)
+
 
     if p2touched:
         p2.life -= 2
+        if p1.life == 0:
+            mixer.music.load(songs[11])
+            mixer.music.play(1)
+            pygame.time.delay(900)
 
-    return print(p1.life,p2.life)
+    #return print(p1.life,p2.life)
 
 #BLOOD
 def draw_lives():
@@ -304,6 +316,7 @@ def spielfeld_datei(f=0):
 coord = set()
 def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
+    #play_song(0)
     global coord
     x, y = 0, 0
     screen .blit(bg,(0,0))
@@ -412,7 +425,7 @@ def menu_end():
     #loading of usefull musics
     pygame.mixer.music.load("sound/button/beep4.wav")
 
-
+    play_song(2)
     while runMenuend:
         'manage the menu after the game ends'
         #prinnting of text
@@ -447,7 +460,7 @@ def menu_end():
                 return runMenu, runGame
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1200, 400, 150, 50))
-            show_text(objekt =screen, text='Exit',size = 30, position=(1260, 430), color='white')# text2
+            show_text(objekt =screen, text='Exit',size = 30, position=(1270, 430), color='white')# text2
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(5)
