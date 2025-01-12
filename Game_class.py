@@ -24,7 +24,7 @@ p_top = pygame.image.load('f1/dw1.png')
 p_down = pygame.image.load('f2/dw1.png')
 
 #songs
-songs=["sounds/battle-march-action-loop-6935.mp3","sounds/action-loop-e-90-bpm-brvhrtz-233462.mp3","sounds/sport-epic-race-loop-edit-234478.mp3","sounds/dramatic-reveal-21469.mp3","sounds/select-sound-thing-100628.mp3","sounds/epic-hybrid-logo-157092.mp3","sounds/bg-combat-77294.mp3","sounds/cute-level-up-3-189853.mp3","sounds/impact-152508.mp3"]
+songs=["sounds/battle-march-action-loop-6935.mp3","sounds/action-loop-e-90-bpm-brvhrtz-233462.mp3","sounds/sport-epic-race-loop-edit-234478.mp3","sounds/dramatic-reveal-21469.mp3","sounds/select-sound-thing-100628.mp3","sounds/epic-hybrid-logo-157092.mp3","sounds/bg-combat-77294.mp3","sounds/cute-level-up-3-189853.mp3","sounds/impact-152508.mp3", "sounds/gun-shot-1-176892.mp3"]
 def play_song(index):
     mixer.music.load(songs[index])
     pygame.mixer.music.set_volume(100000)
@@ -219,10 +219,13 @@ class Ball:
     def shoot(self, x, y):
         """Manage shooting the ball"""
         global balls
-
+        ball_song= pygame.mixer.Sound(songs[9])
         keys = pygame.key.get_pressed()
         if self.player == 1:
             if keys[pygame.K_SPACE]:
+                mixer.music.load(songs[9])
+                mixer.music.play(1)
+                pygame.time.delay(500)
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -231,8 +234,13 @@ class Ball:
                     self.call_ball(-1, 0, x + 16, y + 16)
                 if right:
                     self.call_ball(1, 0, x + 16, y + 16)
+            else:
+                play_song(0)
         elif self.player == 2:
             if keys[pygame.K_RCTRL]:
+                mixer.music.load(songs[9])
+                mixer.music.play(1)
+                pygame.time.delay(500)
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -336,7 +344,7 @@ def menu():
     play_song(1)
     while runMenu:
         #prinnting of text
-        show_text(menu_image, 'GUERILLA', police= poli[1],color=' blue',position=(750,100))# title
+        show_text(menu_image, 'GUERILLA', police= poli[1],color=' blue',position=(880,100))# title
 
 
         pos = pygame.mouse.get_pos()# return the mouse position
@@ -351,15 +359,15 @@ def menu():
         bout_exit = pygame.draw.rect(screen, ('dark red'), (1400, 700, 150, 50))
 
         #Texte on Button
-        show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 520), color='white') #text1
-        show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')# text2
-        show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')#text3
-        show_text(objekt =screen, text='Exit',size = 20, position=(1470, 720), color='white')#text4
+        show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 530), color='white') #text1
+        show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 630), color='white')# text2
+        show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 730), color='white')#text3
+        show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
 
         if bout1.collidepoint(pos):
 
             pygame.draw.rect(screen, ('green'), (50, 500, 150, 50))
-            show_text(objekt=screen, text='Spielfeld 1', size=20, position=(120, 520), color='white')  # text1
+            show_text(objekt=screen, text='Spielfeld 1', size=20, position=(120, 530), color='white')  # text1
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
@@ -368,7 +376,7 @@ def menu():
                 runMenu = False
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('violet'), (50, 600, 150, 50))
-            show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 620), color='white')# text2
+            show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 630), color='white')# text2
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
@@ -377,7 +385,7 @@ def menu():
                 runMenu = False
         if bout3.collidepoint(pos):
             pygame.draw.rect(screen, ('#FFF00F'), (50, 700, 150, 50))
-            show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 720), color='white')#text3
+            show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 730), color='white')#text3
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
@@ -386,7 +394,7 @@ def menu():
                 runMenu = False
         if bout_exit.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1400, 700, 150, 50))
-            show_text(objekt =screen, text='Exit',size = 20, position=(1470, 720), color='white')#text4
+            show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(5)
@@ -409,7 +417,7 @@ def menu_end():
         'manage the menu after the game ends'
         #prinnting of text
         show_text(menu_image, 'WINNER', position=(880,500), color='green', police = poli[1])# Winner
-        show_text(menu_image, winner_test(), position=(880, 680), police= poli[0])  # Winner
+        show_text(menu_image, winner_test(), position=(880, 670), police= poli[0])  # Winner
         #show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
 
         pos = pygame.mouse.get_pos()# return the mouse position
@@ -422,23 +430,24 @@ def menu_end():
 
 
         #Texte on Button
-        show_text(objekt =screen, text ='Replay',size = 30, position=(470, 420), color='white') #text1
-        show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white') #text2
+        show_text(objekt =screen, text ='Replay',size = 30, position=(470, 430), color='white') #text1
+        show_text(objekt =screen, text='Exit',size = 30, position=(1270, 430), color='white') #text2
 
 
         if bout1.collidepoint(pos):
 
             pygame.draw.rect(screen, ('green'), (400, 400, 150, 50))
-            show_text(objekt =screen, text ='Replay',size = 30, position=(470, 420), color='white') #text1
+            show_text(objekt =screen, text ='Replay',size = 30, position=(470, 430), color='white') #text1
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
                 runMenu = True
-                return runMenu
+                runGame = True
+                return runMenu, runGame
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1200, 400, 150, 50))
-            show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white', police= poli[1])# text2
+            show_text(objekt =screen, text='Exit',size = 30, position=(1260, 430), color='white')# text2
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(5)
