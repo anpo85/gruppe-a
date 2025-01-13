@@ -3,6 +3,7 @@
 import pygame
 import sys
 
+
 pygame.init()
 from pygame import  mixer
 
@@ -12,6 +13,8 @@ font = pygame.font.SysFont('Arial', 30)  # Police text
 white = (255, 255, 255)
 rot = (255, 0, 0)
 blau = (0,0,255)
+
+
 
 # Screen details
 width = 1500
@@ -54,7 +57,7 @@ right, right2 = False, False
 
 class Player:
     # Constructor
-    def __init__(self, image, posx, posy,life =4):
+    def __init__(self, image, posx, posy,life =6):
         self.image = image
         self.posx = posx
         self.posy = posy
@@ -107,6 +110,8 @@ class Player1(Player):
                     self.posx += 10
                 if right:
                     self.posx -= 10
+
+
 
 
 # Player 2 class extending the Player class
@@ -232,14 +237,13 @@ class Ball:
     def shoot(self, x, y):
         """Manage shooting the ball"""
         global balls
-
         keys = pygame.key.get_pressed()
         if self.player == 1:
             if keys[pygame.K_SPACE]:
                 play_sound(songs[9])
+                #pygame.time.delay(500)
                 # mixer.music.load(songs[9])
                 # mixer.music.play(1)
-                #pygame.time.delay(500)
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -251,7 +255,7 @@ class Ball:
             # else:
             #     play_song(0)
         elif self.player == 2:
-            if keys[pygame.K_RCTRL]:
+            if keys[pygame.K_1]:
                 play_sound(songs[9])
                 #pygame.time.delay(500)
                 if up2:
@@ -280,29 +284,44 @@ def life():
         pygame.time.delay(500)
         if p1.life == 0:
             play_sound(songs[11])
-            show_text(objekt=screen, text='Game Over', size=100, position=(1000, 430), color='black')
             pygame.time.delay(1500)
+            show_text(objekt=screen, text='Game Over', size=100, position=(1000, 430), color='black')
+
 
 
     if p2touched:
         p2.life -= 2
+        play_sound(songs[10])
+        pygame.time.delay(500)
+        if p1.life == 0:
+            play_sound(songs[11])
+            pygame.time.delay(1000)
+            # Ende= font.render(f'Game Over', True, 'dark')
+            # screen.blit(Ende,(width//2, HEIGHT//2))
 
-    return print(p1.life,p2.life)
+    #return print(p1.life,p2.life)
 
 #BLOOD
 def draw_lives():
+
+    screen.blit(background_image, (0, height-60))
+
     # berechnung dee vertikale position
-    y_offset = height - 50
+    y_offset = height - 40      # Text position
 
     # zeigt das leben in textform
     life_text_p1 = font.render(f'Player 1 Life: {p1.life}', True, white)
     life_text_p2 = font.render(f'Player 2 Life: {p2.life}', True, white)
-    screen.blit(life_text_p1, (50, y_offset - 30))  # Text Player 1
+    screen.blit(life_text_p1, (50, y_offset - 30))           # Text Player 1
     screen.blit(life_text_p2, (width - 300, y_offset - 30))  # Text Player 2
+
     # lebensbalken erstellen
     #  Player 1
+
     pygame.draw.rect(screen, rot, (50, y_offset, p1.life * 2, 20))
+
     # player 2
+
     pygame.draw.rect(screen, blau, (width - 300, y_offset, p2.life * 2, 20))
 
 
@@ -320,6 +339,7 @@ def spielfeld_datei(f=0):
 coord = set()
 def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
+    #play_song(0)
     global coord
     x, y = 0, 0
     screen .blit(bg,(0,0))
@@ -345,13 +365,14 @@ def draw_spielfeld(feld):
 runMenu = True
 runMenuend = True
 runGame = True
+runG =True
 champ =0
 
 menu_image = pygame.image.load("menu/menue0.png")
 menu_end = pygame.image.load("menu/menue0.png")
 def menu():
     'this function manage the menu'
-    global runMenu, runGame, champ
+    global runMenu, runGame, champ, runG
     pygame.mixer.init()
     #loading of usefull musics
 
@@ -390,6 +411,7 @@ def menu():
                 pygame.time.delay(500)
                 champ = 0
                 runMenu = False
+                runG, runGame = True, True
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('violet'), (50, 600, 150, 50))
             show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 630), color='white')# text2
@@ -399,6 +421,7 @@ def menu():
                 pygame.time.delay(500)
                 champ = 1
                 runMenu = False
+                runG, runGame = True, True
         if bout3.collidepoint(pos):
             pygame.draw.rect(screen, ('#FFF00F'), (50, 700, 150, 50))
             show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 730), color='white')#text3
@@ -408,6 +431,7 @@ def menu():
                 pygame.time.delay(500)
                 champ = 2
                 runMenu = False
+                runG, runGame = True, True
         if bout_exit.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1400, 700, 150, 50))
             show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
@@ -422,7 +446,7 @@ def menu():
 
 def menu_end():
     'this function manage the menu'
-    global runMenu, runGame, champ
+    global runMenu, runGame, champ, runG
     pygame.mixer.init()
 
     #loading of usefull musics
@@ -432,8 +456,8 @@ def menu_end():
     while runMenuend:
         'manage the menu after the game ends'
         #prinnting of text
-        show_text(screen, 'WINNER', position=(750,500), color='green' )# Winner
-        show_text(screen, winner_test(), position=(750, 600))  # Winner
+        show_text(menu_image, 'WINNER', position=(880,500), color='green', police = poli[1])# Winner
+        show_text(menu_image, winner_test(), position=(880, 670), police= poli[0])  # Winner
         #show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
 
         pos = pygame.mouse.get_pos()# return the mouse position
@@ -446,8 +470,8 @@ def menu_end():
 
 
         #Texte on Button
-        show_text(objekt =screen, text ='Replay',size = 30, position=(470, 420), color='white') #text1
-        show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white') #text2
+        show_text(objekt =screen, text ='Replay',size = 30, position=(470, 430), color='white') #text1
+        show_text(objekt =screen, text='Exit',size = 30, position=(1270, 430), color='white') #text2
 
 
         if bout1.collidepoint(pos):
@@ -456,21 +480,14 @@ def menu_end():
             show_text(objekt =screen, text ='Replay',size = 30, position=(470, 430), color='white') #text1
 
             if pygame.mouse.get_pressed()[0] == 1:
-                p1.life =100
-                p2.life = 100
-                p1.posx, p1.posy = p1x_start,p1y_start
-                p2.posx, p2.posy = p2x_start, p2y_start
-                #pygame.time.delay(1000)
+                play_song(7)
+                pygame.time.delay(500)
                 runMenu = True
-                runGame = False
-
-
-                return runMenu, runGame
+                return runMenu
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1200, 400, 150, 50))
-            show_text(objekt =screen, text='Exit',size = 30, position=(1260, 425), color='white')# text2
-            pygame.mixer.music.play(2)
-            pygame.mixer.music.set_volume(0.1)
+            show_text(objekt =screen, text='Exit',size = 30, position=(1270, 430), color='white')# text2
+
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(5)
                 pygame.time.delay(500)
@@ -507,19 +524,18 @@ def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), po
     'this function simplify the drawing of tex on screen'
     global menu_image
 
+    font1 = pygame.font.Font(police, size)
     police_local = pygame.font.SysFont(police, size)
-    text_surface = font.render(text, True, color)
+    text_surface = font1.render(text, True, color)
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
 
+
+
 #intances of classes
-p1x_start =80
-p1y_start =300
-p2x_start =500
-p2y_start =500
-p1 = Player1(p_top,p1x_start,p1y_start)#player 1
-p2 = Player2(p_down,p2x_start,p2y_start)# player 2
+p1 = Player1(p_top,500,300)#player 1
+p2 = Player2(p_down,500,500)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
@@ -527,11 +543,16 @@ b2 = Ball(2)
 
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
 
-while True:
+while runG:
     'principal loop'
-    menu()  # principal menue
+    menu()
+    runGame = True
+    runMenu = False
+    # principal menue
     play_song(0)
     while runGame:
+        screen.fill((0, 0, 0))
+
         'loop of the game'
         draw_spielfeld(spielfeld_datei(champ))  # play ground
 
@@ -554,8 +575,10 @@ while True:
         b2.update_balls()
 
         life()
-        #print(p1touched, p2touched)
         draw_lives()
+
+        #print(p1touched, p2touched)
+
 
         #reset the colision ball-player
         p1touched = False
