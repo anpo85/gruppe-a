@@ -3,7 +3,6 @@
 import pygame
 import sys
 
-from pygame.examples.moveit import HEIGHT
 
 pygame.init()
 from pygame import  mixer
@@ -15,11 +14,19 @@ white = (255, 255, 255)
 rot = (255, 0, 0)
 blau = (0,0,255)
 
+
+
 # Screen details
 width = 1500
 height = 800
 screen = pygame.display.set_mode((width, height))  # Game screen
 pygame.display.toggle_fullscreen()
+
+
+# player's blood background
+background_image = pygame.image.load("image 3.jpg")
+background_image = pygame.transform.scale(background_image, (1700, 170))
+
 
 # Images for the players
 p_top = pygame.image.load('f1/dw1.png')
@@ -294,13 +301,16 @@ def life():
 
 #BLOOD
 def draw_lives():
+
+    screen.blit(background_image, (0, height-60))
+
     # berechnung dee vertikale position
-    y_offset = height - 50
+    y_offset = height - 40      # Text position
 
     # zeigt das leben in textform
     life_text_p1 = font.render(f'Player 1 Life: {p1.life}', True, white)
     life_text_p2 = font.render(f'Player 2 Life: {p2.life}', True, white)
-    screen.blit(life_text_p1, (50, y_offset - 30))  # Text Player 1
+    screen.blit(life_text_p1, (50, y_offset - 30))           # Text Player 1
     screen.blit(life_text_p2, (width - 300, y_offset - 30))  # Text Player 2
 
     # lebensbalken erstellen
@@ -536,6 +546,8 @@ while runG:
     menu()  # principal menue
     play_song(0)
     while runGame:
+        screen.fill((0, 0, 0))
+
         'loop of the game'
         draw_spielfeld(spielfeld_datei(champ))  # play ground
 
@@ -558,8 +570,10 @@ while runG:
         b2.update_balls()
 
         life()
-        #print(p1touched, p2touched)
         draw_lives()
+
+        #print(p1touched, p2touched)
+
 
         #reset the colision ball-player
         p1touched = False
