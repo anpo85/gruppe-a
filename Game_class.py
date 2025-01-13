@@ -234,9 +234,9 @@ class Ball:
         if self.player == 1:
             if keys[pygame.K_SPACE]:
                 play_sound(songs[9])
+                #pygame.time.delay(500)
                 # mixer.music.load(songs[9])
                 # mixer.music.play(1)
-                pygame.time.delay(500)
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -248,9 +248,9 @@ class Ball:
             # else:
             #     play_song(0)
         elif self.player == 2:
-            if keys[pygame.K_RCTRL]:
+            if keys[pygame.K_1]:
                 play_sound(songs[9])
-                pygame.time.delay(500)
+                #pygame.time.delay(500)
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -277,13 +277,15 @@ def life():
         pygame.time.delay(500)
         if p1.life == 0:
             play_sound(songs[11])
-            show_text(objekt=screen, text='Game Over', size=100, position=(1000, 430), color='black')
             pygame.time.delay(1500)
+            show_text(objekt=screen, text='Game Over', size=100, position=(1000, 430), color='black')
+
 
 
     if p2touched:
         p2.life -= 2
         play_sound(songs[10])
+        pygame.time.delay(500)
         if p1.life == 0:
             play_sound(songs[11])
             pygame.time.delay(1000)
@@ -522,7 +524,7 @@ def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), po
 
 
 #intances of classes
-p1 = Player1(p_top,80,300)#player 1
+p1 = Player1(p_top,500,300)#player 1
 p2 = Player2(p_down,500,500)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
@@ -533,7 +535,10 @@ bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playgr
 
 while runG:
     'principal loop'
-    menu()  # principal menue
+    menu()
+    runGame = True
+    runMenu = False
+    # principal menue
     play_song(0)
     while runGame:
         'loop of the game'
