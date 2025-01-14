@@ -241,6 +241,9 @@ class Ball:
         if self.player == 1:
             if keys[pygame.K_SPACE]:
                 play_sound(songs[9])
+                # mixer.music.load(songs[9])
+                # mixer.music.play(1)
+                pygame.time.delay(500)
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -254,6 +257,7 @@ class Ball:
         elif self.player == 2:
             if keys[pygame.K_RCTRL]:
                 play_sound(songs[9])
+                pygame.time.delay(500)
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -280,9 +284,8 @@ def life():
         pygame.time.delay(500)
         if p1.life == 0:
             play_sound(songs[11])
-            pygame.time.delay(100)
-
-
+            show_text(objekt=screen, text='Game Over', size=100, position=(1000, 430), color='black')
+            pygame.time.delay(1500)
 
 
     if p2touched:
@@ -290,7 +293,7 @@ def life():
         play_sound(songs[10])
         if p1.life == 0:
             play_sound(songs[11])
-            pygame.time.delay(100)
+            pygame.time.delay(1000)
             # Ende= font.render(f'Game Over', True, 'dark')
             # screen.blit(Ende,(width//2, HEIGHT//2))
 
@@ -477,7 +480,6 @@ def menu_end():
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
-                reset()
                 runMenu = True
                 return runMenu
         if bout2.collidepoint(pos):
@@ -526,21 +528,12 @@ def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), po
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
-def reset():
-    global px1_start, py1_start,px2_start, py2_start, balls, balls2
-    balls = []
-    balls2 = []
-    p1.posx, p1.posy = px1_start, py1_start
-    p2.posx, p2.posy = px2_start, py2_start
-    p1.life  = 100
-    p2.life = 100
 
-px1_start, py1_start = 80,300
-px2_start, py2_start = 500,500
+
 
 #intances of classes
-p1 = Player1(p_top,px1_start, py1_start)#player 1
-p2 = Player2(p_down,px2_start, py2_start)# player 2
+p1 = Player1(p_top,80,300)#player 1
+p2 = Player2(p_down,500,500)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
@@ -586,7 +579,7 @@ while runG:
         p1touched = False
         p2touched = False
         winner_test()
-
+        pygame.display.update()
         pygame.time.Clock().tick(60)
         if pygame.key.get_pressed()[pygame.K_ESCAPE]:
             runGame = False
