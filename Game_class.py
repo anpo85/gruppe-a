@@ -240,7 +240,7 @@ class Ball:
         keys = pygame.key.get_pressed()
         if self.player == 1:
             if keys[pygame.K_SPACE]:
-                pygame.time.delay(300)
+
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -252,8 +252,8 @@ class Ball:
             # else:
             #     play_song(0)
         elif self.player == 2:
-            if keys[pygame.K_1]:
-                pygame.time.delay(300)
+            if keys[pygame.K_KP0]:
+
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -361,7 +361,7 @@ runMenu = True
 runMenuend = True
 runGame = False
 runG =True
-runtuto = True
+runtuto = False
 champ =0
 
 menu_image = pygame.image.load("menu/menue0.png")
@@ -374,7 +374,6 @@ def menu():
     while runMenu:
         #prinnting of text
         show_text(menu_image, 'GUERILLA',size= 145, police= poli[1],color=' blue',position=(872,100))# title
-
 
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
@@ -428,12 +427,12 @@ def menu():
         if bout_tuto.collidepoint(pos):
             pygame.draw.rect(screen, ('grey'), (50, 800, 150, 50))
             show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')
-
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
                 runG, runGame,runtuto = False, False, True
-                runMenu = False
+                tutorial()
+                play_song(1)
         if bout_exit.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1400, 700, 150, 50))
             show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
@@ -445,30 +444,38 @@ def menu():
                 sys.exit()
         pygame.display.update()
         quitGame()
+
 tuto_image= pygame.image.load("img.png")
+
 def tutorial():
     global runtuto, runMenu
 
-    pos= pygame.mouse.get_pos()
-    rect= pygame.draw.rect(screen, ('dark grey'), (650 ,750, 150, 90))
-    show_text(objekt=screen, text='ok', size=30,position=(380, 300), color='white')
+    pygame.mixer_music.stop()
+
     while runtuto:
-        screen.blit(tuto_image, (0,0))
+        pos = pygame.mouse.get_pos()
+        screen.blit(tuto_image, (0, 0))
+        bout_back = pygame.draw.rect(screen, ('dark grey'), (1400, 700, 150, 50))
+        show_text(objekt=screen, text='Back', size=20, position=(1470, 730), color='white')
         pygame.draw.rect(screen, ('dark grey'), (300, 200, 500, 500))
         show_text(objekt=screen, text='PLAYER 1:\n Up: W\nDown:S\nLeft: D, Right:A\nShoot:Space', size=50, position=(380, 300), color='white')  # text4
         pygame.draw.rect(screen, ('dark grey'), (800, 200, 500, 500))
-        show_text(objekt=screen, text='PLAYER 2:\n Up: key up\nDown:Key down\nLeft: Key Left, Rigth:Key Rigth\nShoot:0_Pav_num', size=50,
-                  position=(880, 300), color='white')  # text4
-        pygame.display.update()
+        show_text(objekt=screen, text='PLAYER 2:\n Up: key up\nDown:Key down\nLeft: Key Left, Rigth:Key '
+                                      'Rigth\nShoot:0_Pav_num', size=50,
+                  position=(880, 300), color='white')
+        if bout_back.collidepoint(pos):
+            pygame.draw.rect(screen, ('grey'), (1400, 700, 150, 50))
+            show_text(objekt =screen, text='Back',size = 20, position=(1470, 730), color='white')
 
-        if rect.collidepoint(pos):
-            pygame.draw.rect(screen, ('blue'), (650 ,750, 150, 90))
-            show_text(objekt=screen, text='ok', size=30, position=(380, 300), color='white')
             if pygame.mouse.get_pressed()[0] == 1:
+                play_song(5)
+                pygame.time.delay(100)
+                pygame.mixer.music.set_volume(10)
                 runtuto = False
-                runMenu = True
+        pygame.mixer_music.stop()
         pygame.display.update()
         quitGame()
+
 
 
 
@@ -585,8 +592,6 @@ bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playgr
 while runG:
     'principal loop'
     menu()
-    tutorial()
-
     # principal menue
     play_song(0)
     while runGame:
