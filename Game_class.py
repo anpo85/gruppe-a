@@ -358,7 +358,7 @@ def draw_spielfeld(feld):
 
 #--------Menu-----------------
 runMenu = True
-runMenuend = False
+runMenuend = True
 runGame = False
 runG =True
 runtuto = True
@@ -535,7 +535,7 @@ def quitGame():
 
 def winner_test():
     'look for the winner'
-    global runGame, runMenuend
+    global runGame
     runGame = True
     winner =''
     if p1.life <=0:
@@ -544,8 +544,7 @@ def winner_test():
     if p2.life <=0:
         winner = 'Player1'
         runGame = False
-    runMenuend = True
-    return winner,runGame
+    return winner
 #title of the game
 font_path = "police/Hakime Script.ttf"
 font_path1 = "police/BalapDemoRegular.ttf"
@@ -587,7 +586,7 @@ while runG:
     'principal loop'
     menu()
     tutorial()
-    
+
     # principal menue
     play_song(0)
     while runGame:
