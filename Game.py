@@ -46,3 +46,27 @@ while True:
         if event.type == pygame.QUIT:
         #Game is over
              sys.exit()
+
+def tutorial():
+    global runtuto
+    tuto_image= pygame.image.load("img.png")
+    pos= pygame.mouse.get_pos()
+    rect= pygame.draw.rect(screen, ('dark grey'), (650 ,750, 150, 90))
+    show_text(objekt=screen, text='ok', size=30,position=(380, 300), color='white')
+    while runtuto:
+        screen.blit(tuto_image, (0,0))
+        pygame.draw.rect(screen, ('dark grey'), (300, 200, 500, 500))
+        show_text(objekt=screen, text='PLAYER 1:\n Up: W\nDown:S\nLeft: D, Right:A\nShoot:Space', size=50, position=(380, 300), color='white')  # text4
+        pygame.draw.rect(screen, ('dark grey'), (800, 200, 500, 500))
+        show_text(objekt=screen, text='PLAYER 2:\n Up: key up\nDown:Key down\nLeft: Key Left, Rigth:Key Rigth\nShoot:0_Pav_num', size=50,
+                  position=(880, 300), color='white')  # text4
+        pygame.display.update()
+
+        if rect.collidepoint(pos):
+            pygame.draw.rect(screen, ('blue'), (650 ,750, 150, 90))
+            show_text(objekt=screen, text='ok', size=30, position=(380, 300), color='white')
+            if pygame.mouse.get_pressed()[0] == 1:
+                break
+        pygame.display.update()
+    runtuto = False
+    menu()

@@ -381,15 +381,16 @@ def menu():
 
         #Buttons for the Choice of the field
         bout1 = pygame.draw.rect(screen, ('dark green'), (50, 500, 150, 50))
-
         bout2 = pygame.draw.rect(screen, ('dark violet'), (50, 600, 150, 50))
         bout3 = pygame.draw.rect(screen, ('#DED10D'), (50, 700, 150, 50))
+        bout_tuto = pygame.draw.rect(screen, ('dark grey'), (50, 800, 150, 50))
         bout_exit = pygame.draw.rect(screen, ('dark red'), (1400, 700, 150, 50))
 
         #Texte on Button
         show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 530), color='white') #text1
         show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 630), color='white')# text2
         show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 730), color='white')#text3
+        show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')  # text3
         show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
 
         if bout1.collidepoint(pos):
@@ -423,6 +424,16 @@ def menu():
                 champ = 2
                 runMenu = False
                 runG, runGame = True, True
+        if bout_tuto.collidepoint(pos):
+            pygame.draw.rect(screen, ('grey'), (50, 800, 150, 50))
+            show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')  # text3
+
+            if pygame.mouse.get_pressed()[0] == 1:
+                play_song(7)
+                pygame.time.delay(500)
+                champ = 2
+                runMenu = False
+                runG, runGame = True, True
         if bout_exit.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1400, 700, 150, 50))
             show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
@@ -434,6 +445,30 @@ def menu():
                 sys.exit()
         pygame.display.update()
         quitGame()
+
+def tutorial():
+    global runtuto
+    tuto_image= pygame.image.load("img.png")
+    pos= pygame.mouse.get_pos()
+    rect= pygame.draw.rect(screen, ('dark grey'), (650 ,750, 150, 90))
+    show_text(objekt=screen, text='ok', size=30,position=(380, 300), color='white')
+    while runtuto:
+        screen.blit(tuto_image, (0,0))
+        pygame.draw.rect(screen, ('dark grey'), (300, 200, 500, 500))
+        show_text(objekt=screen, text='PLAYER 1:\n Up: W\nDown:S\nLeft: D, Right:A\nShoot:Space', size=50, position=(380, 300), color='white')  # text4
+        pygame.draw.rect(screen, ('dark grey'), (800, 200, 500, 500))
+        show_text(objekt=screen, text='PLAYER 2:\n Up: key up\nDown:Key down\nLeft: Key Left, Rigth:Key Rigth\nShoot:0_Pav_num', size=50,
+                  position=(880, 300), color='white')  # text4
+        pygame.display.update()
+
+        if rect.collidepoint(pos):
+            pygame.draw.rect(screen, ('blue'), (650 ,750, 150, 90))
+            show_text(objekt=screen, text='ok', size=30, position=(380, 300), color='white')
+            if pygame.mouse.get_pressed()[0] == 1:
+                break
+        pygame.display.update()
+    runtuto = False
+    menu()
 
 
 #Endmenu_image= pygame.image.load("endmenue/menueend0.png")
@@ -521,8 +556,6 @@ def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), po
     text_surface = font1.render(text, True, color)
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
-
-
 
 def reset():
     global px1_start, py1_start,px2_start, py2_start, balls, balls2,coord
