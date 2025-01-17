@@ -25,8 +25,8 @@ pygame.display.toggle_fullscreen()
 
 
 # player's blood background
-background_image = pygame.image.load("image 3.jpg")
-background_image = pygame.transform.scale(background_image, (1700, 170))
+#background_image = pygame.image.load("image 3.jpg")
+#background_image = pygame.transform.scale(background_image, (1700, 170))
 
 
 # Images for the players
@@ -324,7 +324,7 @@ def life():
 #BLOOD
 def draw_lives():
 
-    screen.blit(background_image, (0, height-60))
+    #screen.blit(background_image, (0, height-60))
 
     # berechnung dee vertikale position
     y_offset = height - 40      # Text position
