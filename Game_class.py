@@ -457,12 +457,21 @@ def tutorial():
         screen.blit(tuto_image, (0, 0))
         bout_back = pygame.draw.rect(screen, ('dark grey'), (1400, 700, 150, 50))
         show_text(objekt=screen, text='Back', size=20, position=(1470, 730), color='white')
-        pygame.draw.rect(screen, ('dark grey'), (300, 200, 500, 500))
-        show_text(objekt=screen, text='PLAYER 1:\n Up: W\nDown:S\nLeft: D, Right:A\nShoot:Space', size=50, position=(380, 300), color='white')  # text4
-        pygame.draw.rect(screen, ('dark grey'), (800, 200, 500, 500))
-        show_text(objekt=screen, text='PLAYER 2:\n Up: key up\nDown:Key down\nLeft: Key Left, Rigth:Key '
-                                      'Rigth\nShoot:0_Pav_num', size=50,
-                  position=(880, 300), color='white')
+        pygame.draw.rect(screen, ('dark grey'), (300, 200, 500, 500))#cardre 1
+        show_text(objekt=screen, text='PLAYER 1: ', size=50, position=(500, 300), color='white')
+        show_text(objekt=screen, text='Up: W', size=30,position=(380, 320), color='white')
+        show_text(objekt=screen, text='Down:S', size=30,position=(380, 340), color='white')
+        show_text(objekt=screen, text='Left: D', size=30,position=(380, 360), color='white')
+        show_text(objekt=screen, text='Right:A', size=30,position=(380, 380), color='white')
+        show_text(objekt=screen, text='Shoot:Space', size=30,position=(380, 400), color='white')
+
+        pygame.draw.rect(screen, ('dark grey'), (850, 200, 500, 500))#cardre 2
+        show_text(objekt=screen, text='PLAYER 2:', size=50,position=(1200, 300), color='white',police='police\BalapDemoRegular.tff')
+        show_text(objekt=screen,text='Up: key up',size=30, position=(880, 320), color='white')
+        show_text(objekt=screen,text='Down:Key down',size=30, position=(880, 340), color='white')
+        show_text(objekt=screen,text='Left: Key Left',size=30, position=(880, 360), color='white')
+        show_text(objekt=screen,text='Rigth:Key Rigth',size=30, position=(900, 380), color='white')
+        show_text(objekt=screen,text='Shoot:0_Pav_num',size=30, position=(900, 400), color='white')
         if bout_back.collidepoint(pos):
             pygame.draw.rect(screen, ('grey'), (1400, 700, 150, 50))
             show_text(objekt =screen, text='Back',size = 20, position=(1470, 730), color='white')
