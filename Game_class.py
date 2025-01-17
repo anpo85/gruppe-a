@@ -23,9 +23,7 @@ screen = pygame.display.set_mode((width, height))  # Game screen
 pygame.display.toggle_fullscreen()
 
 
-# player's blood background
-background_image = pygame.image.load("image 3.jpg")
-background_image = pygame.transform.scale(background_image, (1700, 170))
+
 
 
 # Images for the players
@@ -229,9 +227,11 @@ class Ball:
         """Draw the balls on the screen"""
         if self.player == 1:
             for ball in balls:
+                play_sound(songs[9])
                 pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y']), 5)
         if self.player == 2:
             for ball2 in balls2:
+                play_sound(songs[9])
                 pygame.draw.circle(screen, (0, 0, 0), (ball2['x'], ball2['y']), 5)
 
     def shoot(self, x, y):
@@ -240,7 +240,7 @@ class Ball:
         keys = pygame.key.get_pressed()
         if self.player == 1:
             if keys[pygame.K_SPACE]:
-                play_sound(songs[9])
+                pygame.time.delay(300)
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -252,8 +252,8 @@ class Ball:
             # else:
             #     play_song(0)
         elif self.player == 2:
-            if keys[pygame.K_RCTRL]:
-                play_sound(songs[9])
+            if keys[pygame.K_1]:
+                pygame.time.delay(300)
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -280,17 +280,18 @@ def life():
         pygame.time.delay(500)
         if p1.life == 0:
             play_sound(songs[11])
-            pygame.time.delay(100)
-
+            pygame.time.delay(1500)
+            show_text(objekt=screen, text='Game Over', size=100, position=(1000, 430), color='black')
 
 
 
     if p2touched:
         p2.life -= 2
         play_sound(songs[10])
+        pygame.time.delay(500)
         if p1.life == 0:
             play_sound(songs[11])
-            pygame.time.delay(100)
+            pygame.time.delay(1000)
             # Ende= font.render(f'Game Over', True, 'dark')
             # screen.blit(Ende,(width//2, HEIGHT//2))
 
@@ -299,7 +300,6 @@ def life():
 #BLOOD
 def draw_lives():
 
-    screen.blit(background_image, (0, height-60))
 
     # berechnung dee vertikale position
     y_offset = height - 40      # Text position
@@ -368,10 +368,6 @@ menu_end = pygame.image.load("menu/menue0.png")
 def menu():
     'this function manage the menu'
     global runMenu, runGame, champ, runG
-    pygame.mixer.init()
-    #loading of usefull musics
-
-    pygame.mixer.music.load("sound/button/beep4.wav")
 
     play_song(1)
     while runMenu:
@@ -439,22 +435,20 @@ def menu():
         pygame.display.update()
         quitGame()
 
+
+#Endmenu_image= pygame.image.load("endmenue/menueend0.png")
 def menu_end():
     'this function manage the menu'
     global runMenu, runGame, champ, runG
-    pygame.mixer.init()
-
-    #loading of usefull musics
-    pygame.mixer.music.load("sound/button/beep4.wav")
 
     play_song(2)
     while runMenuend:
         'manage the menu after the game ends'
         #prinnting of text
-        show_text(menu_image, 'WINNER', position=(880,500), color='green', police = poli[1])# Winner
-        show_text(menu_image, winner_test(), position=(880, 670), police= poli[0])  # Winner
+        show_text(screen, 'WINNER', position=(880,500), color='green', police = poli[2])# Winner
+        show_text(screen, winner_test(), position=(880, 670), police= poli[0])  # Winner
         #show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
-
+        pygame.display.update()
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
         screen.blit(menu_image, (0, 0))
@@ -477,8 +471,9 @@ def menu_end():
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
-                reset()
                 runMenu = True
+                #blood()
+                reset()
                 return runMenu
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1200, 400, 150, 50))
@@ -513,8 +508,9 @@ def winner_test():
     return winner
 #title of the game
 font_path = "police/Hakime Script.ttf"
+font_path1 = "police/BalapDemoRegular.ttf"
 font_path2 = "police/Happy Summer.ttf"
-poli = [font_path, font_path2, 'Arial', 'Warning']
+poli = [font_path,font_path1, font_path2]
 
 def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = poli[0]):
     'this function simplify the drawing of tex on screen'
@@ -526,19 +522,20 @@ def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), po
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
+
+
 def reset():
-    global px1_start, py1_start,px2_start, py2_start, balls, balls2
+    global px1_start, py1_start,px2_start, py2_start, balls, balls2,coord
     balls = []
     balls2 = []
     p1.posx, p1.posy = px1_start, py1_start
     p2.posx, p2.posy = px2_start, py2_start
-    p1.life  = 100
-    p2.life = 100
-
-px1_start, py1_start = 80,300
-px2_start, py2_start = 500,500
-
+    p1.life  = 6
+    p2.life = 6
+    coord= set()
 #intances of classes
+px1_start, py1_start = 500, 300
+px2_start, py2_start = 500, 500
 p1 = Player1(p_top,px1_start, py1_start)#player 1
 p2 = Player2(p_down,px2_start, py2_start)# player 2
 b1 = Ball(1)
@@ -550,7 +547,10 @@ bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playgr
 
 while runG:
     'principal loop'
-    menu()  # principal menue
+    menu()
+    runGame = True
+    runMenu = False
+    # principal menue
     play_song(0)
     while runGame:
         screen.fill((0, 0, 0))
@@ -586,7 +586,7 @@ while runG:
         p1touched = False
         p2touched = False
         winner_test()
-
+        pygame.display.update()
         pygame.time.Clock().tick(60)
         if pygame.key.get_pressed()[pygame.K_ESCAPE]:
             runGame = False
