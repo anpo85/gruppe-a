@@ -1,4 +1,4 @@
-
+from random import randint, randrange
 
 import pygame
 import sys
@@ -64,7 +64,7 @@ class Player:
     # Draw the player on the screen
     def draw(self, screen):
         screen.blit(self.image, (self.posx, self.posy))
-        pygame.display.update()
+        #pygame.display.update()
 
 # Player 1 class extending the Player class
 class Player1(Player):
@@ -196,7 +196,6 @@ class Ball:
                 if balle_rect1.colliderect(p2_rect):
                     p2touched = True  # if the ball touch the 1e player
                     balls.remove(ball)
-
                 for (a, b) in coord:
                     mur_rect = p1.rect_coll(a, b)
                     if mur_rect.colliderect(balle_rect1) :
@@ -206,16 +205,13 @@ class Ball:
         # Ball collision handling for Player 2
         elif self.player == 2:
             for ball2 in balls2[:]:
-
                 #print(touch1)
                 ball2["x"] += ball2["dx"]
                 ball2["y"] += ball2["dy"]
-
                 balle_rect2 = pygame.Rect(ball2["x"] - 5, ball2["y"] - 5, 10, 10)
                 if balle_rect2.colliderect(p1_rect):
                     p1touched = True  # if the ball touch the 1e player
                     balls2.remove(ball2)
-
                 for (a, b) in coord:
                     mur_rect = p1.rect_coll(a, b)
                     if mur_rect.colliderect(balle_rect2) : #if the ball hit the wall
@@ -225,13 +221,12 @@ class Ball:
 
     def draw_ball(self):
         """Draw the balls on the screen"""
+        play_sound(songs[9])
         if self.player == 1:
             for ball in balls:
-                play_sound(songs[9])
                 pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y']), 5)
         if self.player == 2:
             for ball2 in balls2:
-                play_sound(songs[9])
                 pygame.draw.circle(screen, (0, 0, 0), (ball2['x'], ball2['y']), 5)
 
     def shoot(self, x, y):
@@ -240,7 +235,6 @@ class Ball:
         keys = pygame.key.get_pressed()
         if self.player == 1:
             if keys[pygame.K_SPACE]:
-
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -253,7 +247,6 @@ class Ball:
             #     play_song(0)
         elif self.player == 2:
             if keys[pygame.K_KP0]:
-
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -373,7 +366,7 @@ def menu():
     play_song(1)
     while runMenu:
         #prinnting of text
-        show_text(menu_image, 'GUERILLA',size= 145, police= poli[1],color=' blue',position=(872,100))# title
+        show_text(menu_image, 'GUERILLA',size= 145, police= poli[3],color=(104,224,87),position=(872,100))# title
 
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
@@ -384,7 +377,7 @@ def menu():
         bout2 = pygame.draw.rect(screen, ('dark violet'), (50, 600, 150, 50))
         bout3 = pygame.draw.rect(screen, ('#DED10D'), (50, 700, 150, 50))
         bout_tuto = pygame.draw.rect(screen, ('dark grey'), (50, 800, 150, 50))
-        bout_exit = pygame.draw.rect(screen, ('dark red'), (1400, 700, 150, 50))
+        bout_exit = pygame.draw.rect(screen, (245,0,0), (1400, 700, 150, 50))
 
         #Texte on Button
         show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 530), color='white') #text1
@@ -448,6 +441,7 @@ def menu():
 tuto_image= pygame.image.load("img.png")
 
 def tutorial():
+    'Informations about the Keys used for the Game'
     global runtuto, runMenu
 
     pygame.mixer_music.stop()
@@ -457,21 +451,21 @@ def tutorial():
         screen.blit(tuto_image, (0, 0))
         bout_back = pygame.draw.rect(screen, ('dark grey'), (1400, 700, 150, 50))
         show_text(objekt=screen, text='Back', size=20, position=(1470, 730), color='white')
-        pygame.draw.rect(screen, ('dark grey'), (300, 200, 500, 500))#cardre 1
-        show_text(objekt=screen, text='PLAYER 1: ', size=50, position=(500, 300), color='white')
-        show_text(objekt=screen, text='Up: W', size=30,position=(380, 320), color='white')
-        show_text(objekt=screen, text='Down:S', size=30,position=(380, 340), color='white')
-        show_text(objekt=screen, text='Left: D', size=30,position=(380, 360), color='white')
-        show_text(objekt=screen, text='Right:A', size=30,position=(380, 380), color='white')
-        show_text(objekt=screen, text='Shoot:Space', size=30,position=(380, 400), color='white')
+        pygame.draw.rect(screen, ('dark grey'), (300, 150, 500, 700))#cardre 1
+        show_text(objekt=screen, text='PLAYER 1: ', size=50, position=(500, 210), color='white')
+        show_text(objekt=screen, text='Up: W', size=30,position=(400, 350), color='white')
+        show_text(objekt=screen, text='Down:S', size=30,position=(400, 450), color='white')
+        show_text(objekt=screen, text='Left: D', size=30,position=(400, 550), color='white')
+        show_text(objekt=screen, text='Right:A', size=30,position=(400, 650), color='white')
+        show_text(objekt=screen, text='Shoot:Space', size=30,position=(430, 750), color='white')
 
-        pygame.draw.rect(screen, ('dark grey'), (850, 200, 500, 500))#cardre 2
-        show_text(objekt=screen, text='PLAYER 2:', size=50,position=(1200, 300), color='white',police='police\BalapDemoRegular.tff')
-        show_text(objekt=screen,text='Up: key up',size=30, position=(880, 320), color='white')
-        show_text(objekt=screen,text='Down:Key down',size=30, position=(880, 340), color='white')
-        show_text(objekt=screen,text='Left: Key Left',size=30, position=(880, 360), color='white')
-        show_text(objekt=screen,text='Rigth:Key Rigth',size=30, position=(900, 380), color='white')
-        show_text(objekt=screen,text='Shoot:0_Pav_num',size=30, position=(900, 400), color='white')
+        pygame.draw.rect(screen, ('dark grey'), (850, 150, 500, 700))#cardre 2
+        show_text(objekt=screen, text='PLAYER 2:', size=50,position=(1100, 210), color='white')
+        show_text(objekt=screen,text='Up: key up',size=30, position=(990, 350), color='white')
+        show_text(objekt=screen,text='Down:Key down',size=30, position=(1000, 450), color='white')
+        show_text(objekt=screen,text='Left: Key Left',size=30, position=(1000, 550), color='white')
+        show_text(objekt=screen,text='Rigth:Key Rigth',size=30, position=(1000, 650), color='white')
+        show_text(objekt=screen,text='Shoot:0 Pavnum',size=30, position=(1030, 750), color='white')
         if bout_back.collidepoint(pos):
             pygame.draw.rect(screen, ('grey'), (1400, 700, 150, 50))
             show_text(objekt =screen, text='Back',size = 20, position=(1470, 730), color='white')
@@ -496,14 +490,16 @@ def menu_end():
     play_song(2)
     while runMenuend:
         'manage the menu after the game ends'
-        #prinnting of text
-        show_text(screen, 'WINNER', position=(880,500), color='green', police = poli[2])# Winner
-        show_text(screen, winner_test(), position=(880, 670), police= poli[0])  # Winner
-        #show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
-        pygame.display.update()
-        pos = pygame.mouse.get_pos()# return the mouse position
-        keys = pygame.key.get_pressed()
+
         screen.blit(menu_image, (0, 0))
+        # prinnting of text
+        show_text(screen, 'WINNER', position=(880, 500), color='green')  # Winner
+        show_text(screen, winner_test(), position=(880, 670),
+                  color=(randint(250, 255), randint(250, 255), randint(0, 53)))  # Winner
+        # show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
+        #pygame.display.update()
+        pos = pygame.mouse.get_pos()  # return the mouse position
+        keys = pygame.key.get_pressed()
 
         #Buttons for the Choice of the field
         bout1 = pygame.draw.rect(screen, ('dark green'), (400, 400, 150, 50))
@@ -565,9 +561,10 @@ def winner_test():
 font_path = "police/Hakime Script.ttf"
 font_path1 = "police/BalapDemoRegular.ttf"
 font_path2 = "police/Happy Summer.ttf"
-poli = [font_path,font_path1, font_path2]
+font_path3 = "police/Super Cartoon.ttf"
+poli = [font_path,font_path1, font_path2,font_path3]
 
-def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = poli[0]):
+def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = poli[3]):
     'this function simplify the drawing of tex on screen'
     global menu_image
 
