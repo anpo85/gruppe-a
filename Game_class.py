@@ -241,9 +241,7 @@ class Ball:
         if self.player == 1:
             if keys[pygame.K_SPACE]:
                 play_sound(songs[9])
-                # mixer.music.load(songs[9])
-                # mixer.music.play(1)
-                pygame.time.delay(500)
+
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -257,7 +255,6 @@ class Ball:
         elif self.player == 2:
             if keys[pygame.K_RCTRL]:
                 play_sound(songs[9])
-                pygame.time.delay(500)
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -334,7 +331,7 @@ def spielfeld_datei(f=0):
         feld = f.readlines()  # in der Variable 'feld' speichern. 'feld' ist deswegen eine Liste von aller Element der Datei
     return feld
 
-coord = set()
+coord = set()# save all the bric posiitoon
 def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
     #play_song(0)
