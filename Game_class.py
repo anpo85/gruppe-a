@@ -358,16 +358,17 @@ def draw_spielfeld(feld):
 
 #--------Menu-----------------
 runMenu = True
-runMenuend = True
-runGame = True
+runMenuend = False
+runGame = False
 runG =True
+runtuto = True
 champ =0
 
 menu_image = pygame.image.load("menu/menue0.png")
 menu_end = pygame.image.load("menu/menue0.png")
 def menu():
     'this function manage the menu'
-    global runMenu, runGame, champ, runG
+    global runMenu, runGame, champ, runG, runtuto
 
     play_song(1)
     while runMenu:
@@ -426,14 +427,13 @@ def menu():
                 runG, runGame = True, True
         if bout_tuto.collidepoint(pos):
             pygame.draw.rect(screen, ('grey'), (50, 800, 150, 50))
-            show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')  # text3
+            show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
-                champ = 2
+                runG, runGame,runtuto = False, False, True
                 runMenu = False
-                runG, runGame = True, True
         if bout_exit.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1400, 700, 150, 50))
             show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
@@ -445,10 +445,10 @@ def menu():
                 sys.exit()
         pygame.display.update()
         quitGame()
-
+tuto_image= pygame.image.load("img.png")
 def tutorial():
-    global runtuto
-    tuto_image= pygame.image.load("img.png")
+    global runtuto, runMenu
+
     pos= pygame.mouse.get_pos()
     rect= pygame.draw.rect(screen, ('dark grey'), (650 ,750, 150, 90))
     show_text(objekt=screen, text='ok', size=30,position=(380, 300), color='white')
@@ -465,10 +465,11 @@ def tutorial():
             pygame.draw.rect(screen, ('blue'), (650 ,750, 150, 90))
             show_text(objekt=screen, text='ok', size=30, position=(380, 300), color='white')
             if pygame.mouse.get_pressed()[0] == 1:
-                break
+                runtuto = False
+                runMenu = True
         pygame.display.update()
-    runtuto = False
-    menu()
+        quitGame()
+
 
 
 #Endmenu_image= pygame.image.load("endmenue/menueend0.png")
@@ -524,6 +525,9 @@ def menu_end():
 
 def quitGame():
     # close the game
+    key = pygame.key.get_pressed()
+    if key[pygame.K_ESCAPE]:
+        sys.exit()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over
@@ -531,7 +535,7 @@ def quitGame():
 
 def winner_test():
     'look for the winner'
-    global runGame
+    global runGame, runMenuend
     runGame = True
     winner =''
     if p1.life <=0:
@@ -540,7 +544,8 @@ def winner_test():
     if p2.life <=0:
         winner = 'Player1'
         runGame = False
-    return winner
+    runMenuend = True
+    return winner,runGame
 #title of the game
 font_path = "police/Hakime Script.ttf"
 font_path1 = "police/BalapDemoRegular.ttf"
@@ -581,8 +586,8 @@ bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playgr
 while runG:
     'principal loop'
     menu()
-    runGame = True
-    runMenu = False
+    tutorial()
+    
     # principal menue
     play_song(0)
     while runGame:
