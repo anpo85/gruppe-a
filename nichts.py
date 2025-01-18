@@ -510,9 +510,9 @@ def winner_test():
 font_path = "police/Hakime Script.ttf"
 font_path1 = "police/BalapDemoRegular.ttf"
 font_path2 = "police/Happy Summer.ttf"
-poli = [font_path,font_path1, font_path2, 'Arial', 'Warning']
+poli = [font_path,font_path1, font_path2]
 
-def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = poli[2]):
+def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = poli[0]):
     'this function simplify the drawing of tex on screen'
     global menu_image
 

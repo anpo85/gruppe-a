@@ -246,7 +246,7 @@ class Ball:
             # else:
             #     play_song(0)
         elif self.player == 2:
-            if keys[pygame.K_KP0]:
+            if keys[pygame.K_1]:
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -366,7 +366,7 @@ def menu():
     play_song(1)
     while runMenu:
         #prinnting of text
-        show_text(menu_image, 'GUERILLA',size= 145, police= poli[3],color=(104,224,87),position=(872,100))# title
+        show_text(menu_image, 'GUERILLA',size= 145,color=(104,224,87),position=(872,100))# title
 
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
@@ -558,13 +558,9 @@ def winner_test():
         runGame = False
     return winner
 #title of the game
-font_path = "police/Hakime Script.ttf"
-font_path1 = "police/BalapDemoRegular.ttf"
-font_path2 = "police/Happy Summer.ttf"
-font_path3 = "police/Super Cartoon.ttf"
-poli = [font_path,font_path1, font_path2,font_path3]
 
-def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = poli[3]):
+font_path = "police/Super Cartoon.ttf"
+def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = font_path ):
     'this function simplify the drawing of tex on screen'
     global menu_image
 
