@@ -270,23 +270,18 @@ def life():
     if p1touched:
         p1.life -= 2
         play_sound(songs[10])
-        pygame.time.delay(500)
+
         if p1.life == 0:
             play_sound(songs[11])
             pygame.time.delay(1500)
-            show_text(objekt=screen, text='Game Over', size=100, position=(1000, 430), color='black')
-
-
 
     if p2touched:
         p2.life -= 2
         play_sound(songs[10])
-        pygame.time.delay(500)
+
         if p1.life == 0:
             play_sound(songs[11])
             pygame.time.delay(1000)
-            # Ende= font.render(f'Game Over', True, 'dark')
-            # screen.blit(Ende,(width//2, HEIGHT//2))
 
     #return print(p1.life,p2.life)
 
