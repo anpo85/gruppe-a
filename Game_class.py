@@ -444,8 +444,8 @@ def tutorial():
     while runtuto:
         pos = pygame.mouse.get_pos()
         screen.blit(tuto_image, (0, 0))
-        bout_back = pygame.draw.rect(screen, ('dark grey'), (1400, 700, 150, 50))
-        show_text(objekt=screen, text='Back', size=20, position=(1470, 730), color='white')
+        bout_back = pygame.draw.rect(screen, ((50,50,50)), (1400, 800, 150, 50))
+        show_text(objekt=screen, text='Back', size=20, position=(1470, 830), color='white')
         pygame.draw.rect(screen, ('dark grey'), (300, 150, 500, 700))#cardre 1
         show_text(objekt=screen, text='PLAYER 1: ', size=50, position=(500, 210), color='white')
         show_text(objekt=screen, text='Up: W', size=30,position=(400, 350), color='white')
@@ -462,8 +462,8 @@ def tutorial():
         show_text(objekt=screen,text='Rigth:Key Rigth',size=30, position=(1000, 650), color='white')
         show_text(objekt=screen,text='Shoot:0 Pavnum',size=30, position=(1030, 750), color='white')
         if bout_back.collidepoint(pos):
-            pygame.draw.rect(screen, ('grey'), (1400, 700, 150, 50))
-            show_text(objekt =screen, text='Back',size = 20, position=(1470, 730), color='white')
+            pygame.draw.rect(screen, ('dark grey'), (1400, 800, 150, 50))
+            show_text(objekt =screen, text='Back',size = 20, position=(1470, 830), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(5)
