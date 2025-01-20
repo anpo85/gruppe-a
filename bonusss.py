@@ -323,11 +323,6 @@ class Bonus:
                 self.repositions(self.positions)
                 self.active = True
 
-
-
-
-
-
     def repositions(self, positions):
         if positions: #überpruft ob the position list nicht leer ist
             position_bonus = random.choice(list(positions)) #choice the position
@@ -340,12 +335,12 @@ class Bonus:
     def check_collision(self,player):
         """pruft ob der spieler den bonus nimmt"""
         if self.rect and player.rect_coll(player.posx, player.posy).colliderect(self.rect):
-            print(f"{player} a collecter le bonus")
+            print(f"{player} collect the bonus")
             self.apply_effekt(player)
             self.collect()
 
     def collect(self):
-        """Supprime le bonus après collecte."""
+        """delete bonus after  collect."""
         self.rect = None
 
 
