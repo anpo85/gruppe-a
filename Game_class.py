@@ -86,7 +86,7 @@ class Player1(Player):
             self.posx = max(32, self.posx - 10)  # Move left
             left, right, up, down = True, False, False, False
         elif keys[pygame.K_d]:
-            self.posx = min(width - 32, self.posx + 10)  # Move right
+            self.posx = min(width+100 - 32, self.posx + 10)  # Move right
             right, left, up, down = True, False, False, False
 
     def rect_coll(self, x, y):
@@ -132,7 +132,7 @@ class Player2(Player):
             self.posx = max(32, self.posx - 10)  # Move left
             left2, right2, up2, down2 = True, False, False, False
         elif keys[pygame.K_RIGHT]:
-            self.posx = min(width - 32, self.posx + 10)  # Move right
+            self.posx = min(width+80 - 32, self.posx + 10)  # Move right
             right2, left2, up2, down2 = True, False, False, False
 
     def rect_coll(self, x, y, coul=(0, 0, 255, 0)):
