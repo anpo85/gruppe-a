@@ -309,7 +309,7 @@ class Bonus:
 
         elif effekt == 'immobilisation':
             player.is_immobilized = True
-            player.statut_timer = 300
+            player.statut_timer = 50
 
         self.last_collect_time = pygame.time.get_ticks()
         self.bonus_delay = random.randint(30, 200)
@@ -317,7 +317,7 @@ class Bonus:
 
     def update(self):
         """appear for bonus"""
-        current_time = pygame.time.get_ticks()
+        current_time = pygame.time.get_ticks() #aktuel zeit
         if not  self.active:
             if current_time >= (self.last_collect_time + self.bonus_delay):
                 self.repositions(self.positions)
@@ -691,8 +691,8 @@ p2 = Player2(p_down,px2_start, py2_start)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
-feld = spielfeld_datei(champ)
-coord, coord2 = draw_spielfeld(feld)  # recover the positions of wallls and accessible areas
+
+coord, coord2 = draw_spielfeld(spielfeld_datei(champ))  # recover the positions of wallls and accessible areas
 
 #instances of bonus
 # Initialisation
@@ -710,7 +710,7 @@ while runG:
         screen.fill((0, 0, 0))
 
         'loop of the game'
-        draw_spielfeld(feld)
+        draw_spielfeld(spielfeld_datei(champ))
 
         bonus.update()
         bonus.draw(screen)
