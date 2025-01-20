@@ -1,8 +1,7 @@
-
+from random import randint, randrange
 
 import pygame
 import sys
-import time
 import random
 
 pygame.init()
@@ -24,24 +23,14 @@ screen = pygame.display.set_mode((width, height))  # Game screen
 pygame.display.toggle_fullscreen()
 
 
-# player's blood background
-#background_image = pygame.image.load("image 3.jpg")
-#background_image = pygame.transform.scale(background_image, (1700, 170))
+#image bonus
+bonus_image = pygame.image.load("bonus.png") #take image for the bonus
+bonus_im = pygame.transform.scale(bonus_image, (30,30)) #change the size
 
 
 # Images for the players
 p_top = pygame.image.load('f1/dw1.png')
 p_down = pygame.image.load('f2/dw1.png')
-
-#images bonus
-bonus_im = pygame.image.load("bonus.png")
-bonus_im = pygame.transform.scale(bonus_im,(50,50))
-
-#variables von bonus
-bonus_aktuel = None
-bonus_next_times = random.randint(5000,10000)
-bonus_last_times= pygame.time.get_ticks()
-
 
 #songs
 pygame.mixer.set_num_channels(2)  # Zwei Kanäle: 0 für Musik, 1 für Soundeffekte
@@ -64,7 +53,7 @@ down, down2 = False, False
 left, left2 = False, False
 right, right2 = False, False
 
-
+max_life = 6
 
 class Player:
     # Constructor
@@ -73,18 +62,30 @@ class Player:
         self.posx = posx
         self.posy = posy
         self.life = life
-        self.immobilized = False
-        self.immobilized_time = 0
+        self.is_immobilized = False #if the player is immobilized
+        self.statut_timer = 0
+
+
+
 
     # Draw the player on the screen
     def draw(self, screen):
         screen.blit(self.image, (self.posx, self.posy))
-        pygame.display.update()
+        #pygame.display.update()
 
-    def update_immobilized(self):
-        """METS A JOUR L'ETAT D'IMMOBILIZATION"""
-        if self.immobilized and pygame.time.get_ticks() - self.immobilized_time > 10000:
-            self.immobilized = False
+    def increase_life(self):
+        """pull up player life"""
+        if self.life < max_life:
+            self.life = max_life
+
+    def update(self):
+        """update player"""
+        if self.is_immobilized:
+            if self.statut_timer > 0:
+                self.statut_timer -= 1
+            else:
+                self.is_immobilized = False
+
 
 
 # Player 1 class extending the Player class
@@ -93,23 +94,24 @@ class Player1(Player):
     def move(self):
         """Manages the movement of Player 1"""
         global up, down, left, right
+        if self.is_immobilized:
+            return
 
-        if not self.immobilized:
-            keys = pygame.key.get_pressed()  # Get keys pressed by the player
+        keys = pygame.key.get_pressed()  # Get keys pressed by the player
 
-            # Movement logic
-            if keys[pygame.K_w]:
-                self.posy = max(32, self.posy - 10)  # Move up
-                up, down, left, right = True, False, False, False
-            elif keys[pygame.K_s]:
-                self.posy = min(height - 32, self.posy + 10)  # Move down
-                down, up, right, left = True, False, False, False
-            elif keys[pygame.K_a]:
-                self.posx = max(32, self.posx - 10)  # Move left
-                left, right, up, down = True, False, False, False
-            elif keys[pygame.K_d]:
-                self.posx = min(width - 32, self.posx + 10)  # Move right
-                right, left, up, down = True, False, False, False
+        # Movement logic
+        if keys[pygame.K_w]:
+            self.posy = max(32, self.posy - 10)  # Move up
+            up, down, left, right = True, False, False, False
+        elif keys[pygame.K_s]:
+            self.posy = min(height - 32, self.posy + 10)  # Move down
+            down, up, right, left = True, False, False, False
+        elif keys[pygame.K_a]:
+            self.posx = max(32, self.posx - 10)  # Move left
+            left, right, up, down = True, False, False, False
+        elif keys[pygame.K_d]:
+            self.posx = min(width - 32, self.posx + 10)  # Move right
+            right, left, up, down = True, False, False, False
 
     def rect_coll(self, x, y):
         """Create a rectangle for collision detection"""
@@ -140,24 +142,24 @@ class Player2(Player):
     def move(self):
         """Manages the movement of Player 2"""
         global up2, down2, left2, right2
+        if self.is_immobilized:
+            return
 
+        keys = pygame.key.get_pressed()  # Get keys pressed by the player
 
-        if not self.immobilized:
-            keys = pygame.key.get_pressed()  # Get keys pressed by the player
-
-            # Movement logic
-            if keys[pygame.K_UP]:
-                self.posy = max(32, self.posy - 10)  # Move up
-                up2, down2, left2, right2 = True, False, False, False
-            elif keys[pygame.K_DOWN]:
-                self.posy = min(height - 32, self.posy + 10)  # Move down
-                down2, up2, right2, left2 = True, False, False, False
-            elif keys[pygame.K_LEFT]:
-                self.posx = max(32, self.posx - 10)  # Move left
-                left2, right2, up2, down2 = True, False, False, False
-            elif keys[pygame.K_RIGHT]:
-                self.posx = min(width - 32, self.posx + 10)  # Move right
-                right2, left2, up2, down2 = True, False, False, False
+        # Movement logic
+        if keys[pygame.K_UP]:
+            self.posy = max(32, self.posy - 10)  # Move up
+            up2, down2, left2, right2 = True, False, False, False
+        elif keys[pygame.K_DOWN]:
+            self.posy = min(height - 32, self.posy + 10)  # Move down
+            down2, up2, right2, left2 = True, False, False, False
+        elif keys[pygame.K_LEFT]:
+            self.posx = max(32, self.posx - 10)  # Move left
+            left2, right2, up2, down2 = True, False, False, False
+        elif keys[pygame.K_RIGHT]:
+            self.posx = min(width - 32, self.posx + 10)  # Move right
+            right2, left2, up2, down2 = True, False, False, False
 
     def rect_coll(self, x, y, coul=(0, 0, 255, 0)):
         """Create a rectangle for collision detection"""
@@ -220,7 +222,6 @@ class Ball:
                 if balle_rect1.colliderect(p2_rect):
                     p2touched = True  # if the ball touch the 1e player
                     balls.remove(ball)
-
                 for (a, b) in coord:
                     mur_rect = p1.rect_coll(a, b)
                     if mur_rect.colliderect(balle_rect1) :
@@ -230,16 +231,13 @@ class Ball:
         # Ball collision handling for Player 2
         elif self.player == 2:
             for ball2 in balls2[:]:
-
                 #print(touch1)
                 ball2["x"] += ball2["dx"]
                 ball2["y"] += ball2["dy"]
-
                 balle_rect2 = pygame.Rect(ball2["x"] - 5, ball2["y"] - 5, 10, 10)
                 if balle_rect2.colliderect(p1_rect):
                     p1touched = True  # if the ball touch the 1e player
                     balls2.remove(ball2)
-
                 for (a, b) in coord:
                     mur_rect = p1.rect_coll(a, b)
                     if mur_rect.colliderect(balle_rect2) : #if the ball hit the wall
@@ -249,6 +247,7 @@ class Ball:
 
     def draw_ball(self):
         """Draw the balls on the screen"""
+        play_sound(songs[9])
         if self.player == 1:
             for ball in balls:
                 pygame.draw.circle(screen, (0, 0, 0), (ball['x'], ball['y']), 5)
@@ -262,10 +261,6 @@ class Ball:
         keys = pygame.key.get_pressed()
         if self.player == 1:
             if keys[pygame.K_SPACE]:
-                play_sound(songs[9])
-                # mixer.music.load(songs[9])
-                # mixer.music.play(1)
-                pygame.time.delay(500)
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -277,9 +272,7 @@ class Ball:
             # else:
             #     play_song(0)
         elif self.player == 2:
-            if keys[pygame.K_RCTRL]:
-                play_sound(songs[9])
-                pygame.time.delay(500)
+            if keys[pygame.K_1]:
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down2:
@@ -294,6 +287,86 @@ surface = pygame.Surface((width, height), pygame.SRCALPHA)  # Manage transparenc
 balls = []  # Ball container for Player 1
 balls2 = []  # Ball container for Player 2
 
+
+
+#class Bonus
+class Bonus:
+    """CONSTRUCTOR"""
+    def __init__(self, positions):
+        self.image = bonus_im #image
+        self.rect = None #rectangle is None
+        self.positions =positions #methode for the position for the bonus
+        self.active = False   #say if bonus is activate
+        self.last_collect_time = pygame.time.get_ticks()
+        self.bonus_delay = random.randint(30,200)   # appear for the bonus
+
+    def apply_effekt(self, player):
+        """apply bonus effekt to the player"""
+        effekt = random.choice(['life', 'immobilisation'])
+
+        if effekt == 'life':
+            player.increase_life()
+
+        elif effekt == 'immobilisation':
+            player.is_immobilized = True
+            player.statut_timer = 300
+
+        self.last_collect_time = pygame.time.get_ticks()
+        self.bonus_delay = random.randint(30, 200)
+        self.active = False   #bonus desactivate after collect
+
+    def update(self):
+        """appear for bonus"""
+        current_time = pygame.time.get_ticks()
+        if not  self.active:
+            if current_time >= (self.last_collect_time + self.bonus_delay):
+                self.repositions(self.positions)
+                self.active = True
+
+    def repositions(self, positions):
+        if positions: #überpruft ob the position list nicht leer ist
+            position_bonus = random.choice(list(positions)) #choice the position
+            self.rect = self.image.get_rect(topleft=position_bonus) #create a rectangle for the colllision in this position
+
+    def draw(self, screen):
+        if self.rect:
+            screen.blit(self.image, self.rect) #bezeichnet das bonus in der position
+
+    def check_collision(self,player):
+        """pruft ob der spieler den bonus nimmt"""
+        if self.rect and player.rect_coll(player.posx, player.posy).colliderect(self.rect):
+            print(f"{player} collect the bonus")
+            self.apply_effekt(player)
+            self.collect()
+
+    def collect(self):
+        """delete bonus after  collect."""
+        self.rect = None
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # The remaining code handles loading the field, menu, and game
 
 def life():
@@ -303,28 +376,24 @@ def life():
     if p1touched:
         p1.life -= 2
         play_sound(songs[10])
-        pygame.time.delay(500)
+
         if p1.life == 0:
             play_sound(songs[11])
-            show_text(objekt=screen, text='Game Over', size=100, position=(1000, 430), color='black')
             pygame.time.delay(1500)
-
 
     if p2touched:
         p2.life -= 2
         play_sound(songs[10])
+
         if p1.life == 0:
             play_sound(songs[11])
             pygame.time.delay(1000)
-            # Ende= font.render(f'Game Over', True, 'dark')
-            # screen.blit(Ende,(width//2, HEIGHT//2))
 
     #return print(p1.life,p2.life)
 
 #BLOOD
 def draw_lives():
 
-    #screen.blit(background_image, (0, height-60))
 
     # berechnung dee vertikale position
     y_offset = height - 40      # Text position
@@ -344,82 +413,6 @@ def draw_lives():
 
     pygame.draw.rect(screen, blau, (width - 300, y_offset, p2.life * 2, 20))
 
-#Classe Bonus
-class Bonus:
-    """bonus initialisieren"""
-    def __init__(self, bonus_type, accessibles_positions):
-        self.type = bonus_type
-        self.x , self.y = random.choice(accessibles_positions)
-        self.aktiv = True
-
-    def draw(self, screen):
-        if self.aktiv:
-            screen.blit(bonus_im, (self.x, self.y))
-
-    def check_collision(self, player):
-        """verifie si le joueur collecte le bonus"""
-        player_rect = pygame.Rect(player.posx, player.posy, 32, 32)
-        bonus_rect = pygame.Rect(self.x, self.y, 50, 50)
-        if self.aktiv and player_rect.colliderect(bonus_rect):
-            self.apply_effekt(player)
-            self.aktiv = False
-
-    def aplly_effekt(self, player):
-        """appliquer leffet du bonus au joueur"""
-        if self.type == 'life':
-            player.life = min(player.life + 2, 10)
-            play_sound(songs[7])
-        elif self.type == 'statut':
-            player.immobilized = True
-            player.immobilized_time = pygame.time.get_ticks()
-            play_sound(songs[8])
-        print(f"Bonus '{self.type}' collecté par le joueur!")
-
-    def update(self, accessibles_positions):
-        """reinitialise le bonus a une nouvelles position"""
-        self.x, self.y = random.choice(accessibles_positions)
-        self.aktiv = True
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #------------------spielfeld------------------------
 # Spielfeld Datei offnen
@@ -433,14 +426,12 @@ def spielfeld_datei(f=0):
     return feld
 
 coord = set()
-
+coord2 = set()
 def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
     #play_song(0)
-    global coord
+    global coord, coord2
     x, y = 0, 0
-    accessibles_positions = set()
-    print("accessibles-zones")
     screen .blit(bg,(0,0))
     for zeile in feld:
         # Durchlauf über das Element in 'zeile'
@@ -453,36 +444,32 @@ def draw_spielfeld(feld):
                 x += stein.get_width()
 
             else:
-                accessibles_positions.add((x,y))
+                coord2.add((x,y))
                 x += stein.get_width()
         x = 0
         y += stein.get_height()
-    return coord, accessibles_positions  # return the positions of Blocks
+    return coord, coord2  # return the positions of Blocks
 
 
 
 #--------Menu-----------------
 runMenu = True
 runMenuend = True
-runGame = True
+runGame = False
 runG =True
+runtuto = False
 champ =0
 
 menu_image = pygame.image.load("menu/menue0.png")
 menu_end = pygame.image.load("menu/menue0.png")
 def menu():
     'this function manage the menu'
-    global runMenu, runGame, champ, runG
-    pygame.mixer.init()
-    #loading of usefull musics
-
-    pygame.mixer.music.load("sound/button/beep4.wav")
+    global runMenu, runGame, champ, runG, runtuto
 
     play_song(1)
     while runMenu:
         #prinnting of text
-        show_text(menu_image, 'GUERILLA',size= 145, police= poli[1],color=' blue',position=(872,100))# title
-
+        show_text(menu_image, 'GUERILLA',size= 145,color=(104,224,87),position=(872,100))# title
 
         pos = pygame.mouse.get_pos()# return the mouse position
         keys = pygame.key.get_pressed()
@@ -490,15 +477,16 @@ def menu():
 
         #Buttons for the Choice of the field
         bout1 = pygame.draw.rect(screen, ('dark green'), (50, 500, 150, 50))
-
         bout2 = pygame.draw.rect(screen, ('dark violet'), (50, 600, 150, 50))
         bout3 = pygame.draw.rect(screen, ('#DED10D'), (50, 700, 150, 50))
-        bout_exit = pygame.draw.rect(screen, ('dark red'), (1400, 700, 150, 50))
+        bout_tuto = pygame.draw.rect(screen, ('dark grey'), (50, 800, 150, 50))
+        bout_exit = pygame.draw.rect(screen, (245,0,0), (1400, 700, 150, 50))
 
         #Texte on Button
         show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 530), color='white') #text1
         show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 630), color='white')# text2
         show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 730), color='white')#text3
+        show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')  # text3
         show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
 
         if bout1.collidepoint(pos):
@@ -532,6 +520,15 @@ def menu():
                 champ = 2
                 runMenu = False
                 runG, runGame = True, True
+        if bout_tuto.collidepoint(pos):
+            pygame.draw.rect(screen, ('grey'), (50, 800, 150, 50))
+            show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')
+            if pygame.mouse.get_pressed()[0] == 1:
+                play_song(7)
+                pygame.time.delay(500)
+                runG, runGame,runtuto = False, False, True
+                tutorial()
+                play_song(1)
         if bout_exit.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1400, 700, 150, 50))
             show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
@@ -544,25 +541,68 @@ def menu():
         pygame.display.update()
         quitGame()
 
+tuto_image= pygame.image.load("img.png")
+
+def tutorial():
+    'Informations about the Keys used for the Game'
+    global runtuto, runMenu
+
+    pygame.mixer_music.stop()
+
+    while runtuto:
+        pos = pygame.mouse.get_pos()
+        screen.blit(tuto_image, (0, 0))
+        bout_back = pygame.draw.rect(screen, ((50,50,50)), (1400, 800, 150, 50))
+        show_text(objekt=screen, text='Back', size=20, position=(1470, 830), color='white')
+        pygame.draw.rect(screen, ('dark grey'), (300, 150, 500, 700))#cardre 1
+        show_text(objekt=screen, text='PLAYER 1: ', size=50, position=(500, 210), color='white')
+        show_text(objekt=screen, text='Up: W', size=30,position=(400, 350), color='white')
+        show_text(objekt=screen, text='Down:S', size=30,position=(400, 450), color='white')
+        show_text(objekt=screen, text='Left: D', size=30,position=(400, 550), color='white')
+        show_text(objekt=screen, text='Right:A', size=30,position=(400, 650), color='white')
+        show_text(objekt=screen, text='Shoot:Space', size=30,position=(430, 750), color='white')
+
+        pygame.draw.rect(screen, ('dark grey'), (850, 150, 500, 700))#cardre 2
+        show_text(objekt=screen, text='PLAYER 2:', size=50,position=(1100, 210), color='white')
+        show_text(objekt=screen,text='Up: key up',size=30, position=(990, 350), color='white')
+        show_text(objekt=screen,text='Down:Key down',size=30, position=(1000, 450), color='white')
+        show_text(objekt=screen,text='Left: Key Left',size=30, position=(1000, 550), color='white')
+        show_text(objekt=screen,text='Rigth:Key Rigth',size=30, position=(1000, 650), color='white')
+        show_text(objekt=screen,text='Shoot:0 Pavnum',size=30, position=(1030, 750), color='white')
+        if bout_back.collidepoint(pos):
+            pygame.draw.rect(screen, ('dark grey'), (1400, 800, 150, 50))
+            show_text(objekt =screen, text='Back',size = 20, position=(1470, 830), color='white')
+
+            if pygame.mouse.get_pressed()[0] == 1:
+                play_song(5)
+                pygame.time.delay(100)
+                pygame.mixer.music.set_volume(10)
+                runtuto = False
+        pygame.mixer_music.stop()
+        pygame.display.update()
+        quitGame()
+
+
+
+
+#Endmenu_image= pygame.image.load("endmenue/menueend0.png")
 def menu_end():
     'this function manage the menu'
     global runMenu, runGame, champ, runG
-    pygame.mixer.init()
-
-    #loading of usefull musics
-    pygame.mixer.music.load("sound/button/beep4.wav")
 
     play_song(2)
     while runMenuend:
         'manage the menu after the game ends'
-        #prinnting of text
-        show_text(menu_image, 'WINNER', position=(880,500), color='green', police = poli[1])# Winner
-        show_text(menu_image, winner_test(), position=(880, 670), police= poli[0])  # Winner
-        #show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
 
-        pos = pygame.mouse.get_pos()# return the mouse position
-        keys = pygame.key.get_pressed()
         screen.blit(menu_image, (0, 0))
+        # prinnting of text
+        show_text(screen, 'WINNER', position=(880, 500), color='green')  # Winner
+        show_text(screen, winner_test(), position=(880, 670),
+                  color=(randint(250, 255), randint(250, 255), randint(0, 53)))  # Winner
+        # show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
+        #pygame.display.update()
+        pos = pygame.mouse.get_pos()  # return the mouse position
+        keys = pygame.key.get_pressed()
 
         #Buttons for the Choice of the field
         bout1 = pygame.draw.rect(screen, ('dark green'), (400, 400, 150, 50))
@@ -583,6 +623,8 @@ def menu_end():
                 play_song(7)
                 pygame.time.delay(500)
                 runMenu = True
+                #blood()
+                reset()
                 return runMenu
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1200, 400, 150, 50))
@@ -598,6 +640,9 @@ def menu_end():
 
 def quitGame():
     # close the game
+    key = pygame.key.get_pressed()
+    if key[pygame.K_ESCAPE]:
+        sys.exit()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             # Game is over
@@ -616,11 +661,9 @@ def winner_test():
         runGame = False
     return winner
 #title of the game
-font_path = "police/Hakime Script.ttf"
-font_path2 = "police/Happy Summer.ttf"
-poli = [font_path, font_path2, 'Arial', 'Warning']
 
-def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = poli[0]):
+font_path = "police/Super Cartoon.ttf"
+def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), police = font_path ):
     'this function simplify the drawing of tex on screen'
     global menu_image
 
@@ -630,82 +673,73 @@ def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), po
     text_rect = text_surface.get_rect()
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
-
-def generate_bonus(accessibles_positions):
-    """generate a bonus when a bonus is not activate"""
-
-    if accessibles_positions:
-        print("accessiblles-zones are: ", accessibles_positions)
-        bonus_type = random.choice(list(bonus_types.keys()))
-        print(f"Bonus type selected: {bonus_type}")
-        bonus = Bonus(bonus_type, list(accessibles_positions))
-        print(f"Bonus generated at position: ({bonus.x}, {bonus.y})")
-        print(f"Bonus généré : {bonus_type} à la position ({bonus.x}, {bonus.y})")
-        return bonus
-    else:
-        print("No accessible zones available.")
-    return None
-
-
+def reset():
+    global px1_start, py1_start,px2_start, py2_start, balls, balls2,coord, coord2
+    balls = []
+    balls2 = []
+    p1.posx, p1.posy = px1_start, py1_start
+    p2.posx, p2.posy = px2_start, py2_start
+    p1.life  = 6
+    p2.life = 6
+    coord= set()
+    coord2 = set()
 #intances of classes
-p1 = Player1(p_top,80,300)#player 1
-p2 = Player2(p_down,500,500)# player 2
+px1_start, py1_start = 500, 300
+px2_start, py2_start = 500, 500
+p1 = Player1(p_top,px1_start, py1_start)#player 1
+p2 = Player2(p_down,px2_start, py2_start)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
+feld = spielfeld_datei(champ)
+coord, coord2 = draw_spielfeld(feld)  # recover the positions of wallls and accessible areas
+
+#instances of bonus
+# Initialisation
+bonus = Bonus(coord2)
+
+
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
-
-
-bonus_types = { 'life': None, 'statut': None }
-
-current_time = pygame.time.get_ticks()
 
 while runG:
     'principal loop'
-    menu()  # principal menue
+    menu()
+    # principal menue
     play_song(0)
     while runGame:
-        current_time = pygame.time.get_ticks()
         screen.fill((0, 0, 0))
 
         'loop of the game'
-        feld = spielfeld_datei(champ) # play ground
-        coord, accessibles_positions = draw_spielfeld(feld)
-        print("Accessible zones before generating bonus:", accessibles_positions)
+        draw_spielfeld(feld)
 
-        if not bonus_aktuel and (current_time - bonus_last_times > bonus_next_times):
-            bonus_aktuel = generate_bonus(accessibles_positions)
-            bonus_last_times = current_time
-            bonus_next_times = random.randint(5000,10000)
+        bonus.update()
+        bonus.draw(screen)
+        bonus.check_collision(p1)
+        bonus.check_collision(p2)
 
-        #mise a jour et dessin du bonus
-        for bonus in bonus_types.values():
-            if bonus:
-                bonus.check_collision(p1)
-                bonus.check_collision(p2)
-                bonus.draw(screen)
 
-       #afficher le bonus si actif
-        if bonus_aktuel and bonus_aktuel.aktiv:
-            bonus_aktuel.draw(screen)
-            print("bonnus generer")
-        else:
-            print("nichts")
 
-        #misse a jour de letatt de limmobilisation
-        p1.update_immobilized()
-        p2.update_immobilized()
 
-        if not p1.immobilized:
-            p1.wall_coll_rect()
-            p1.move()
+
+
+
+
+
+
+
+
+
+        p1.update()
+        p2.update()
+
+        #collision
+        p1.wall_coll_rect()
+        p2.wall_coll_rect()
+
+        p1.move()
         p1.draw(screen)
-
-        if not p2.immobilized:
-            p2.wall_coll_rect()
-            p2.move()
+        p2.move()
         p2.draw(screen)
-
 
         #ball management functions
         b1.shoot(p1.posx,p1.posy)
@@ -718,12 +752,6 @@ while runG:
 
         life()
         draw_lives()
-
-
-        if current_time - bonus_last_times > bonus_next_times:
-            bonus_aktuel = generate_bonus(feld)
-            bonus_last_times = current_time
-            bonus_next_times = random.randint(5000,10000)
 
         #print(p1touched, p2touched)
 
@@ -739,6 +767,6 @@ while runG:
             sys.exit()
         quitGame() #m #loop
 
-        menu_end()
+    menu_end()
 
-pygame.quit()
+
