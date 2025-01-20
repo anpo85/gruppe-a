@@ -2,7 +2,7 @@ from random import randint, randrange
 
 import pygame
 import sys
-
+import random
 
 pygame.init()
 from pygame import  mixer
@@ -23,7 +23,9 @@ screen = pygame.display.set_mode((width, height))  # Game screen
 pygame.display.toggle_fullscreen()
 
 
-
+#image bonus
+bonus_image = pygame.image.load("bonus.png") #take image for the bonus
+bonus_im = pygame.transform.scale(bonus_image, (30,30)) #change the size
 
 
 # Images for the players
@@ -51,7 +53,7 @@ down, down2 = False, False
 left, left2 = False, False
 right, right2 = False, False
 
-
+max_life = 6
 
 class Player:
     # Constructor
@@ -60,11 +62,31 @@ class Player:
         self.posx = posx
         self.posy = posy
         self.life = life
+        self.is_immobilized = False #if the player is immobilized
+        self.statut_timer = 0
+
+
+
 
     # Draw the player on the screen
     def draw(self, screen):
         screen.blit(self.image, (self.posx, self.posy))
         #pygame.display.update()
+
+    def increase_life(self):
+        """pull up player life"""
+        if self.life < max_life:
+            self.life = max_life
+
+    def update(self):
+        """update player"""
+        if self.is_immobilized:
+            if self.statut_timer > 0:
+                self.statut_timer -= 1
+            else:
+                self.is_immobilized = False
+
+
 
 # Player 1 class extending the Player class
 class Player1(Player):
@@ -72,6 +94,8 @@ class Player1(Player):
     def move(self):
         """Manages the movement of Player 1"""
         global up, down, left, right
+        if self.is_immobilized:
+            return
 
         keys = pygame.key.get_pressed()  # Get keys pressed by the player
 
@@ -118,6 +142,8 @@ class Player2(Player):
     def move(self):
         """Manages the movement of Player 2"""
         global up2, down2, left2, right2
+        if self.is_immobilized:
+            return
 
         keys = pygame.key.get_pressed()  # Get keys pressed by the player
 
@@ -261,6 +287,86 @@ surface = pygame.Surface((width, height), pygame.SRCALPHA)  # Manage transparenc
 balls = []  # Ball container for Player 1
 balls2 = []  # Ball container for Player 2
 
+
+
+#class Bonus
+class Bonus:
+    """CONSTRUCTOR"""
+    def __init__(self, positions):
+        self.image = bonus_im #image
+        self.rect = None #rectangle is None
+        self.positions =positions #methode for the position for the bonus
+        self.active = False   #say if bonus is activate
+        self.last_collect_time = pygame.time.get_ticks()
+        self.bonus_delay = random.randint(30,200)   # appear for the bonus
+
+    def apply_effekt(self, player):
+        """apply bonus effekt to the player"""
+        effekt = random.choice(['life', 'immobilisation'])
+
+        if effekt == 'life':
+            player.increase_life()
+
+        elif effekt == 'immobilisation':
+            player.is_immobilized = True
+            player.statut_timer = 300
+
+        self.last_collect_time = pygame.time.get_ticks()
+        self.bonus_delay = random.randint(30, 200)
+        self.active = False   #bonus desactivate after collect
+
+    def update(self):
+        """appear for bonus"""
+        current_time = pygame.time.get_ticks()
+        if not  self.active:
+            if current_time >= (self.last_collect_time + self.bonus_delay):
+                self.repositions(self.positions)
+                self.active = True
+
+    def repositions(self, positions):
+        if positions: #überpruft ob the position list nicht leer ist
+            position_bonus = random.choice(list(positions)) #choice the position
+            self.rect = self.image.get_rect(topleft=position_bonus) #create a rectangle for the colllision in this position
+
+    def draw(self, screen):
+        if self.rect:
+            screen.blit(self.image, self.rect) #bezeichnet das bonus in der position
+
+    def check_collision(self,player):
+        """pruft ob der spieler den bonus nimmt"""
+        if self.rect and player.rect_coll(player.posx, player.posy).colliderect(self.rect):
+            print(f"{player} collect the bonus")
+            self.apply_effekt(player)
+            self.collect()
+
+    def collect(self):
+        """delete bonus after  collect."""
+        self.rect = None
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # The remaining code handles loading the field, menu, and game
 
 def life():
@@ -320,10 +426,11 @@ def spielfeld_datei(f=0):
     return feld
 
 coord = set()
+coord2 = set()
 def draw_spielfeld(feld):
     'Draw the Game field in function of the Binary-text file'
     #play_song(0)
-    global coord
+    global coord, coord2
     x, y = 0, 0
     screen .blit(bg,(0,0))
     for zeile in feld:
@@ -337,10 +444,11 @@ def draw_spielfeld(feld):
                 x += stein.get_width()
 
             else:
+                coord2.add((x,y))
                 x += stein.get_width()
         x = 0
         y += stein.get_height()
-    return coord  # return the positions of Blocks
+    return coord, coord2  # return the positions of Blocks
 
 
 
@@ -566,7 +674,7 @@ def show_text(objekt, text,size=120, color =('#EDDF0E'), position=(750, 250), po
     objekt.blit(text_surface, text_surface.get_rect(center = position))
 
 def reset():
-    global px1_start, py1_start,px2_start, py2_start, balls, balls2,coord
+    global px1_start, py1_start,px2_start, py2_start, balls, balls2,coord, coord2
     balls = []
     balls2 = []
     p1.posx, p1.posy = px1_start, py1_start
@@ -574,6 +682,8 @@ def reset():
     p1.life  = 6
     p2.life = 6
     coord= set()
+    coord2 = set()
+
 #intances of classes
 px1_start, py1_start = 500, 300
 px2_start, py2_start = 500, 500
@@ -582,6 +692,12 @@ p2 = Player2(p_down,px2_start, py2_start)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
+feld = spielfeld_datei(champ)
+coord, coord2 = draw_spielfeld(feld)  # recover the positions of wallls and accessible areas
+
+#instances of bonus
+# Initialisation
+bonus = Bonus(coord2)
 
 
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
@@ -595,7 +711,15 @@ while runG:
         screen.fill((0, 0, 0))
 
         'loop of the game'
-        draw_spielfeld(spielfeld_datei(champ))  # play ground
+        draw_spielfeld(feld)
+
+        bonus.update()
+        bonus.draw(screen)
+        bonus.check_collision(p1)
+        bonus.check_collision(p2)
+
+        p1.update()
+        p2.update()
 
         #collision
         p1.wall_coll_rect()
