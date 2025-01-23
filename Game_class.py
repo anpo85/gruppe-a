@@ -22,12 +22,6 @@ height = 800
 screen = pygame.display.set_mode((width, height))  # Game screen
 pygame.display.toggle_fullscreen()
 
-
-#image bonus
-bonus_image = pygame.image.load("bonus.png") #take image for the bonus
-bonus_im = pygame.transform.scale(bonus_image, (30,30)) #change the size
-
-
 # Images for the players
 p_top = pygame.image.load('f1/dw1.png')
 p_down = pygame.image.load('f2/dw1.png')
@@ -58,7 +52,7 @@ max_life = 6
 
 class Player:
     # Constructor
-    def __init__(self, image, posx, posy,life =6):
+    def __init__(self, image, posx, posy,life =100):
         self.image = image
         self.posx = posx
         self.posy = posy
@@ -76,8 +70,8 @@ class Player:
 
     def increase_life(self):
         """pull up player life"""
-        if self.life < max_life:
-            self.life = max_life
+        if self.life < 100:
+            self.life += 5
 
     def update(self):
         """update player"""
@@ -262,8 +256,7 @@ class Ball:
         keys = pygame.key.get_pressed()
         if self.player == 1:
             if keys[pygame.K_SPACE]:
-                play_sound('sound/gun/gun5.wav')
-
+                play_sound('sound/gun/gun6.wav')
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
                 if down:
@@ -291,14 +284,15 @@ surface = pygame.Surface((width, height), pygame.SRCALPHA)  # Manage transparenc
 balls = []  # Ball container for Player 1
 balls2 = []  # Ball container for Player 2
 
-
+#bonus image
+bonus_image =[pygame.image.load("bonus/apple.png"),pygame.image.load("bonus/banana.png"),pygame.image.load("bonus/cherry.png"),pygame.image.load("bonus/strawberry.png")]
 #class Bonus
 class Bonus:
     global coord2
     """CONSTRUCTOR"""
     def __init__(self):
 
-        self.image = bonus_im #image
+        self.image = random.choice(bonus_image) #image
         self.rect = None #rectangle is None
         self.positions =coord2 #methode for the position for the bonus
         self.active = False   #say if bonus is activate
@@ -677,6 +671,9 @@ b2 = Ball(2)
 #instances of bonus
 # Initialisation
 bonus = Bonus()
+bonus2 = Bonus()
+bonus3 = Bonus()
+bonus4 = Bonus()
 
 
 while runG:
@@ -694,6 +691,18 @@ while runG:
         bonus.draw(screen)
         bonus.check_collision(p1)
         bonus.check_collision(p2)
+        bonus2.update()
+        bonus2.draw(screen)
+        bonus2.check_collision(p1)
+        bonus2.check_collision(p2)
+        bonus3.update()
+        bonus3.draw(screen)
+        bonus3.check_collision(p1)
+        bonus3.check_collision(p2)
+        bonus4.update()
+        bonus4.draw(screen)
+        bonus4.check_collision(p1)
+        bonus4.check_collision(p2)
 
         p1.update()
         p2.update()
