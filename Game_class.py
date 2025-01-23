@@ -350,7 +350,7 @@ def life():
     global p1touched, p2touched
 
     if p1touched:
-        p1.life -= 2
+        p1.life -= 5
         play_sound(songs[10])
 
         if p1.life == 0:
@@ -358,7 +358,7 @@ def life():
             pygame.time.delay(1500)
 
     if p2touched:
-        p2.life -= 2
+        p2.life -= 5
         play_sound(songs[10])
 
         if p1.life == 0:
@@ -523,8 +523,8 @@ def tutorial():
     'Informations about the Keys used for the Game'
     global runtuto, runMenu
 
-    pygame.mixer_music.stop()
-
+    play_song(2)
+    pygame.mixer.music.set_volume(1000)
     while runtuto:
         pos = pygame.mouse.get_pos()
         screen.blit(tuto_image, (0, 0))
@@ -532,19 +532,19 @@ def tutorial():
         show_text(objekt=screen, text='Back', size=20, position=(1470, 830), color='white')
         pygame.draw.rect(screen, ('dark grey'), (300, 150, 500, 700))#cardre 1
         show_text(objekt=screen, text='PLAYER 1: ', size=50, position=(500, 210), color='white')
-        show_text(objekt=screen, text='Up: W', size=30,position=(400, 350), color='white')
-        show_text(objekt=screen, text='Down:S', size=30,position=(400, 450), color='white')
-        show_text(objekt=screen, text='Left: D', size=30,position=(400, 550), color='white')
-        show_text(objekt=screen, text='Right:A', size=30,position=(400, 650), color='white')
-        show_text(objekt=screen, text='Shoot:Space', size=30,position=(430, 750), color='white')
+        show_text(objekt=screen, text='Up: "W"', size=30,position=(400, 350), color='white')
+        show_text(objekt=screen, text='Down: "S"', size=30,position=(400, 450), color='white')
+        show_text(objekt=screen, text='Left: "D"', size=30,position=(400, 550), color='white')
+        show_text(objekt=screen, text='Right: "A"', size=30,position=(400, 650), color='white')
+        show_text(objekt=screen, text='Shoot: "Space"', size=30,position=(430, 750), color='white')
 
         pygame.draw.rect(screen, ('dark grey'), (850, 150, 500, 700))#cardre 2
-        show_text(objekt=screen, text='PLAYER 2:', size=50,position=(1100, 210), color='white')
-        show_text(objekt=screen,text='Up: key up',size=30, position=(990, 350), color='white')
-        show_text(objekt=screen,text='Down:Key down',size=30, position=(1000, 450), color='white')
-        show_text(objekt=screen,text='Left: Key Left',size=30, position=(1000, 550), color='white')
-        show_text(objekt=screen,text='Rigth:Key Rigth',size=30, position=(1000, 650), color='white')
-        show_text(objekt=screen,text='Shoot:0 Pavnum',size=30, position=(1030, 750), color='white')
+        show_text(objekt=screen, text='PLAYER "2":', size=50,position=(1100, 210), color='white')
+        show_text(objekt=screen,text='Up: "key up"',size=30, position=(990, 350), color='white')
+        show_text(objekt=screen,text='Down: "Key down"',size=30, position=(1000, 450), color='white')
+        show_text(objekt=screen,text='Left: "Key Left"',size=30, position=(1000, 550), color='white')
+        show_text(objekt=screen,text='Rigth: "Key Rigth"',size=30, position=(1000, 650), color='white')
+        show_text(objekt=screen,text='Shoot: "0 Pavnum"',size=30, position=(1030, 750), color='white')
         if bout_back.collidepoint(pos):
             pygame.draw.rect(screen, ('dark grey'), (1400, 800, 150, 50))
             show_text(objekt =screen, text='Back',size = 20, position=(1470, 830), color='white')
@@ -554,7 +554,7 @@ def tutorial():
                 pygame.time.delay(100)
                 pygame.mixer.music.set_volume(10)
                 runtuto = False
-        pygame.mixer_music.stop()
+        #pygame.mixer_music.stop()
         pygame.display.update()
         quitGame()
 
@@ -652,8 +652,8 @@ def reset():
     balls2 = []
     p1.posx, p1.posy = px1_start, py1_start
     p2.posx, p2.posy = px2_start, py2_start
-    p1.life  = 6
-    p2.life = 6
+    p1.life  = 100
+    p2.life = 100
     coord= set()
     coord2 = set()
 
