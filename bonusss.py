@@ -86,6 +86,8 @@ class Player:
             else:
                 self.is_immobilized = False
 
+
+
 # Player 1 class extending the Player class
 class Player1(Player):
 
@@ -130,6 +132,8 @@ class Player1(Player):
                     self.posx += 10
                 if right:
                     self.posx -= 10
+
+
 
 
 # Player 2 class extending the Player class
@@ -284,15 +288,14 @@ balls = []  # Ball container for Player 1
 balls2 = []  # Ball container for Player 2
 
 
+
 #class Bonus
 class Bonus:
-    global coord2
     """CONSTRUCTOR"""
-    def __init__(self):
-
+    def __init__(self, positions):
         self.image = bonus_im #image
         self.rect = None #rectangle is None
-        self.positions =coord2 #methode for the position for the bonus
+        self.positions =positions #methode for the position for the bonus
         self.active = False   #say if bonus is activate
         self.last_collect_time = pygame.time.get_ticks()
         self.bonus_delay = random.randint(30,200)   # appear for the bonus
@@ -306,7 +309,7 @@ class Bonus:
 
         elif effekt == 'immobilisation':
             player.is_immobilized = True
-            player.statut_timer = 50
+            player.statut_timer = 300
 
         self.last_collect_time = pygame.time.get_ticks()
         self.bonus_delay = random.randint(30, 200)
@@ -317,12 +320,12 @@ class Bonus:
         current_time = pygame.time.get_ticks()
         if not  self.active:
             if current_time >= (self.last_collect_time + self.bonus_delay):
-                self.repositions()
+                self.repositions(self.positions)
                 self.active = True
 
-    def repositions(self):
-        if self.positions: #überpruft ob the position list nicht leer ist
-            position_bonus = random.choice(list(self.positions)) #choice the position
+    def repositions(self, positions):
+        if positions: #überpruft ob the position list nicht leer ist
+            position_bonus = random.choice(list(positions)) #choice the position
             self.rect = self.image.get_rect(topleft=position_bonus) #create a rectangle for the colllision in this position
 
     def draw(self, screen):
@@ -342,10 +345,33 @@ class Bonus:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # The remaining code handles loading the field, menu, and game
 
 def life():
     global p1touched, p2touched
+
 
     if p1touched:
         p1.life -= 2
@@ -556,6 +582,9 @@ def tutorial():
         pygame.display.update()
         quitGame()
 
+
+
+
 #Endmenu_image= pygame.image.load("endmenue/menueend0.png")
 def menu_end():
     'this function manage the menu'
@@ -663,12 +692,12 @@ p2 = Player2(p_down,px2_start, py2_start)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
-#feld = spielfeld_datei(champ)
-
+feld = spielfeld_datei(champ)
+coord, coord2 = draw_spielfeld(feld)  # recover the positions of wallls and accessible areas
 
 #instances of bonus
 # Initialisation
-bonus = Bonus()
+bonus = Bonus(coord2)
 
 
 bgs = pygame.image.load("bg/bgs"+str(champ)+".png")# created image of the playground ---alternativ solution
@@ -682,7 +711,7 @@ while runG:
         screen.fill((0, 0, 0))
 
         'loop of the game'
-        draw_spielfeld(spielfeld_datei(champ))
+        draw_spielfeld(feld)
 
         bonus.update()
         bonus.draw(screen)
