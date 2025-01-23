@@ -268,7 +268,7 @@ class Ball:
             # else:
             #     play_song(0)
         elif self.player == 2:
-            if keys[pygame.K_0]:
+            if keys[pygame.K_KP0]:
                 play_sound('sound/gun/gun5.wav')
                 if up2:
                     self.call_ball(0, -1, x + 16, y + 16)
@@ -657,6 +657,19 @@ def reset():
     coord= set()
     coord2 = set()
 
+
+band_im = pygame.transform.scale(pygame.image.load('band2.png'), (300, 200))
+def band():
+    screen.blit(band_im, (-10, 737))
+    screen.blit(band_im, (250, 737))
+    screen.blit(band_im, (400, 737))
+    screen.blit(band_im, (600, 737))
+    screen.blit(band_im, (800, 737))
+    screen.blit(band_im, (1000, 737))
+    screen.blit(band_im, (1200, 737))
+    screen.blit(band_im, (1400, 737))
+
+
 #intances of classes
 px1_start, py1_start = 500, 300
 px2_start, py2_start = 500, 500
@@ -665,9 +678,6 @@ p2 = Player2(p_down,px2_start, py2_start)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
-
-
-
 #instances of bonus
 # Initialisation
 bonus = Bonus()
@@ -675,18 +685,18 @@ bonus2 = Bonus()
 bonus3 = Bonus()
 bonus4 = Bonus()
 
-
+#------principal Loop-------
 while runG:
     'principal loop'
     menu()
     # principal menue
     play_song(0)
     while runGame:
-        screen.fill((0, 0, 0))
 
-        'loop of the game'
         draw_spielfeld(spielfeld_datei(champ))
+        band()
 
+        #bonus options
         bonus.update()
         bonus.draw(screen)
         bonus.check_collision(p1)
