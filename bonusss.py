@@ -556,7 +556,6 @@ def tutorial():
         pygame.display.update()
         quitGame()
 
-
 #Endmenu_image= pygame.image.load("endmenue/menueend0.png")
 def menu_end():
     'this function manage the menu'
@@ -664,7 +663,7 @@ p2 = Player2(p_down,px2_start, py2_start)# player 2
 b1 = Ball(1)
 b2 = Ball(2)
 
-feld = spielfeld_datei(champ)
+#feld = spielfeld_datei(champ)
 
 
 #instances of bonus
@@ -683,7 +682,7 @@ while runG:
         screen.fill((0, 0, 0))
 
         'loop of the game'
-        draw_spielfeld(feld)
+        draw_spielfeld(spielfeld_datei(champ))
 
         bonus.update()
         bonus.draw(screen)
