@@ -255,7 +255,7 @@ class Ball:
         global balls
         keys = pygame.key.get_pressed()
         if self.player == 1:
-            if keys[pygame.K_SPACE]:
+            if keys[pygame.K_g]:
                 play_sound('sound/gun/gun6.wav')
                 if up:
                     self.call_ball(0, -1, x + 16, y + 16)
@@ -536,7 +536,7 @@ def tutorial():
         show_text(objekt=screen, text='Down: "S"', size=30,position=(400, 450), color='white')
         show_text(objekt=screen, text='Left: "D"', size=30,position=(400, 550), color='white')
         show_text(objekt=screen, text='Right: "A"', size=30,position=(400, 650), color='white')
-        show_text(objekt=screen, text='Shoot: "Space"', size=30,position=(430, 750), color='white')
+        show_text(objekt=screen, text='Shoot: "G"', size=30,position=(430, 750), color='white')
 
         pygame.draw.rect(screen, ('dark grey'), (850, 150, 500, 700))#cardre 2
         show_text(objekt=screen, text='PLAYER "2":', size=50,position=(1100, 210), color='white')
