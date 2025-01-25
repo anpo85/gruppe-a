@@ -526,14 +526,13 @@ def menu():
 
         pygame.display.update()
         quitGame()
-
+nom_p1, nom_p2 = "", ""
 def ask_for_names():
     """
     This function retrieves player names from the keyboard and stores them in global variables.
     """
     global nom_p1, nom_p2
 
-    nom_p1, nom_p2 = "", ""
     active_player = 1
     input_box = pygame.Rect(600, 400, 300, 50)
     font = pygame.font.Font(None, 36)
@@ -541,7 +540,9 @@ def ask_for_names():
     color_inactive = pygame.Color('grey')
     color = color_inactive
     play_song(1)
-    typing = True
+    if nom_p1 ==''and nom_p2 =='':
+        typing = True
+    else: typing = False
     while typing:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -563,7 +564,6 @@ def ask_for_names():
                         nom_p1 += event.unicode
                     else:
                         nom_p2 += event.unicode
-
         # Afficher l'écran de saisie
         screen.blit(tuto_image,(0,0))  # Fond sombre
         pygame.draw.rect(screen, color, input_box, 5)
@@ -577,13 +577,14 @@ def ask_for_names():
         input_box.w = max(300, text_surface.get_width() + 10)
 
         pygame.display.flip()
+    return nom_p1, nom_p2
 
 
 tuto_image= pygame.image.load("img.png")
 
 def tutorial():
     'Informations about the Keys used for the Game'
-    global runtuto, runMenu
+    global runtuto, runMenu, nom_p1, nom_p2
 
     play_song(2)
     pygame.mixer.music.set_volume(1000)
@@ -593,20 +594,26 @@ def tutorial():
         bout_back = pygame.draw.rect(screen, ((50,50,50)), (1400, 800, 150, 50))
         show_text(objekt=screen, text='Back', size=20, position=(1470, 830), color='white')
         pygame.draw.rect(screen, ('dark grey'), (300, 150, 500, 700))#cardre 1
-        show_text(objekt=screen, text='PLAYER 1: ', size=50, position=(500, 210), color='white')
+
+        pygame.draw.rect(screen, ('dark grey'), (850, 150, 500, 700))  # cardre 2
+        if nom_p1 =='' :
+            show_text(objekt=screen, text='PLAYER 1:', size=50, position=(1100, 210), color='white')
+        else:show_text(objekt=screen, text=nom_p1, size=50, position=(1100, 210), color='white')
+        show_text(objekt=screen, text='Up: "key up"', size=30, position=(990, 350), color='white')
+        show_text(objekt=screen, text='Down: "Key down"', size=30, position=(1000, 450), color='white')
+        show_text(objekt=screen, text='Left: "Key Left"', size=30, position=(1000, 550), color='white')
+        show_text(objekt=screen, text='Rigth: "Key Rigth"', size=30, position=(1000, 650), color='white')
+        show_text(objekt=screen, text='Shoot: "0 Pavnum"', size=30, position=(1030, 750), color='white')
+
+        if nom_p2 =='' :
+            show_text(objekt=screen, text='PLAYER 2: ', size=50, position=(500, 210), color='white')
+        else:show_text(objekt=screen, text=nom_p2, size=50, position=(500, 210), color='white')
         show_text(objekt=screen, text='Up: "W"', size=30,position=(400, 350), color='white')
         show_text(objekt=screen, text='Down: "S"', size=30,position=(400, 450), color='white')
         show_text(objekt=screen, text='Left: "D"', size=30,position=(400, 550), color='white')
         show_text(objekt=screen, text='Right: "A"', size=30,position=(400, 650), color='white')
         show_text(objekt=screen, text='Shoot: "G"', size=30,position=(430, 750), color='white')
 
-        pygame.draw.rect(screen, ('dark grey'), (850, 150, 500, 700))#cardre 2
-        show_text(objekt=screen, text='PLAYER "2":', size=50,position=(1100, 210), color='white')
-        show_text(objekt=screen,text='Up: "key up"',size=30, position=(990, 350), color='white')
-        show_text(objekt=screen,text='Down: "Key down"',size=30, position=(1000, 450), color='white')
-        show_text(objekt=screen,text='Left: "Key Left"',size=30, position=(1000, 550), color='white')
-        show_text(objekt=screen,text='Rigth: "Key Rigth"',size=30, position=(1000, 650), color='white')
-        show_text(objekt=screen,text='Shoot: "0 Pavnum"',size=30, position=(1030, 750), color='white')
         if bout_back.collidepoint(pos):
             pygame.draw.rect(screen, ('dark grey'), (1400, 800, 150, 50))
             show_text(objekt =screen, text='Back',size = 20, position=(1470, 830), color='white')
