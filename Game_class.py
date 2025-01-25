@@ -342,8 +342,6 @@ class Bonus:
         """delete bonus after  collect."""
         self.rect = None
 
-
-
 # The remaining code handles loading the field, menu, and game
 
 def life():
@@ -440,82 +438,141 @@ menu_image = pygame.image.load("menu/menue0.png")
 menu_end = pygame.image.load("menu/menue0.png")
 def menu():
     'this function manage the menu'
-    global runMenu, runGame, champ, runG, runtuto
+    global runMenu, runGame, champ, runG, runtuto, nom_p1, nom_p2
 
     play_song(1)
     while runMenu:
-        #prinnting of text
-        show_text(menu_image, 'GUERILLA',size= 145,color=(104,224,87),position=(872,100))# title
+        # Printing of text
+        show_text(menu_image, 'GUERILLA', size=145, color=(104, 224, 87), position=(872, 100))  # Title
 
-        pos = pygame.mouse.get_pos()# return the mouse position
+        pos = pygame.mouse.get_pos()  # Mouse position
         keys = pygame.key.get_pressed()
         screen.blit(menu_image, (0, 0))
 
-        #Buttons for the Choice of the field
+        # Buttons for the choice of the field
         bout1 = pygame.draw.rect(screen, ('dark green'), (50, 500, 150, 50))
         bout2 = pygame.draw.rect(screen, ('dark violet'), (50, 600, 150, 50))
         bout3 = pygame.draw.rect(screen, ('#DED10D'), (50, 700, 150, 50))
         bout_tuto = pygame.draw.rect(screen, ('dark grey'), (50, 800, 150, 50))
-        bout_exit = pygame.draw.rect(screen, (245,0,0), (1400, 700, 150, 50))
+        bout_exit = pygame.draw.rect(screen, (245, 0, 0), (1400, 700, 150, 50))
 
-        #Texte on Button
-        show_text(objekt =screen, text ='Spielfeld 1',size = 20, position=(120, 530), color='white') #text1
-        show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 630), color='white')# text2
-        show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 730), color='white')#text3
-        show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')  # text3
-        show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
+        # Text on Buttons
+        show_text(objekt=screen, text='Spielfeld 1', size=20, position=(120, 530), color='white')  # Text1
+        show_text(objekt=screen, text='Spielfeld 2', size=20, position=(120, 630), color='white')  # Text2
+        show_text(objekt=screen, text='Spielfeld 3', size=20, position=(120, 730), color='white')  # Text3
+        show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')  # Text4
+        show_text(objekt=screen, text='Exit', size=20, position=(1470, 730), color='white')  # Text5
 
         if bout1.collidepoint(pos):
-
             pygame.draw.rect(screen, ('green'), (50, 500, 150, 50))
-            show_text(objekt=screen, text='Spielfeld 1', size=20, position=(120, 530), color='white')  # text1
+            show_text(objekt=screen, text='Spielfeld 1', size=20, position=(120, 530), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
                 champ = 0
+                ask_for_names()  # Demander les noms
                 runMenu = False
                 runG, runGame = True, True
+
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('violet'), (50, 600, 150, 50))
-            show_text(objekt =screen, text='Spielfeld 2',size = 20, position=(120, 630), color='white')# text2
+            show_text(objekt=screen, text='Spielfeld 2', size=20, position=(120, 630), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
                 champ = 1
+                ask_for_names()  # Demander les noms
                 runMenu = False
                 runG, runGame = True, True
+
         if bout3.collidepoint(pos):
             pygame.draw.rect(screen, ('#FFF00F'), (50, 700, 150, 50))
-            show_text(objekt =screen, text='Spielfeld 3',size = 20, position=(120, 730), color='white')#text3
+            show_text(objekt=screen, text='Spielfeld 3', size=20, position=(120, 730), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
                 champ = 2
+                ask_for_names()  # Demander les noms
                 runMenu = False
                 runG, runGame = True, True
+
         if bout_tuto.collidepoint(pos):
             pygame.draw.rect(screen, ('grey'), (50, 800, 150, 50))
             show_text(objekt=screen, text='Tutorial', size=20, position=(120, 830), color='white')
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(7)
                 pygame.time.delay(500)
-                runG, runGame,runtuto = False, False, True
+                runG, runGame, runtuto = False, False, True
                 tutorial()
                 play_song(1)
+
         if bout_exit.collidepoint(pos):
             pygame.draw.rect(screen, ('red'), (1400, 700, 150, 50))
-            show_text(objekt =screen, text='Exit',size = 20, position=(1470, 730), color='white')#text4
+            show_text(objekt=screen, text='Exit', size=20, position=(1470, 730), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
                 play_song(5)
                 pygame.time.delay(700)
                 pygame.mixer.music.set_volume(10)
                 sys.exit()
+
         pygame.display.update()
         quitGame()
+
+def ask_for_names():
+    """
+    This function retrieves player names from the keyboard and stores them in global variables.
+    """
+    global nom_p1, nom_p2
+
+    nom_p1, nom_p2 = "", ""
+    active_player = 1
+    input_box = pygame.Rect(600, 400, 300, 50)
+    font = pygame.font.Font(None, 36)
+    color_active = pygame.Color('blue')
+    color_inactive = pygame.Color('grey')
+    color = color_inactive
+    play_song(1)
+    typing = True
+    while typing:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_RETURN:  # Appui sur Entrée
+                    if active_player == 1:
+                        active_player = 2
+                    else:
+                        typing = False
+                elif event.key == pygame.K_BACKSPACE:  # Supprimer un caractère
+                    if active_player == 1:
+                        nom_p1 = nom_p1[:-1]
+                    else:
+                        nom_p2 = nom_p2[:-1]
+                else:
+                    if active_player == 1:
+                        nom_p1 += event.unicode
+                    else:
+                        nom_p2 += event.unicode
+
+        # Afficher l'écran de saisie
+        screen.blit(tuto_image,(0,0))  # Fond sombre
+        pygame.draw.rect(screen, color, input_box, 5)
+
+        if active_player == 1:
+            text_surface = font.render(f"Player 1: {nom_p1}", True, pygame.Color('white'))
+        else:
+            text_surface = font.render(f"Player 2: {nom_p2}", True, pygame.Color('white'))
+
+        screen.blit(text_surface, (input_box.x + 5, input_box.y + 5))
+        input_box.w = max(300, text_surface.get_width() + 10)
+
+        pygame.display.flip()
+
 
 tuto_image= pygame.image.load("img.png")
 
@@ -569,9 +626,9 @@ def menu_end():
 
         screen.blit(menu_image, (0, 0))
         # prinnting of text
-        show_text(screen, 'WINNER', position=(880, 500), color='green')  # Winner
+        show_text(screen, 'WINNER', position=(880, 500), color='#FFF611')  # Winner
         show_text(screen, winner_test(), position=(880, 670),
-                  color=(randint(250, 255), randint(250, 255), randint(0, 53)))  # Winner
+                  color=('#FF0303'))  # Winner
         # show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
         #pygame.display.update()
         pos = pygame.mouse.get_pos()  # return the mouse position
@@ -623,14 +680,14 @@ def quitGame():
 
 def winner_test():
     'look for the winner'
-    global runGame
+    global runGame, nom_p1, nom_p2
     runGame = True
     winner =''
     if p1.life <=0:
-        winner = 'Player2'
+        winner = nom_p1
         runGame = False
     if p2.life <=0:
-        winner = 'Player1'
+        winner =  nom_p2
         runGame = False
     return winner
 #title of the game
