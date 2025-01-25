@@ -436,6 +436,8 @@ champ =0
 
 menu_image = pygame.image.load("menu/menue0.png")
 menu_end = pygame.image.load("menu/menue0.png")
+im_felder=[pygame.image.load("federview/feld1.png"),pygame.image.load("federview/feld2.png"),pygame.image.load("federview/feld3.png")]
+view_felder = [pygame.transform.scale(im_felder[0], (200,146)),pygame.transform.scale(im_felder[1], (200,146)),pygame.transform.scale(im_felder[2], (200,146))]
 def menu():
     'this function manage the menu'
     global runMenu, runGame, champ, runG, runtuto, nom_p1, nom_p2
@@ -465,6 +467,7 @@ def menu():
 
         if bout1.collidepoint(pos):
             pygame.draw.rect(screen, ('green'), (50, 500, 150, 50))
+            screen.blit(view_felder[0], (pos[0],pos[1]-150))
             show_text(objekt=screen, text='Spielfeld 1', size=20, position=(120, 530), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
@@ -477,6 +480,7 @@ def menu():
 
         if bout2.collidepoint(pos):
             pygame.draw.rect(screen, ('violet'), (50, 600, 150, 50))
+            screen.blit(view_felder[1], (pos[0], pos[1] - 150))
             show_text(objekt=screen, text='Spielfeld 2', size=20, position=(120, 630), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
@@ -489,6 +493,7 @@ def menu():
 
         if bout3.collidepoint(pos):
             pygame.draw.rect(screen, ('#FFF00F'), (50, 700, 150, 50))
+            screen.blit(view_felder[2], (pos[0], pos[1] - 150))
             show_text(objekt=screen, text='Spielfeld 3', size=20, position=(120, 730), color='white')
 
             if pygame.mouse.get_pressed()[0] == 1:
@@ -624,11 +629,11 @@ def menu_end():
     while runMenuend:
         'manage the menu after the game ends'
 
-        screen.blit(menu_image, (0, 0))
+        screen.blit(tuto_image, (0, 0))
         # prinnting of text
-        show_text(screen, 'WINNER', position=(880, 500), color='#FFF611')  # Winner
+        show_text(screen, 'WINNER', position=(880, 500), color='green')  # Winner
         show_text(screen, winner_test(), position=(880, 670),
-                  color=('#FF0303'))  # Winner
+                  color=('#FFF611'))  # Winner
         # show_text(screen, 'Noch mal Spielen?',position=(750, 500), color='green')   # question
         #pygame.display.update()
         pos = pygame.mouse.get_pos()  # return the mouse position
