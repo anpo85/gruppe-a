@@ -373,8 +373,8 @@ def draw_lives():
     y_offset = height - 40      # Text position
 
     # zeigt das leben in textform
-    life_text_p1 = font.render(f'Player 1 Life: {p1.life}', True, white)
-    life_text_p2 = font.render(f'Player 2 Life: {p2.life}', True, white)
+    life_text_p1 = font.render(f'{nom_p1}: {p1.life}', True, white)
+    life_text_p2 = font.render(f'{nom_p2}: {p2.life}', True, white)
     screen.blit(life_text_p1, (50, y_offset - 30))           # Text Player 1
     screen.blit(life_text_p2, (width - 300, y_offset - 30))  # Text Player 2
 
