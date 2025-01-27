@@ -17,8 +17,8 @@ blau = (0,0,255)
 
 
 # Screen details
-width = 1500
-height = 800
+width = 1600
+height = 900
 screen = pygame.display.set_mode((width, height))  # Game screen
 pygame.display.toggle_fullscreen()
 
@@ -696,10 +696,10 @@ def winner_test():
     runGame = True
     winner =''
     if p1.life <=0:
-        winner = nom_p1
+        winner = nom_p2
         runGame = False
     if p2.life <=0:
-        winner =  nom_p2
+        winner =  nom_p1
         runGame = False
     return winner
 #title of the game
